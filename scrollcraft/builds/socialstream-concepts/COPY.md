@@ -4,6 +4,54 @@ All the words live in `content.mjs`, Hungarian first and English after. Almost a
 copy, already agreed. This file lists only what is new in the four concepts and still needs a yes.
 There are no new numbers: the only figures on the pages are the real ones.
 
+## NEW, to confirm: a case page for every client, and cards of one length (2026-11-28)
+
+The founder: every client card should open its own case study ("melyiknek mi volt a sztoria, és mit csináltam
+velük"), and the cards' texts should be of one length (the property client's ran long beside two one-liners). Twelve
+new case pages, each in Hungarian, English and Spanish (the Spanish not yet read by a native speaker); the words say
+only what the founder's messages (2026-11-27 and 2026-11-28), the case-study PDF and the client's own review say.
+
+| Page | Address (HU · EN · ES on socialstream.es) | Title (HU) |
+|---|---|---|
+| Hoofbútor | /esettanulmanyok/hoofbutor/ · /en/case-studies/hoofbutor/ · /casos-de-exito/hoofbutor/ | Hoofbútor: 28× ROAS egy bútor webshopnak |
+| Karaja Makeup Hungary | …/karaja-makeup-hungary/ (all three) | Karaja Makeup Hungary: 15× ROAS a Google-on |
+| Webshop, unnamed | /esettanulmanyok/forgalmi-kampany/ · /en/case-studies/traffic-campaign/ · /casos-de-exito/campana-de-trafico/ | Forgalmi kampány: 9× olcsóbb kattintás egy webshopnak |
+| Realbeauty.hu | …/realbeauty/ (all three) | Realbeauty.hu: dupla bevétel az első hónapban |
+| ZsM Sportruházat | …/zsm-sportruhazat/ (all three) | ZsM Sportruházat: 800 Ft egy okosóra-eladás |
+| Tony Web Studio | …/tony-web-studio/ (all three) | Tony Web Studio: 200+ lead Facebook-hirdetésekből |
+| The Church | /esettanulmanyok/husveti-kampany/ · /en/case-studies/easter-campaign/ · /casos-de-exito/campana-de-pascua/ | Húsvéti kampány 30+ országban és nyelven |
+| Luxury real estate, unnamed | /esettanulmanyok/luxusingatlan/ · /en/case-studies/luxury-real-estate/ · /casos-de-exito/inmobiliaria-de-lujo/ | Luxusingatlan-cég: +130% lead ugyanannyi pénzből |
+| Bridle Up Hope | …/bridle-up-hope/ (all three) | Bridle Up Hope: a marketingjük indulása Magyarországon |
+| Rita’s Beauty Corner | …/ritas-beauty-corner/ (all three) | Rita’s Beauty Corner: weboldal és teljes marketing |
+| Lunelle Aesthetics | …/lunelle-aesthetics/ (all three) | Lunelle Aesthetics: az eredeti weboldaluk |
+| Dorombolda Cicahotel | …/dorombolda-cicahotel/ (all three) | Dorombolda Cicahotel: kezdőtőke az első hirdetésekből |
+
+Each page: the client's card on the first screen beside the story (the lead), the client's own website for Rita's and
+Lunelle (linked there, no longer from the card), "Mit csináltunk nekik?" / "What we did for them" ("Mit csinálunk
+nekik?" where the work goes on: Hoofbútor, FlyX, Prof Enzo; "Mit csinált Olivér?" for the luxury real estate case,
+the founder's own advice as a Meta Marketing Pro), the client's own review (Péter on Hoofbútor, Rita on Rita's),
+their clips (ZsM's two smartwatch ads, Bridle Up Hope's clip), the services the work took, then three more cases (the
+next ones in the same field, so every case is linked from another) and "Minden esettanulmány". The six earlier cases
+gained a short "what we did" list too (door: Google Performance Max; hall: one B2B campaign on Meta, a short-term
+project; watch: a holiday campaign; webinar: ads for their healthcare webinars).
+
+Every case or client card now opens its case page, on the hub, the field pages, the website page and the case
+studies page (all eighteen there, in the hub's order). The cards' lines are 80 to 130 characters in every language
+(tools/site.mjs stops on one outside it): the long ones moved their detail to their pages (the property client's
+dearest-campaign line, the traffic case's landing page view, the Church's consulting, Bridle Up Hope's list), the
+short ones gained a fact from their own case (Tony's cost per lead, Rita's channels). The four result cases and
+FlyX's and Prof Enzo's cards have a longer line in the grids only (cardD); the home page's stat cards keep theirs.
+
+The founder's answers (2026-11-28): the property client will never agree to be named, so it stays the luxury real
+estate company everywhere, address and structured data included; the Church's Hungarian name in the founder's form,
+"Utolsó Napi Szentek Jézus Krisztus Egyháza" (English and Spanish keep the official names); Tony Web Studio's cost per
+lead printed as the band the founder chose, 2500–3500 Ft (€6.84 to €9.58) in the best period, 2024; ZsM Sportruházat
+is the ZS&M Smart brand, so its two smartwatch ads are shown on its page; Realbeauty.hu's, Tony's, ZsM's and
+Dorombolda's ads ran on Facebook and Instagram.
+
+Still thin, for the founder to add to if they like: Dorombolda, Lunelle, Realbeauty.hu and Tony (when, what the
+problem was, a figure or a quote).
+
 ## LIVE since v22: the interest media page and the fields we work in (2026-11-27)
 
 On "Explainer + industry pages" and "all 8 above" (2026-11-26), eight new pages, each in Hungarian, English and
@@ -50,7 +98,7 @@ the figure (or, without one, the name), "name · kind", what we did; the wording
 Names as the founder confirmed them; a figure only where the founder or the PDF gives it plainly.
 
 - Webshops: Hoofbútor · Bútor webshop (one word, as in the PDF), 28× ROAS over the years in total, with Péter's review
-  beside it (its ad account is named "Medina Shop", never printed); Karaja Makeup Hungary · Kozmetikai webshop, 15× ROAS
+  beside it (its ad account carries another name, never printed); Karaja Makeup Hungary · Kozmetikai webshop, 15× ROAS
   on Google on average (the PDF's "15x ROAS kozmetikai webshopnál", which the founder says is Karaja) and 200+ sales from
   our Facebook ads at about 2500 Ft each (the PDF's ad sets: 1968 and 2680 Ft a purchase); a webshop the founder could
   not name, 9× cheaper per click (€0.18 before, €0.02 ours, €0.03 a landing page view); Realbeauty.hu · Kozmetikai
@@ -59,7 +107,7 @@ Names as the founder confirmed them; a figure only where the founder or the PDF 
 - B2B: Tony Web Studio · Webstúdió, 200+ leads over several months; a luxury real estate company · "Olivér, Meta
   Marketing Pro-ként": +130% leads from not a forint more (the whole account: October 2022, 84 leads from 2 623 941 Ft;
   29 January to 27 February 2023, 193 from 2 622 409 Ft; 31 237 Ft then 13 588 Ft a lead; October's dearest campaign
-  181 627 Ft for one lead). It was Big George Properties, advised by the founder as a Meta Marketing Pro, not an agency
+  181 627 Ft for one lead). It was the property client, advised by the founder as a Meta Marketing Pro, not an agency
   client: unnamed until they agree (the advice to the founder). "A bit more dramatic" was asked for and given with these
   true numbers; "181 627 Ft to 12 028 Ft" is not a headline (the worst campaign set against the best).
 - Webinars and events: Karaja Makeup Hungary · Workshopok (several hundred sign-ups from all over the country); Bridle
@@ -75,7 +123,7 @@ Names as the founder confirmed them; a figure only where the founder or the PDF 
 
 Waiting for the founder: Tony Web Studio's cost per lead ("2500-3000 forint környékén ... 2024-ben ... igen, 3500"), the
 Church's name (the official Hungarian form is on the page; the founder wrote "Az Utolsó Napi Szentek Jézus Krisztus
-Egyháza"), Big George Properties' OK to be named, and which old websites to show as demos (with their files). Left out:
+Egyháza"), the property client's OK to be named, and which old websites to show as demos (with their files). Left out:
 the ChatGPT notes' 300% more leads, −50% CPA and 20× average ROAS (no client or dates; some may be Meta work).
 
 What each page shows:

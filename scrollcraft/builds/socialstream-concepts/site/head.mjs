@@ -5,7 +5,7 @@
 // links (sameAs) and no credential until the founder sends them.
 import { C } from '../content.mjs';
 import { esc, pair, LANGS } from '../parts.mjs';
-import { ORIGIN, ORIGINS, PAGES, byId, url, W } from './pages.mjs';
+import { ORIGIN, ORIGINS, PAGES, CLIENTS, byId, url, W } from './pages.mjs';
 import { word } from './es.mjs';
 import { filmUrl } from './films.mjs';
 
@@ -80,6 +80,12 @@ function graph(pg, l) {
   if (pg.type === 'audiences') {
     // the fields the page lists, each with its page
     page.mainEntity = { '@type': 'ItemList', itemListElement: PAGES.filter(x => x.type === 'industry').map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: plain(word(x.crumb, l)), url: url(x, l) })) };
+  }
+  if (pg.type === 'case' && pg.uses) {
+    // the services the case took (each described on its own page) and, unless it stays unnamed, the client (2026-11-28)
+    const c = pg.client && !pg.anon && CLIENTS[pg.client];
+    page.mentions = [...pg.uses.map(id => ({ '@id': url(byId(id), l) + '#service' })),
+      ...(c ? [{ '@type': 'Organization', name: plain(typeof c.name === 'string' ? c.name : word(c.name, l)), ...(pg.url ? { url: pg.url } : {}) }] : [])];
   }
   if (pg.type === 'industry') {
     // who the page is for, and the services it shows (each described on its own page)

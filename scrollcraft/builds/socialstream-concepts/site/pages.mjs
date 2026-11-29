@@ -51,42 +51,43 @@ const NAMED = [
 // obj: the card's 3D object (assets/<obj>-mix.webp), one per client, the same wherever the client appears (2026-11-28:
 // made in the founder's Figma with GPT Image 2.5 in the 2026-11-11 objects' words, then tools/objects-*.py; no logos).
 export const CLIENTS = {
-  hoof: { obj: 'c-hoof', n: 28, unit: '× ROAS', name: 'Hoofbútor', kind: p('Bútor webshop', 'Furniture webshop'),
+  hoof: { page: 'case-hoof', obj: 'c-hoof', n: 28, unit: '× ROAS', name: 'Hoofbútor', kind: p('Bútor webshop', 'Furniture webshop'),
     d: p('1 forint hirdetésből 28 forint bevétel, az évek alatt összesen. Évek óta mi futtatjuk a hirdetéseiket.', '€28 of revenue for every €1 of ads, over the years in total. We have run their ads for years.') },
-  zsm: { obj: 'c-zsm', n: 800, unit: 'Ft', en: { pre: '€', n: 2.19, unit: '' }, name: 'ZsM Sportruházat', kind: p('Webshop', 'Webshop'),
+  zsm: { page: 'case-zsm', obj: 'c-zsm', n: 800, unit: 'Ft', en: { pre: '€', n: 2.19, unit: '' }, name: 'ZsM Sportruházat', kind: p('Webshop', 'Webshop'),
     d: p('Ennyibe került egy okosóra-eladás az első karácsonyi kampányukban. Hosszabb ideig dolgoztunk együtt.', 'The cost of one smartwatch sale in their first Christmas campaign. We worked together for a long time.') },
   // 15x: the PDF's "15x ROAS kozmetikai webshopnál" (Google, on average), which the founder says is Karaja; the sales and
   // their cost the founder's own reading of the account (the PDF's Facebook ad sets: 1968 and 2680 Ft a purchase)
-  karajaShop: { obj: 'c-karaja', n: 15, unit: '× ROAS', name: 'Karaja Makeup Hungary', kind: p('Kozmetikai webshop', 'Cosmetics webshop'),
-    d: p('Átlagos megtérülés a Google-kampányaikban. A Facebook-hirdetéseinkből több mint 200 eladás jött, egyenként nagyjából 2500 Ft-ért.', 'Average return on their Google campaigns. Our Facebook ads brought in over 200 sales, at about €6.84 each.') },
-  realbeauty: { obj: 'c-realbeauty', n: 2, unit: '×', name: 'Realbeauty.hu', kind: p('Kozmetikai webshop', 'Cosmetics webshop'),
+  karajaShop: { page: 'case-karaja', obj: 'c-karaja', n: 15, unit: '× ROAS', name: 'Karaja Makeup Hungary', kind: p('Kozmetikai webshop', 'Cosmetics webshop'),
+    d: p('Átlagos megtérülés a Google-kampányaikban, és több mint 200 eladás a Facebook-hirdetéseinkből.', 'Average return on their Google campaigns, and over 200 sales from our Facebook ads.') },
+  realbeauty: { page: 'case-realbeauty', obj: 'c-realbeauty', n: 2, unit: '×', name: 'Realbeauty.hu', kind: p('Kozmetikai webshop', 'Cosmetics webshop'),
     d: p('Az első hónapban megdupláztuk az addigi legjobb havi bevételüket. 2023 júliusában kezdtünk.', 'In the first month we doubled their best month’s revenue so far. We started in July 2023.') },
   // a webshop the founder could not name (the PDF's "9x alacsonyabb költség eredményenként"): it stays unnamed
-  traffic: { obj: 'c-traffic', n: 9, unit: '×', name: p('Webshop', 'Webshop'), kind: p('Forgalmi kampány', 'Traffic campaign'),
-    d: p('Ennyivel olcsóbb lett egy kattintás: a korábbi hirdetéseik 0,18 €-ba kerültek kattintásonként, a mieink 0,02 €-ba, egy érkezésioldal-megtekintés pedig 0,03 €-ba.', 'That much cheaper per click: their earlier ads cost €0.18 a click, ours €0.02, and a landing page view €0.03.') },
-  tony: { obj: 'c-tony', n: 200, unit: '+', name: 'Tony Web Studio', kind: p('Webstúdió', 'Web studio'),
-    d: p('Lead a hirdetéseinkből, hónapokon át.', 'Leads from our ads, over several months.') },
+  traffic: { page: 'case-traffic', obj: 'c-traffic', n: 9, unit: '×', name: p('Webshop', 'Webshop'), kind: p('Forgalmi kampány', 'Traffic campaign'),
+    d: p('Ennyivel olcsóbb lett egy kattintás: a korábbi 0,18 € helyett a mi hirdetéseinkkel 0,02 €.', 'That much cheaper per click: €0.02 with our ads, down from €0.18 with their earlier ones.') },
+  tony: { page: 'case-tony', obj: 'c-tony', n: 200, unit: '+', name: 'Tony Web Studio', kind: p('Webstúdió', 'Web studio'),
+    d: p('Lead a Facebook- és Instagram-hirdetéseinkből hónapokon át, a legjobb időszakban 2500–3500 Ft-ért.', 'Leads from our Facebook and Instagram ads over several months, at €6.84 to €9.58 each at best.') },
   // Olivér's own result as a Meta Marketing Pro (October 2022 to February 2023), before the agency: the PDF's "2x lead
   // növekedés" screenshots, counted over the whole account as the founder asked (2026-11-27): October 2022, 84 leads
   // (79 + 3 + 1 + 1) from 2 623 941 Ft in all; 29 January to 27 February 2023, 193 leads (184 + 9) from 2 622 409 Ft:
-  // 31 237 Ft then 13 588 Ft a lead (€85.45, €37.17), 2.3x. Big George Properties is not named until they agree to it.
+  // 31 237 Ft then 13 588 Ft a lead (€85.45, €37.17), 2.3x. The client is not named until they agree to it.
   // the founder asked for it a little more dramatic (2026-11-27): +130% leads (193 against 84), not a forint more spent
   // (2 622 409 Ft against 2 623 941), and October's dearest campaign (181 627 Ft for one website lead, €496.80) as the
   // before; the averages stay in the sentence. Not used: "181 627 Ft to 12 028 Ft" as a headline (worst set against best).
-  bgp: { obj: 'c-bgp', n: '+130', unit: '%', en: { pre: '+', n: 130, unit: '%' }, name: p('Luxusingatlan-cég', 'Luxury real estate company'), kind: p('Olivér, Meta Marketing Pro-ként', 'Olivér, as a Meta Marketing Pro'),
-    d: p('Egy forinttal sem több pénzből: havi 84 helyett 193 lead. Októberben még volt kampány, ahol egyetlen lead 181 627 Ft-ba került; négy hónappal később egy lead átlagosan 13 588 Ft volt, a korábbi 31 237 Ft helyett. (A fiók összes kampánya, 2022. október – 2023. február.)', 'Not a cent more spent: 193 leads a month instead of 84. In October one campaign was still paying €496.80 for a single lead; four months later a lead cost €37.17 on average, down from €85.45. (Every campaign in the account, October 2022 to February 2023.)') },
-  karajaEvents: { obj: 'c-karaja', name: 'Karaja Makeup Hungary', kind: p('Workshopok', 'Workshops'),
+  bgp: { page: 'case-bgp', obj: 'c-bgp', n: '+130', unit: '%', en: { pre: '+', n: 130, unit: '%' }, name: p('Luxusingatlan-cég', 'Luxury real estate company'), kind: p('Olivér, Meta Marketing Pro-ként', 'Olivér, as a Meta Marketing Pro'),
+    d: p('Egy forinttal sem több pénzből: havi 84 helyett 193 lead, négy hónap tanácsadás után.', 'Not a cent more spent: 193 leads a month instead of 84, after four months of advice.') },
+  karajaEvents: { page: 'case-karaja', obj: 'c-karaja', name: 'Karaja Makeup Hungary', kind: p('Workshopok', 'Workshops'),
     d: p('Évekig mi hirdettük a workshop-bemutatóikat: több száz jelentkező az ország minden pontjáról.', 'For years we ran the ads for their workshop demos: several hundred sign-ups from all over the country.') },
-  bridle: { obj: 'c-bridle', name: 'Bridle Up Hope', kind: p('Alapítvány', 'Foundation'),
-    d: p('Mi indítottuk el a marketingjüket Magyarországon: fotózás és videó a nyílt napjaikon, közösségi média hirdetések, jelentkezési és adományozási platform, e-mail marketing és CRM.', 'We started their marketing in Hungary: photo and video at their open days, social media ads, sign-up and donation platforms, email marketing and a CRM.') },
-  // the Church's official name in each language (the founder wrote "Az Utolsó Napi Szentek Jézus Krisztus Egyháza")
-  church: { obj: 'c-church', n: 30, unit: '+', name: p('Jézus Krisztus Utolsó Napi Szentjeinek Egyháza', 'The Church of Jesus Christ of Latter-day Saints'), kind: p('Húsvéti kampány', 'Easter campaign'),
-    d: p('Ország és nyelv egy húsvéti kampányban, Európa-szerte: hirdetések az Instagramon, a Facebookon és a YouTube-on, weboldallal. Közösségi média tanácsadást is adtunk nekik.', 'Countries and languages in one Easter campaign across Europe: ads on Instagram, Facebook and YouTube, with a website. We also gave them social media consulting.') },
-  ritas: { obj: 'c-ritas', name: 'Rita’s Beauty Corner', kind: p('Szépségszalon', 'Beauty salon'), url: 'https://ritasbeautycorner.hu/',
-    d: p('A weboldalukat és a teljes marketingjüket mi csináltuk.', 'We made their website and all of their marketing.') },
-  lunelle: { obj: 'c-lunelle', name: 'Lunelle Aesthetics', kind: p('Esztétikai klinika, Budapest', 'Aesthetics clinic, Budapest'), url: 'https://lunelleclinic.hu/',
+  bridle: { page: 'case-bridle', obj: 'c-bridle', name: 'Bridle Up Hope', kind: p('Alapítvány', 'Foundation'),
+    d: p('Mi indítottuk el a marketingjüket Magyarországon, a nyílt napok fotóitól a jelentkezési platformig.', 'We started their marketing in Hungary, from photos at their open days to the sign-up platform.') },
+  // the Church's name: in Hungarian the founder's form (2026-11-28, "Az Utolsó Napi Szentek Jézus Krisztus Egyháza";
+  // a label without the article), in English and Spanish the official one
+  church: { page: 'case-church', obj: 'c-church', n: 30, unit: '+', name: p('Utolsó Napi Szentek Jézus Krisztus Egyháza', 'The Church of Jesus Christ of Latter-day Saints'), kind: p('Húsvéti kampány', 'Easter campaign'),
+    d: p('Ország és nyelv egy húsvéti kampányban, hirdetésekkel az Instagramon, a Facebookon és a YouTube-on.', 'Countries and languages in one Easter campaign, with ads on Instagram, Facebook and YouTube.') },
+  ritas: { page: 'case-ritas', obj: 'c-ritas', name: 'Rita’s Beauty Corner', kind: p('Szépségszalon', 'Beauty salon'),
+    d: p('A weboldalukat és a teljes marketingjüket mi csináltuk, a Facebooktól és az Instagramtól a hirdetésekig.', 'We made their website and all of their marketing, from Facebook and Instagram to the ads.') },
+  lunelle: { page: 'case-lunelle', obj: 'c-lunelle', name: 'Lunelle Aesthetics', kind: p('Esztétikai klinika, Budapest', 'Aesthetics clinic, Budapest'),
     d: p('Az eredeti weboldalukat mi készítettük. Azóta ők viszik, alig változtattak rajta.', 'We built their original website. They have run it themselves since, with only small changes.') },
-  dorombolda: { obj: 'c-dorombolda', name: 'Dorombolda Cicahotel', kind: p('Macskahotel', 'Cat hotel'),
+  dorombolda: { page: 'case-dorombolda', obj: 'c-dorombolda', name: 'Dorombolda Cicahotel', kind: p('Macskahotel', 'Cat hotel'),
     d: p('Mi indítottuk az első hirdetéseiket, és ezekből jött össze a kezdőtőke a további fejlődésükhöz.', 'We started their first ads, and those brought in the starting capital for their next steps.') },
 };
 
@@ -117,10 +118,9 @@ export const W = {
 const ALL = [
   {
     id: 'home', type: 'home', path: p('/', '/en/'),
-    // the live title and description stay until the founder approves the doc's drafts (its "Five fixes first", 2):
-    // Title (HU) "SocialStream | Videós social media és hirdetési ügynökség", Meta (HU) "Videót gyártunk, Meta, TikTok és
-    // Google hirdetést futtatunk, és mérjük, mit hozott. 81× ROAS, 79M Ft egy hét alatt. Ingyenes 30 perces audit."
-    title: p('SocialStream · Interest media ügynökség', 'SocialStream · Interest media agency'),
+    // the title says what we do too (the founder's yes, 2026-11-28; it was "SocialStream · Interest media ügynökség");
+    // the description stays the claim (the doc's drafts in its "Five fixes first", 2, were not taken)
+    title: p('SocialStream · Interest media ügynökség: videó, social, hirdetés', 'SocialStream · Interest media agency: video, social, ads'),
     desc: p('A social media meghalt. Az érdeklődés vette át a helyét. Videó, social és hirdetés egy csapattól.', 'Social media is dead. Interest has taken its place. Video, social and ads from one team.'),
     crumb: p('Főoldal', 'Home'),
   },
@@ -187,6 +187,16 @@ const ALL = [
     included: [p('Landing oldalak', 'Landing pages'), p('Weboldalak', 'Websites'), p('Mobilra tervezve', 'Designed for phones first'), p('Gyors betöltés', 'Fast to load'), p('Konverzióra építve', 'Built to convert')],
     // "we built this site too" is left out until the founder says so (the doc suggests it; the site does not say it)
     clients: ['lunelle', 'ritas'], proof: { quotes: [5, 4] },
+    // samples of our pages, their first screens, in place of the clients' cards here (the founder, 2026-11-28: the pages
+    // we moved over and rebuilt, in Pulse, with the company's name and a link, the Pulse address where the page lives
+    // there). page: the client's case page, linked too. Pictures: tools/sampleshot.mjs in the session's scratchpad (a
+    // 1440x900 first screen, a cookie notice hidden in the picture only), 960x600 WebP.
+    samples: [
+      { img: 'w-ritas', name: 'Rita’s Beauty Corner', kind: p('Az új weboldaluk', 'Their new website'), url: 'https://crm.hbmarketing.hu/p/rita-s-beauty-corner/weboldal', page: 'case-ritas' },
+      { img: 'w-lunelle', name: 'Lunelle Aesthetics', kind: p('Az eredeti weboldaluk', 'Their original website'), url: 'https://lunelleclinic.hu/', page: 'case-lunelle' },
+      { img: 'w-gya', name: 'Gyenis András', kind: p('Webinár-oldal', 'Webinar page'), url: 'https://crm.hbmarketing.hu/p/melodyterra/workshop' },
+      { img: 'w-asea', name: 'ASEA – Top Team', kind: p('Webinár-oldal', 'Webinar page'), url: 'https://crm.hbmarketing.hu/p/asea-top-team/egeszseg-webinar' },
+    ],
     faq: [q('Landing oldalt vagy teljes weboldalt készítetek?', 'Do you build landing pages or whole websites?', 'Mindkettőt: gyors, mobilra tervezett landing oldalakat és weboldalakat, amik konvertálnak.', 'Both: fast, mobile-first landing pages and websites that convert.'),
       q('Ki építi az oldalt?', 'Who builds the site?', 'David, a fejlesztőnk: weboldalak, landing oldalak, automatizálás.', 'David, our developer: websites, landing pages, automation.'),
       q('A hirdetést is ti futtatjátok hozzá?', 'Do you run the ads for it too?', 'Igen. Mi gyártjuk a videót, mi futtatjuk a hirdetést, és mi építjük az oldalt, ami befejezi, amit a videó elkezdett.', 'Yes. We make the video, we run the ads, and we build the page that finishes what the video started.')],
@@ -228,10 +238,13 @@ const ALL = [
       '81× ROAS for a door webshop, €216K in a week from one B2B campaign, 23× ROAS at Christmas, €0.29 per webinar registrant. Real clients, real numbers.'),
     crumb: p('Esettanulmányok', 'Case studies'),
     h1k: p('Esettanulmányok', 'Case studies'), h1t: C.results.h2,
-    lead: p('Valódi ügyfelek, valódi számok: minden esetnél ott a platform, és ahol van, az ügyfél saját szava.', 'Real clients, real numbers: each case with its platform and, where there is one, the client’s own words.'),
+    lead: p('Valódi ügyfelek, valódi számok: minden esetnél, hogy mit csináltunk, és ahol van, az ügyfél saját szava.', 'Real clients, real numbers: what we did in each case and, where there is one, the client’s own words.'),
   },
   {
-    id: 'case-door', type: 'case', parent: 'cases', res: 'o-door', uses: ['svc-ads'], path: p('/esettanulmanyok/ajto-webshop/', '/en/case-studies/door-webshop/'),
+    id: 'case-door', type: 'case', parent: 'cases', res: 'o-door', uses: ['svc-ads'],
+    cardD: p('1 forint hirdetésből 81 forint bevétel. A kampányaik folyamatosan 50× és 80× közötti megtérülést hoztak.', '€81 of revenue for every €1 of ads. Their campaigns kept bringing between 50× and 80× ROAS.'),
+    did: [p('Google Performance Max kampány', 'A Google Performance Max campaign'), p('A kampányaik folyamatos vitele', 'Running their campaigns, continuously')],
+    path: p('/esettanulmanyok/ajto-webshop/', '/en/case-studies/door-webshop/'),
     title: p('onlineajtok.hu: 81× ROAS Google Performance Maxszel · SocialStream', 'onlineajtok.hu: 81× ROAS with Google Performance Max · SocialStream'),
     desc: p('Az onlineajtok.hu ajtó webshop Google Performance Max kampányában 1 forint hirdetésből 81 forint bevétel lett. Esettanulmány valódi számokkal.',
       'In the Google Performance Max campaign of onlineajtok.hu, a door webshop, every €1 of ads brought in €81 of revenue. A case study with real numbers.'),
@@ -242,7 +255,10 @@ const ALL = [
       'We reached it in the Google Performance Max campaign of onlineajtok.hu, a door webshop: every €1 of ads brought in €81 of revenue, that is 81× ROAS. Their campaigns kept bringing between 50× and 80× ROAS.'),
   },
   {
-    id: 'case-hall', type: 'case', parent: 'cases', res: 'o-hall', quote: 1, uses: ['svc-ads'], path: p('/esettanulmanyok/b2b-csarnokepito/', '/en/case-studies/industrial-hall-builder/'),
+    id: 'case-hall', type: 'case', parent: 'cases', res: 'o-hall', quote: 1, uses: ['svc-ads'],
+    cardD: p('Bevétel egy hét alatt, egy B2B kampányból a Metán: annyi ajánlatkérés, mint korábban fél év alatt.', 'Revenue in one week from one B2B campaign on Meta: as many quote requests as in half a year before.'),
+    did: [p('Egy B2B kampány a Metán', 'One B2B campaign on Meta'), p('Rövid távú együttműködés', 'A short-term project')],
+    path: p('/esettanulmanyok/b2b-csarnokepito/', '/en/case-studies/industrial-hall-builder/'),
     title: p('B2B Facebook-hirdetés: 79M Ft egy hét alatt · SocialStream', 'B2B Facebook ads: €216K in one week · SocialStream'),
     desc: p('Egy csarnoképítő ügyfelünk azt hitte, a Facebook a fiataloknak és a webshopoknak való. Egy B2B kampány a Metán egy hét alatt 79M Ft bevételt hozott.',
       'An industrial hall builder thought Facebook was for young people and webshops. One B2B campaign on Meta brought in €216K of revenue in one week.'),
@@ -253,7 +269,10 @@ const ALL = [
       'Quote requests even where “Facebook doesn’t work”: for an industrial hall builder, one B2B campaign on Meta brought in €216K of revenue in one week.'),
   },
   {
-    id: 'case-watch', type: 'case', parent: 'cases', res: 'o-watch', quote: 2, uses: ['svc-ads'], path: p('/esettanulmanyok/karora-webshop/', '/en/case-studies/watch-webshop/'),
+    id: 'case-watch', type: 'case', parent: 'cases', res: 'o-watch', quote: 2, uses: ['svc-ads'],
+    cardD: p('Ünnepi kampány, több mint 8M Ft bevétellel. Korábban minden decemberben a hirdetési áraktól tartottak.', 'A holiday campaign with over €21K in revenue. They used to dread ad prices every December.'),
+    did: [p('Ünnepi kampány a karácsonyi szezonra', 'A holiday campaign for the Christmas season')],
+    path: p('/esettanulmanyok/karora-webshop/', '/en/case-studies/watch-webshop/'),
     title: p('Karóra webshop: 23× ROAS a karácsonyi szezonban · SocialStream', 'Watch webshop: 23× ROAS over Christmas · SocialStream'),
     desc: p('Ünnepi kampány egy karóra webshopnak: 23× ROAS és több mint 8M Ft bevétel. Esettanulmány valódi számokkal.',
       'A holiday campaign for a watch webshop: 23× ROAS and over €21K in revenue. A case study with real numbers.'),
@@ -264,7 +283,10 @@ const ALL = [
       'A holiday campaign for a watch webshop: 23× ROAS and over €21K in revenue, for a client who used to dread ad prices every December.'),
   },
   {
-    id: 'case-webinar', type: 'case', parent: 'cases', res: 'o-webinar', quote: 3, uses: ['svc-ads'], path: p('/esettanulmanyok/egeszsegugyi-webinar/', '/en/case-studies/healthcare-webinar/'),
+    id: 'case-webinar', type: 'case', parent: 'cases', res: 'o-webinar', quote: 3, uses: ['svc-ads'],
+    cardD: p('Ennyibe került egy jelentkező: körülbelül 5700 jelentkező 600K Ft-ból, pár száz helyett.', 'The cost of one registrant: about 5,700 registrants from €1,650, where they expected a few hundred.'),
+    did: [p('Hirdetések az egészségügyi webináraikra', 'Ads for their healthcare webinars')],
+    path: p('/esettanulmanyok/egeszsegugyi-webinar/', '/en/case-studies/healthcare-webinar/'),
     title: p('Webinár-jelentkezők 105 Ft-ért: egészségügyi eset · SocialStream', 'Webinar registrants at €0.29 each: a healthcare case · SocialStream'),
     desc: p('Egy egészségügyi szolgáltató webinárjára körülbelül 5700 jelentkező érkezett 600K Ft-ból: 105 Ft egy jelentkező. Pár százra számítottak.',
       'About 5,700 people registered for a healthcare provider’s webinar from €1,650: €0.29 per registrant. They expected a few hundred.'),
@@ -277,7 +299,9 @@ const ALL = [
   // the named clients, from the founder's answers (2026-11-18): what we do for them, since their first post; their
   // numbers are organic. did: the work, as a list on the page
   {
-    id: 'case-flyx', type: 'case', parent: 'cases', fig: NAMED[0], reels: ['r-flyx-1', 'r-flyx-2', 'r-flyx-3'], uses: ['svc-video', 'svc-social', 'svc-ads', 'svc-web', 'svc-auto'], path: p('/esettanulmanyok/flyx-tenerife/', '/en/case-studies/flyx-tenerife/'),
+    id: 'case-flyx', type: 'case', parent: 'cases', fig: NAMED[0], now: true,
+    cardD: p('organikus megtekintés egy reelen. Az első posztjuk óta mi forgatjuk a reeleket és visszük az oldalaikat.', 'organic views on one reel. We have shot their reels and run their pages since their first post.'),
+    reels: ['r-flyx-1', 'r-flyx-2', 'r-flyx-3'], uses: ['svc-video', 'svc-social', 'svc-ads', 'svc-web', 'svc-auto'], path: p('/esettanulmanyok/flyx-tenerife/', '/en/case-studies/flyx-tenerife/'),
     title: p('FlyX Tenerife: reelek, oldalak, foglalási rendszer · SocialStream', 'FlyX Tenerife: reels, pages and a booking system · SocialStream'),
     desc: p('Az első posztjuk óta mi visszük a FlyX Tenerife online jelenlétét: reelek, promófilm, oldalak, hirdetések, foglalási rendszer és automatizáció.',
       'Since their first post we have run FlyX Tenerife’s whole online presence: reels, promo film, pages, ads, their booking system and automation.'),
@@ -288,7 +312,9 @@ const ALL = [
     did: [p('Reelek: forgatás és vágás', 'Reels: shooting and editing'), p('A promófilmjük', 'Their promo film'), p('Az oldalaik vezetése', 'Running their pages'), p('Hirdetések', 'Ads'), p('A foglalási rendszerük, mi programoztuk', 'Their booking system, programmed by us'), p('Véleménykezelés', 'Reputation management'), p('Pénzügyi és adminisztratív automatizáció', 'Finance and admin automation'), p('Influenszer-együttműködések', 'Influencer work')],
   },
   {
-    id: 'case-enzo', type: 'case', parent: 'cases', fig: NAMED[1], reels: ['r-enzo-1', 'r-enzo-2'], uses: ['svc-video', 'svc-social', 'svc-strat', 'svc-ads'], path: p('/esettanulmanyok/prof-enzo/', '/en/case-studies/prof-enzo/'),
+    id: 'case-enzo', type: 'case', parent: 'cases', fig: NAMED[1], now: true,
+    cardD: p('organikus megtekintés a Facebookon, 33K követő. Az első posztja óta mi készítjük a videóit.', 'organic views on Facebook, 33K followers. We have made his videos since his first post.'),
+    reels: ['r-enzo-1', 'r-enzo-2'], uses: ['svc-video', 'svc-social', 'svc-strat', 'svc-ads'], path: p('/esettanulmanyok/prof-enzo/', '/en/case-studies/prof-enzo/'),
     title: p('Prof Enzo: 9,8M+ organikus megtekintés a Facebookon · SocialStream', 'Prof Enzo: 9.8M+ organic views on Facebook · SocialStream'),
     desc: p('Prof Enzo animált MI-orvos, aki az egészséges életről beszél. Az első posztja óta mi készítjük a videóit és visszük az oldalát: 9,8M+ organikus megtekintés.',
       'Prof Enzo, an animated AI doctor, talks about healthy living. Since his first post we have made his videos and run his page: 9.8M+ organic views.'),
@@ -297,6 +323,165 @@ const ALL = [
     lead: p('Prof Enzo animált MI-orvos karakter: az egészséges életmódról, étkezésről, szokásokról és a jóllétről beszél, és doTERRA-termékeket ajánl. Az első posztja óta mi készítjük a videóit, mi visszük a Facebook-oldalát és mi tervezzük a stratégiáját; az oldal organikusan nőtt 9,8M+ megtekintésre és 33K követőre.',
       'Prof Enzo is an animated AI doctor character who talks about healthy living, healthy eating, good habits and well-being, and recommends doTERRA products. Since his first post we have made his videos, run his Facebook page and planned its strategy; the page grew organically to 9.8M+ views and 33K followers.'),
     did: [p('A videók, az ötlettől a vágásig', 'The videos, from idea to edit'), p('A Facebook-oldal vezetése', 'Running the Facebook page'), p('Stratégia: mit posztol az oldal és miért', 'Strategy: what the page posts and why'), p('Hirdetések, amik érdeklődőket hoznak, nem megtekintést', 'Ads that bring in leads, not views')],
+  },
+  // Every client the founder named has its own case page (the founder, 2026-11-28: "mindegyiknek legyen egy case study
+  // aloldala ... melyiknek mi volt a sztoria, és mit csináltam velük"). client: the card it shows (CLIENTS), the same
+  // card wherever the client appears, each going here. Their words say only what the founder's messages (2026-11-27,
+  // 2026-11-28), the case-study PDF (Esettanulmányok, vélemények.pdf) and the client's own review say; nothing else.
+  // now: work that goes on (the heading over `did` says so). The property client is never named (no consent will
+  // come, the founder 2026-11-28): the luxury real estate company, in every language and address.
+  {
+    id: 'case-hoof', type: 'case', parent: 'cases', client: 'hoof', quote: 0, now: true, uses: ['svc-ads'], path: p('/esettanulmanyok/hoofbutor/', '/en/case-studies/hoofbutor/'),
+    title: p('Hoofbútor: 28× ROAS egy bútor webshopnak · SocialStream', 'Hoofbútor: 28× ROAS for a furniture webshop · SocialStream'),
+    desc: p('A Hoofbútor egyszer már leállította a Facebook-hirdetéseit, mert nem érte meg. Velünk újraindultak, és az évek alatt összesen 28× lett a megtérülés.',
+      'Hoofbútor had once switched off its Facebook ads because they did not pay. They started again with us, and over the years the return came to 28× in total.'),
+    crumb: p('Hoofbútor', 'Hoofbútor'),
+    h1k: p('Hoofbútor · Bútor webshop', 'Hoofbútor · Furniture webshop'),
+    h1t: p('<em>28×</em> megtérülés, az évek alatt összesen.', '<em>28×</em> return on ad spend, over the years in total.'),
+    lead: p('A Hoofbútor egyszer már leállította a Facebook-hirdetéseit, mert egyszerűen nem érte meg. Olivérrel adtak egy újabb esélyt a Facebooknak: már az induláskor jött vásárlás, egy-két hét alatt felpörgött a kampány, és azóta is mi futtatjuk a hirdetéseiket. Az évek alatt összesen 1 forint hirdetésből 28 forint bevétel lett.',
+      'Hoofbútor had once switched off its Facebook ads because they simply did not pay. They gave Facebook another chance with Olivér: the first purchase came at launch, the campaign picked up within a week or two, and we have run their ads ever since. Over the years in total, every €1 of ads brought in €28 of revenue.'),
+    did: [p('Újraindítottuk a Facebook-hirdetéseiket', 'We restarted their Facebook ads'), p('Azóta is mi futtatjuk a kampányaikat', 'We have run their campaigns ever since')],
+  },
+  {
+    // one page for both of Karaja's cards: the webshop's (karajaShop) and the workshops' (karajaEvents)
+    id: 'case-karaja', type: 'case', parent: 'cases', client: 'karajaShop', uses: ['svc-ads'], path: p('/esettanulmanyok/karaja-makeup-hungary/', '/en/case-studies/karaja-makeup-hungary/'),
+    title: p('Karaja Makeup Hungary: 15× ROAS a Google-on · SocialStream', 'Karaja Makeup Hungary: 15× ROAS on Google · SocialStream'),
+    desc: p('Évekig mi hirdettük a Karaja Makeup Hungary webshopját és workshopjait: 15× megtérülés a Google-on, 200+ eladás a Facebookról, több száz jelentkező.',
+      'For years we ran the ads for Karaja Makeup Hungary’s webshop and workshops: 15× ROAS on Google, 200+ sales from Facebook, hundreds of sign-ups.'),
+    crumb: p('Karaja Makeup Hungary', 'Karaja Makeup Hungary'),
+    h1k: p('Karaja Makeup Hungary · Kozmetikai webshop', 'Karaja Makeup Hungary · Cosmetics webshop'),
+    h1t: p('<em>15×</em> megtérülés a Google-kampányaikban.', '<em>15×</em> return on their Google campaigns.'),
+    lead: p('A Karaja Makeup Hungarynek évekig mi csináltuk az értékesítési hirdetéseket és a workshop-bemutatóik hirdetéseit is. A Google-kampányaik átlagosan 15× megtérülést hoztak, a Facebook-hirdetéseinkből több mint 200 eladás jött, egyenként nagyjából 2500 Ft-ért, a workshopokra pedig több száz jelentkező érkezett az ország minden pontjáról.',
+      'For years we made Karaja Makeup Hungary’s sales ads and the ads for their workshop demos. Their Google campaigns brought 15× ROAS on average, our Facebook ads brought in over 200 sales at about €6.84 each, and several hundred people signed up for the workshops from all over the country.'),
+    did: [p('Értékesítési hirdetések a Facebookon', 'Sales ads on Facebook'), p('Google-kampányok', 'Google campaigns'), p('Hirdetések a workshop-bemutatóikra, évekig', 'Ads for their workshop demos, for years')],
+  },
+  {
+    // the PDF's "9x alacsonyabb költség eredményenként"; the webshop stays unnamed
+    id: 'case-traffic', type: 'case', parent: 'cases', client: 'traffic', anon: true, uses: ['svc-ads'], path: p('/esettanulmanyok/forgalmi-kampany/', '/en/case-studies/traffic-campaign/'),
+    title: p('Forgalmi kampány: 9× olcsóbb kattintás egy webshopnak · SocialStream', 'Traffic campaign: clicks 9× cheaper for a webshop · SocialStream'),
+    desc: p('Egy webshop korábbi hirdetései 0,18 €-ba kerültek kattintásonként. Az általunk készített hirdetésekkel egy kattintás 0,02 € lett, egy oldalmegtekintés 0,03 €.',
+      'A webshop’s earlier ads cost €0.18 a click. With the ads we made, a click cost €0.02 and a landing page view €0.03.'),
+    crumb: p('Forgalmi kampány', 'Traffic campaign'),
+    h1k: p('Webshop · Forgalmi kampány', 'Webshop · Traffic campaign'),
+    h1t: p('<em>9×</em> olcsóbb kattintás.', 'Clicks <em>9×</em> cheaper.'),
+    lead: p('Ennek a webshopnak a weboldal forgalma volt a cél. A korábbi, saját hirdetéseik linkkattintásra voltak optimalizálva, és átlagosan 0,18 €-ba kerültek kattintásonként. Az általunk készített hirdetéseket közösen indítottuk el: egy linkkattintás 0,02 €-ba, egy érkezésioldal-megtekintés pedig 0,03 €-ba került.',
+      'This webshop wanted traffic to its website. Its own earlier ads were optimised for link clicks and cost €0.18 a click on average. We launched the ads we made together with them: a link click cost €0.02 and a landing page view €0.03.'),
+    did: [p('Új hirdetések a forgalmi kampányukhoz', 'New ads for their traffic campaign'), p('A kampány elindítása, közösen velük', 'Launching the campaign, together with them')],
+  },
+  {
+    id: 'case-realbeauty', type: 'case', parent: 'cases', client: 'realbeauty', uses: ['svc-ads'], path: p('/esettanulmanyok/realbeauty/', '/en/case-studies/realbeauty/'),
+    title: p('Realbeauty.hu: dupla bevétel az első hónapban · SocialStream', 'Realbeauty.hu: revenue doubled in the first month · SocialStream'),
+    desc: p('Kis, induló kozmetikai webshop ingadozó bevétellel. 2023 júliusában kezdtünk velük, és az első hónapban megdupláztuk a legjobb havi bevételüket.',
+      'A small, new cosmetics webshop whose revenue went up and down. We started in July 2023 and doubled their best month’s revenue in the first month.'),
+    crumb: p('Realbeauty.hu', 'Realbeauty.hu'),
+    h1k: p('Realbeauty.hu · Kozmetikai webshop', 'Realbeauty.hu · Cosmetics webshop'),
+    h1t: p('<em>2×</em> bevétel már az első hónapban.', '<em>2×</em> revenue in the very first month.'),
+    lead: p('A Realbeauty.hu kis, induló kozmetikai webshop volt, a bevételük erősen ingadozott. 2023 júliusában kezdtünk velük dolgozni Facebook- és Instagram-hirdetésekkel, és az első hónapban megdupláztuk az addigi legjobb havi bevételüket. A hirdetéseik ezután is eredményesen futottak.',
+      'Realbeauty.hu was a small, new cosmetics webshop whose revenue went up and down a lot. We started working with them in July 2023 with Facebook and Instagram ads, and in the first month we doubled their best month’s revenue so far. Their ads kept running well after that.'),
+    did: [p('Facebook- és Instagram-hirdetések, 2023 júliusától', 'Facebook and Instagram ads, from July 2023')],
+  },
+  {
+    // ZsM is the ZS&M Smart brand: the two smartwatch ads (r-watch-*) are theirs (the founder, 2026-11-28)
+    id: 'case-zsm', type: 'case', parent: 'cases', client: 'zsm', reels: ['r-watch-1', 'r-watch-2'], uses: ['svc-ads', 'svc-video'], path: p('/esettanulmanyok/zsm-sportruhazat/', '/en/case-studies/zsm-sportruhazat/'),
+    title: p('ZsM Sportruházat: 800 Ft egy okosóra-eladás · SocialStream', 'ZsM Sportruházat: €2.19 per smartwatch sale · SocialStream'),
+    desc: p('A ZsM Sportruházattal hosszabb ideig dolgoztunk: Facebook- és Instagram-hirdetések és okosóra-reklámok. Az első karácsonyi kampányukban egy eladás 800 Ft-ba került.',
+      'We worked with ZsM Sportruházat for a long time: Facebook and Instagram ads and smartwatch ads. In their first Christmas campaign a sale cost €2.19.'),
+    crumb: p('ZsM Sportruházat', 'ZsM Sportruházat'),
+    h1k: p('ZsM Sportruházat · Webshop', 'ZsM Sportruházat · Webshop'),
+    h1t: p('<em>800 Ft</em> egy okosóra-eladás.', '<em>€2.19</em> per smartwatch sale.'),
+    lead: p('A ZsM Sportruházat webshoppal hosszabb ideig dolgoztunk együtt: Facebook- és Instagram-hirdetéseket futtattunk nekik, és mi készítettük az okosóra-reklámjaikat is. Az első karácsonyi kampányukban egy okosóra eladása 800 Ft hirdetési költségbe került.',
+      'We worked with the ZsM Sportruházat webshop for a long time: we ran their Facebook and Instagram ads and made their smartwatch ads too. In their first Christmas campaign, one smartwatch sale cost €2.19 in ads.'),
+    did: [p('Facebook- és Instagram-hirdetések, hosszabb ideig', 'Facebook and Instagram ads, over a long time'), p('Az első karácsonyi kampányuk', 'Their first Christmas campaign'), p('Valentin-napi reklám a V89-es okosórájukhoz', 'A Valentine’s Day ad for their V89 smartwatch'), p('Egy videó, amelyben egy tartalomgyártó mutatja be az órát', 'A video of a creator presenting the watch')],
+  },
+  {
+    // the cost per lead the founder chose to print (2026-11-28): 2500-3500 Ft in the best period, 2024
+    id: 'case-tony', type: 'case', parent: 'cases', client: 'tony', uses: ['svc-ads'], path: p('/esettanulmanyok/tony-web-studio/', '/en/case-studies/tony-web-studio/'),
+    title: p('Tony Web Studio: 200+ lead Facebook-hirdetésekből · SocialStream', 'Tony Web Studio: 200+ leads from Facebook ads · SocialStream'),
+    desc: p('Hónapokon át gyűjtöttünk leadeket a Tony Web Studiónak Facebook- és Instagram-hirdetésekkel: több mint 200 érdeklődő, a legjobb időszakban 2500–3500 Ft-ért.',
+      'For months we collected leads for Tony Web Studio with Facebook and Instagram ads: over 200 prospects, at €6.84 to €9.58 each in the best period.'),
+    crumb: p('Tony Web Studio', 'Tony Web Studio'),
+    h1k: p('Tony Web Studio · Webstúdió', 'Tony Web Studio · Web studio'),
+    h1t: p('<em>200+</em> lead hirdetésekből.', '<em>200+</em> leads from ads.'),
+    lead: p('A Tony Web Studiónak hónapokon át mi gyűjtöttük a leadeket Facebook- és Instagram-hirdetésekkel. Több mint 200 érdeklődő jött belőlük. A legjobb időszakban, 2024-ben egy lead nagyjából 2500–3500 Ft-ba került.',
+      'For months we collected leads for Tony Web Studio with Facebook and Instagram ads. They brought in over 200 prospects. In the best period, in 2024, a lead cost roughly €6.84 to €9.58.'),
+    did: [p('Leadgyűjtő Facebook- és Instagram-hirdetések, hónapokon át', 'Lead ads on Facebook and Instagram, over several months')],
+  },
+  {
+    // the Church's Hungarian name in the founder's form (2026-11-28); English and Spanish keep the official names
+    id: 'case-church', type: 'case', parent: 'cases', client: 'church', uses: ['svc-ads', 'svc-web', 'svc-social'], path: p('/esettanulmanyok/husveti-kampany/', '/en/case-studies/easter-campaign/'),
+    title: p('Húsvéti kampány 30+ országban és nyelven · SocialStream', 'An Easter campaign in 30+ countries and languages · SocialStream'),
+    desc: p('Az Utolsó Napi Szentek Jézus Krisztus Egyházának húsvéti kampánya Európa-szerte, több mint 30 országban és nyelven: hirdetések, weboldal és tanácsadás.',
+      'The Easter campaign of The Church of Jesus Christ of Latter-day Saints across Europe, in over 30 countries and languages: ads, a website and consulting.'),
+    crumb: p('Húsvéti kampány', 'Easter campaign'),
+    h1k: p('Utolsó Napi Szentek Jézus Krisztus Egyháza · Húsvéti kampány', 'The Church of Jesus Christ of Latter-day Saints · Easter campaign'),
+    h1t: p('<em>30+</em> ország és nyelv egy kampányban.', '<em>30+</em> countries and languages in one campaign.'),
+    lead: p('Az Utolsó Napi Szentek Jézus Krisztus Egyházának húsvéti kampányát Európa-szerte, több mint 30 országban és nyelven futtattuk: hirdetések az Instagramon, a Facebookon és a YouTube-on, egy weboldallal. Közösségi média tanácsadást is adtunk nekik.',
+      'We ran the Easter campaign of The Church of Jesus Christ of Latter-day Saints across Europe, in over 30 countries and languages: ads on Instagram, Facebook and YouTube, with a website. We also gave them social media consulting.'),
+    did: [p('Hirdetések az Instagramon, a Facebookon és a YouTube-on', 'Ads on Instagram, Facebook and YouTube'), p('Több mint 30 ország és nyelv', 'Over 30 countries and languages'), p('Weboldal a kampányhoz', 'A website for the campaign'), p('Közösségi média tanácsadás', 'Social media consulting')],
+  },
+  {
+    // never named (see CLIENTS.bgp): the founder's own work as a Meta Marketing Pro; whole account, October 2022 to
+    // February 2023. €: 2 623 941 Ft = €7,178, 2 622 409 Ft = €7,173 (costs rounded up)
+    id: 'case-bgp', type: 'case', parent: 'cases', client: 'bgp', anon: true, didH: p('Mit csinált Olivér?', 'What Olivér did'), uses: ['svc-ads', 'svc-strat'], path: p('/esettanulmanyok/luxusingatlan/', '/en/case-studies/luxury-real-estate/'),
+    title: p('Luxusingatlan-cég: +130% lead ugyanannyi pénzből · SocialStream', 'Luxury real estate: +130% leads for the same spend · SocialStream'),
+    desc: p('Olivér Meta Marketing Pro-ként négy hónapig adott tanácsot egy luxusingatlan-cég Meta-hirdetéseihez: havi 84 helyett 193 lead, egy forinttal sem több pénzből.',
+      'As a Meta Marketing Pro, Olivér advised a luxury real estate company on its Meta ads for four months: 193 leads a month instead of 84, not a cent more spent.'),
+    crumb: p('Luxusingatlan-cég', 'Luxury real estate company'),
+    h1k: p('Luxusingatlan-cég · Olivér, Meta Marketing Pro-ként', 'Luxury real estate company · Olivér, as a Meta Marketing Pro'),
+    h1t: p('<em>+130%</em> lead, egy forinttal sem több pénzből.', '<em>+130%</em> leads, not a cent more spent.'),
+    lead: p('Ezt az eredményt Olivér, az alapítónk érte el Meta Marketing Pro-ként, folyamatos tanácsadással. 2022 októberében a fiók összes kampánya együtt 2 623 941 Ft-ból 84 leadet hozott, és volt olyan kampány, ahol egyetlen lead 181 627 Ft-ba került. 2023. január 29. és február 27. között ugyanennyi pénzből (2 622 409 Ft) 193 lead jött: egy lead átlagosan 13 588 Ft lett a korábbi 31 237 Ft helyett.',
+      'Olivér, our founder, reached this as a Meta Marketing Pro, with continuous advice. In October 2022 every campaign in the account together brought 84 leads from €7,178, and one campaign was paying €496.80 for a single lead. Between 29 January and 27 February 2023 the same money (€7,173) brought 193 leads: a lead cost €37.17 on average instead of €85.45.'),
+    did: [p('Folyamatos tanácsadás a Meta-hirdetéseikhez, 2022 októberétől 2023 februárjáig', 'Continuous advice on their Meta ads, from October 2022 to February 2023')],
+  },
+  {
+    // r-soskut: Bridle Up Hope's own clip, already among the site's reels
+    id: 'case-bridle', type: 'case', parent: 'cases', client: 'bridle', reels: ['r-soskut'], uses: ['svc-video', 'svc-ads', 'svc-web', 'svc-auto'], path: p('/esettanulmanyok/bridle-up-hope/', '/en/case-studies/bridle-up-hope/'),
+    title: p('Bridle Up Hope: a marketingjük indulása Magyarországon · SocialStream', 'Bridle Up Hope: starting their marketing in Hungary · SocialStream'),
+    desc: p('A Bridle Up Hope alapítványnak mi indítottuk el a marketingjét Magyarországon: fotó és videó, hirdetések, jelentkezési és adományozási platform, e-mail és CRM.',
+      'We started the Bridle Up Hope foundation’s marketing in Hungary: photo and video, ads, sign-up and donation platforms, email and a CRM.'),
+    crumb: p('Bridle Up Hope', 'Bridle Up Hope'),
+    h1k: p('Bridle Up Hope · Alapítvány', 'Bridle Up Hope · Foundation'),
+    h1t: p('Elindítottuk a marketingjüket <em>Magyarországon</em>.', 'We started their marketing <em>in Hungary</em>.'),
+    lead: p('A Bridle Up Hope alapítványnak mi indítottuk el a marketingjét Magyarországon. Fotózást és videózást szerveztünk a nyílt napjaikra, közösségi média hirdetéseket futtattunk, és mi adtuk nekik a jelentkezési és az adományozási platformot, az e-mail marketinget és a CRM-rendszert.',
+      'We started the Bridle Up Hope foundation’s marketing in Hungary. We organised photo and video at their open days, ran social media ads, and gave them their sign-up and donation platforms, email marketing and a CRM.'),
+    did: [p('Fotózás és videózás a nyílt napjaikon', 'Photo and video at their open days'), p('Közösségi média hirdetések', 'Social media ads'), p('Jelentkezési platform', 'A sign-up platform'), p('Adományozási platform', 'A donation platform'), p('E-mail marketing', 'Email marketing'), p('CRM-rendszer', 'A CRM')],
+  },
+  {
+    // Rita's words (C.voices.quotes[4]) beside it; the salon's site linked from the page
+    id: 'case-ritas', type: 'case', parent: 'cases', client: 'ritas', quote: 4, url: 'https://ritasbeautycorner.hu/', uses: ['svc-web', 'svc-social', 'svc-ads'], path: p('/esettanulmanyok/ritas-beauty-corner/', '/en/case-studies/ritas-beauty-corner/'),
+    title: p('Rita’s Beauty Corner: weboldal és teljes marketing · SocialStream', 'Rita’s Beauty Corner: website and all marketing · SocialStream'),
+    desc: p('Rita’s Beauty Corner szépségszalon: az indulásuk után mi csináltuk a weboldalukat és a teljes marketingjüket, a Facebooktól és az Instagramtól a hirdetésekig.',
+      'Rita’s Beauty Corner, a beauty salon: after it opened we made its website and all of its marketing, from Facebook and Instagram to the ads.'),
+    crumb: p('Rita’s Beauty Corner', 'Rita’s Beauty Corner'),
+    h1k: p('Rita’s Beauty Corner · Szépségszalon', 'Rita’s Beauty Corner · Beauty salon'),
+    h1t: p('A weboldal és a <em>teljes marketing</em>.', 'The website and <em>all of the marketing</em>.'),
+    lead: p('Rita az üzlete indulása után látta, hogy hatékony marketingre van szüksége, és profi csapatot keresett hozzá. Mi készítettük el a weboldalát, és mi csináltuk a teljes marketingjét: a Facebookot, az Instagramot és a hirdetéseket. Az eredmények rövid időn belül megjöttek.',
+      'After opening the salon, Rita saw it needed effective marketing and looked for a professional team. We built the salon’s website and did all of its marketing: Facebook, Instagram and the ads. Results came within a short time.'),
+    did: [p('A weboldaluk', 'The salon’s website'), p('Facebook és Instagram', 'Facebook and Instagram'), p('Hirdetések', 'Ads')],
+  },
+  {
+    id: 'case-lunelle', type: 'case', parent: 'cases', client: 'lunelle', url: 'https://lunelleclinic.hu/', uses: ['svc-web'], path: p('/esettanulmanyok/lunelle-aesthetics/', '/en/case-studies/lunelle-aesthetics/'),
+    title: p('Lunelle Aesthetics: az eredeti weboldaluk · SocialStream', 'Lunelle Aesthetics: their original website · SocialStream'),
+    desc: p('A budapesti Lunelle Aesthetics esztétikai klinika eredeti weboldalát mi készítettük. Azóta ők viszik, és csak nagyon kicsit változtattak rajta.',
+      'We built the original website of Lunelle Aesthetics, an aesthetics clinic in Budapest. They have run it themselves since and changed it only very slightly.'),
+    crumb: p('Lunelle Aesthetics', 'Lunelle Aesthetics'),
+    h1k: p('Lunelle Aesthetics · Esztétikai klinika, Budapest', 'Lunelle Aesthetics · Aesthetics clinic, Budapest'),
+    h1t: p('Az eredeti weboldalukat <em>mi készítettük</em>.', 'We built their <em>original website</em>.'),
+    lead: p('A budapesti Lunelle Aesthetics esztétikai klinika eredeti weboldalát mi készítettük. Utána átvették, azóta ők viszik, és csak nagyon kicsit változtattak rajta.',
+      'We built the original website of Lunelle Aesthetics, an aesthetics clinic in Budapest. Then they took it over, have run it themselves since, and changed it only very slightly.'),
+    did: [p('Az eredeti weboldaluk', 'Their original website'), p('Az átadás, hogy ők vihessék tovább', 'The handover, so they could run it themselves')],
+  },
+  {
+    id: 'case-dorombolda', type: 'case', parent: 'cases', client: 'dorombolda', uses: ['svc-ads'], path: p('/esettanulmanyok/dorombolda-cicahotel/', '/en/case-studies/dorombolda-cicahotel/'),
+    title: p('Dorombolda Cicahotel: kezdőtőke az első hirdetésekből · SocialStream', 'Dorombolda Cicahotel: starting capital from ads · SocialStream'),
+    desc: p('A Dorombolda Cicahotelnek mi indítottuk el az első Facebook- és Instagram-hirdetéseit, és ezekből jött össze a kezdőtőke a további fejlődésükhöz.',
+      'We started the first Facebook and Instagram ads for Dorombolda Cicahotel, a cat hotel, and they brought in the starting capital for its next steps.'),
+    crumb: p('Dorombolda Cicahotel', 'Dorombolda Cicahotel'),
+    h1k: p('Dorombolda Cicahotel · Macskahotel', 'Dorombolda Cicahotel · Cat hotel'),
+    h1t: p('Az első hirdetésekből lett a <em>kezdőtőke</em>.', 'Their first ads raised the <em>starting capital</em>.'),
+    lead: p('A Dorombolda Cicahotelnek mi indítottuk el az első hirdetéseit a Facebookon és az Instagramon. Ezekből jött össze az a kezdőtőke, amivel tovább tudtak fejlődni.',
+      'We started the first ads on Facebook and Instagram for Dorombolda Cicahotel, a cat hotel. Those ads brought in the starting capital it needed to keep growing.'),
+    did: [p('Az első Facebook- és Instagram-hirdetéseik', 'Their first Facebook and Instagram ads')],
   },
   // The interest media explainer and the fields we work in (the founder, 2026-11-26: "Explainer + industry pages", then
   // "all 8 above": the home page's four groups and two more, health and wellness, tourism and experiences). Drafts

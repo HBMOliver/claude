@@ -323,6 +323,21 @@ a.pg-case { color: inherit; text-decoration: none; transition: background 200ms;
 .mx-stat .pg-more-l svg { color: var(--pink); }
 @media (hover: hover) { .mx-stat:has(.pg-card-link):hover, .mx-who-grid .mx-card:has(.pg-card-link):hover { background: rgba(255, 255, 255, 0.08); } .mx-card:has(.pg-card-link):hover .pg-more-l svg { transform: translateX(3px); } }
 /* "all case studies", "all six fields": a quiet pill under the cards */
+/* samples of our pages (the website page, 2026-11-28): each first screen in a browser frame, two to a row */
+.pg-sample-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pg-sample { display: flex; flex-direction: column; padding: 14px 14px 24px; }
+.pg-shot { border-radius: 14px; overflow: hidden; background: #0b0d16; box-shadow: 0 0 0 1px var(--line2), 0 22px 44px -24px rgba(0, 0, 0, 0.7); }
+.pg-shot-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: rgba(255, 255, 255, 0.06); }
+.pg-shot-bar i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.pg-shot-bar b { min-width: 0; margin-left: 10px; font: 500 12px/1 var(--font-b); color: var(--fg3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-shot img { display: block; width: 100%; height: auto; }
+.pg-sample .who { margin: 18px 6px 0; font: 600 11.5px/1.3 var(--font-b); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg3); }
+.pg-sample .k { margin: 6px 6px 0; font: 700 clamp(1.25rem, 1.8vw, 1.55rem)/1.2 var(--font-d); letter-spacing: -0.02em; }
+.pg-sample-go { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 16px 6px 0; }
+.pg-sample-go a { display: inline-flex; align-items: center; gap: 7px; font: 600 14px/1 var(--font-b); color: var(--fg); text-decoration: none; }
+.pg-sample-go a svg { width: 14px; height: 14px; color: var(--pink); transition: transform 260ms var(--out); }
+@media (hover: hover) { .pg-sample-go a:hover svg { transform: translateX(3px); } }
+@media (max-width: 760px) { .pg-sample-grid { grid-template-columns: minmax(0, 1fr); } }
 .pg-all { margin: 26px 0 0; }
 .pg-all.center { text-align: center; }
 .pg-all a { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line2); color: var(--fg); font: 600 15px/1 var(--font-b); text-decoration: none; transition: background 200ms; }

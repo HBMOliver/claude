@@ -54,6 +54,8 @@ const PULSE = ['p', 'form', 'survey', 'survey-assets', 'book', 'a', 'r', 'embed'
 const read = f => fs.readFileSync(f, 'utf8');
 for (const f of Object.values(OG)) if (!fs.existsSync(f)) throw new Error(f + ' is missing: run tools/og.mjs');
 
+// a case or client card's line, in characters (two or three lines on a computer, 2026-11-28)
+const CARD_TEXT = [80, 130];
 // the pages, each in every language
 const pages = [];
 for (const pg of PAGES) for (const l of LANGS) {
@@ -61,6 +63,13 @@ for (const pg of PAGES) for (const l of LANGS) {
   const html = renderPage(pg, l), file = pg.path[l].replace(/^\//, '') + 'index.html';
   const visible = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   if (/—/.test(visible)) throw new Error(`${file}: an em dash in the visible copy, the title or the description`);
+  // the cards of a grid read as one set (the founder, 2026-11-28: one card's text ran long, two beside it were one
+  // line): every case and client card's line is CARD_TEXT long in every language (the first screen's card is exempt)
+  for (const m of html.matchAll(/<(a|article) class="mx-card mx-stat pg-case[^"]*"[^>]*\bdata-r\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+    const d = /<p class="d">([\s\S]*?)<\/p>/.exec(m[2]);
+    const text = d && d[1].replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (x, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]).trim();
+    if (text && (text.length < CARD_TEXT[0] || text.length > CARD_TEXT[1])) throw new Error(`${file}: a card's line is ${text.length} characters, not ${CARD_TEXT.join(' to ')}: ${text}`);
+  }
   if (!/^<!doctype html>\s*<html lang="(hu|en|es)">/i.test(html) || !html.includes(`<html lang="${l}">`)) throw new Error(file + ' is not a complete page in its language');
   for (const need of ['<meta charset="utf-8">', '<meta name="viewport"', '<link rel="icon"', '<link rel="manifest"', `<link rel="canonical" href="${url(pg, l)}">`, 'hreflang="x-default"'])
     if (!html.includes(need)) throw new Error(file + ' has no ' + need);

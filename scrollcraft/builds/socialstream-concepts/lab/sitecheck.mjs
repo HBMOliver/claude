@@ -124,13 +124,23 @@ for (const pg of pages) {
     ok(at + ' FAQ data has every question shown', fq && fq.mainEntity.length === shownQ && shownQ > 8, (fq && fq.mainEntity.length) + ' vs ' + shownQ);
   }
   if (KIND.about.test(pg.path)) ok(at + ' the team as people', g.filter(n => n['@type'] === 'Person').length === 4);
-  // case studies: the hub lists every case as a link; a case sits under the hub and shows its number on its first screen
-  if (KIND.cases.test(pg.path)) ok(at + ' the case studies as a collection, each case linked', !!node('CollectionPage') && (html.match(/<a class="mx-card mx-stat pg-case" href="/g) || []).length >= 4);
+  // case studies: the hub lists every case as a link, as many as its list for search engines; a case sits under the hub
+  // and shows its number (a named client without one, its name) on its first screen, then the three nearest cases and
+  // a way to all of them (since 2026-11-28 every client the founder named has a case page)
+  if (KIND.cases.test(pg.path)) {
+    const list = node('CollectionPage') && node('CollectionPage').mainEntity, cards = (html.match(/<a class="mx-card mx-stat pg-case[^"]*" href="/g) || []).length;
+    ok(at + ' the case studies as a collection, each case linked', !!list && cards >= 18 && cards === list.itemListElement.length, cards + ' cards, ' + (list && list.itemListElement.length) + ' listed');
+  }
   if (KIND.caseOne.test(pg.path)) {
     const bc = node('BreadcrumbList');
     ok(at + ' a case under the case studies', bc && bc.itemListElement.length === 3 && KIND.cases.test(bc.itemListElement[1].item), JSON.stringify(bc && bc.itemListElement.map(i => i.item)));
-    ok(at + ' the case shows its number on its first screen', /<div class="pg-case-art">\s*<article class="mx-card mx-stat pg-case[^"]*"[^>]*>[\s\S]*?<p class="n num">/.test(html));
+    ok(at + ' the case shows its number or its name on its first screen', /<div class="pg-case-art">\s*<article class="mx-card mx-stat pg-case[^"]*"[^>]*>[\s\S]*?<p class="n( num)?">/.test(html));
+    const more = (html.match(/<section class="mx-res pg-res" aria-labelledby="oc-h">[\s\S]*?<\/section>/) || [''])[0];
+    ok(at + ' three more cases and a way to all of them', (more.match(/<a class="mx-card mx-stat pg-case[^"]*" href="/g) || []).length === 3 && /class="pg-all center"[^>]*><a href="[^"]+"/.test(more));
   }
+  // every case or client card opens its case page (2026-11-28: some opened and some did not)
+  const grid = [...html.matchAll(/<(a|article) class="mx-card mx-stat pg-case[^"]*"([^>]*)\bdata-r\b/g)];
+  ok(at + ' every case and client card opens its case page', grid.every(m => m[1] === 'a' && KIND.caseOne.test(new URL((/href="([^"]+)"/.exec(m[2]) || [, '/'])[1], S.base).pathname)), grid.filter(m => m[1] !== 'a').length + ' not links');
   // every link inside the site goes somewhere that exists
   for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
     const [p, frag] = m[1].split('#'), target = p.endsWith('/') ? p.slice(1) + 'index.html' : p.slice(1);
@@ -153,7 +163,7 @@ for (const [loc, hd] of Object.entries(heads)) for (const l of Object.keys(hd.al
 const dup = k => { const s = Object.values(heads).map(h => h[k]); return s.filter((x, i) => s.indexOf(x) !== i); };
 ok('every title is used once', dup('title').length === 0, dup('title').join(' | '));
 ok('every description is used once', dup('desc').length === 0, dup('desc').join(' | '));
-if (heads[HU + '/']) ok('the home page keeps its title', heads[HU + '/'].title === 'SocialStream · Interest media ügynökség', heads[HU + '/'].title);
+if (heads[HU + '/']) ok('the home page keeps its title', heads[HU + '/'].title === 'SocialStream · Interest media ügynökség: videó, social, hirdetés', heads[HU + '/'].title);
 
 // each domain's robots.txt, llms.txt, top level and manifest
 const PULSE = ['p', 'form', 'survey', 'survey-assets', 'book', 'a', 'r', 'embed', 'd', 't', 'c', 'o', 'u', 'm', 'chat', 'api', 'fonts', 'page-assets', 'w', 'ct', 'socialstream', 'healthz', '.well-known', 'portal'];
@@ -237,7 +247,7 @@ for (const [dev, opts] of [['desktop', { viewport: { width: 1440, height: 900 } 
     }
     if (pg.loc === HU + '/') {
       const head = await p.evaluate(() => ({ title: document.title, canon: document.querySelector('link[rel=canonical]')?.href }));
-      ok(dev + ' home title', head.title === 'SocialStream · Interest media ügynökség', head.title);
+      ok(dev + ' home title', head.title === 'SocialStream · Interest media ügynökség: videó, social, hirdetés', head.title);
       ok(dev + ' home canonical', head.canon === HU + '/');
       // the EN link opens the English page, with the claim in English
       await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400);

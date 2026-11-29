@@ -17,6 +17,9 @@ import { filmSrc } from './films.mjs';
 
 const SERVICES = PAGES.filter(pg => pg.type === 'service');
 const CASES = PAGES.filter(pg => pg.type === 'case');
+// the cases built on a result (the home page's stats, FlyX's and Prof Enzo's numbers); the others are the named
+// clients' own pages (client: their card in CLIENTS), each since 2026-11-28
+const RESULT_CASES = CASES.filter(pg => !pg.client);
 // the fields we work in (each with its page), and pages that may be drafts: only those built here are linked
 const INDUSTRIES = PAGES.filter(pg => pg.type === 'industry');
 const built = ids => ids.map(byId).filter(Boolean);
@@ -42,6 +45,14 @@ const CW = {
   allCases: { hu: 'Minden esettanulmány', en: 'All case studies' },
   allFields: { hu: 'Mind a hat terület és az ügyfeleink', en: 'All six fields and our clients' },
   worked: { hu: 'Akikkel dolgoztunk.', en: 'Who we have worked with.' },
+  // a case page's list of the work: present while it goes on (now), past otherwise; the client's own site
+  didNow: { hu: 'Mit csinálunk nekik?', en: 'What we do for them' },
+  didPast: { hu: 'Mit csináltunk nekik?', en: 'What we did for them' },
+  site: { hu: 'A weboldaluk', en: 'Their website' },
+  // the website page's samples of our pages (2026-11-28)
+  workEyebrow: { hu: 'Munkáink', en: 'Our work' },
+  pagesBuilt: { hu: 'Weboldalak és landing oldalak, amiket mi készítettünk.', en: 'Websites and landing pages we built.' },
+  visit: { hu: 'Megnézem', en: 'View the page' },
 };
 // the home page's cards go to their pages: services, cases, fields (the founder, 2026-11-27: they were hard to reach)
 const homeLinks = l => ({
@@ -49,7 +60,7 @@ const homeLinks = l => ({
   results: { card: { href: it => (PAGES.find(x => x.type === 'case' && x.res === it.obj) || byId('cases')).path[l], label: CW.go }, all: { href: byId('cases').path[l], label: CW.allCases } },
   who: { href: c => (INDUSTRIES.find(x => x.art === c.img) || byId('audiences')).path[l], label: W.details, all: { href: byId('audiences').path[l], label: CW.allFields } },
 });
-// the hub shows every client once (Karaja's workshops stay on the events page), each card going to its field
+// the hub shows every client once (Karaja's workshops stay on the events page), each card going to its case page
 const HUB_CLIENTS = ['hoof', 'karajaShop', 'traffic', 'realbeauty', 'zsm', 'tony', 'church', 'bgp', 'bridle', 'ritas', 'lunelle', 'dorombolda'];
 const plain = s => String(s).replace(/<[^>]+>/g, '');
 
@@ -189,8 +200,11 @@ const more = (pg, l) => `  <!-- the other services -->
 
 // a case's result: the home page's stat (content.mjs, results) or, for a named client's draft, its own figure
 const resultOf = pg => pg.res && C.results.items.find(it => it.obj === pg.res);
-// one case as the home page's stat card: on its own first screen (hero), or linked to its page
+// one case as the home page's stat card: on its own first screen (hero), or linked to its page. A named client's page
+// shows that client's card. cardD: the card's line where the home page's stat line is shorter than the others (the
+// founder, 2026-11-28: the cards' texts of one length; the home page keeps its own)
 function caseCard(pg, l, { link = false, hero = false, i = 0 } = {}) {
+  if (pg.client) return clientCard(CLIENTS[pg.client], i, l, { link, hero });
   const it = resultOf(pg), f = pg.fig, tag = link ? 'a' : 'article';
   const img = it ? `<img class="bob" style="--dur:${6.2 + i * 0.5}s;--delay:-${i * 1.2}s;--amp:-10px" src="${asset(it.obj + '-mix.webp')}" alt="" width="400" height="400"${hero ? '' : ' loading="lazy"'}>`
     : f.img ? `<img class="bob pg-case-reel" style="--dur:${6.6 + i * 0.5}s;--delay:-${i * 1.2}s;--amp:-8px" src="${asset(f.img)}" alt="" width="486" height="864"${hero ? '' : ' loading="lazy"'}>` : '';
@@ -200,7 +214,7 @@ function caseCard(pg, l, { link = false, hero = false, i = 0 } = {}) {
           ${img}
           <p class="n num">${num}</p>
           ${tx('p', 'who', it ? pair(it.who) : f.who)}
-          ${tx('p', 'd', it ? pair(it.p) : f.d)}${link ? `
+          ${tx('p', 'd', !hero && pg.cardD ? pg.cardD : it ? pair(it.p) : f.d)}${link ? `
           <span class="pg-case-go">${t(CW.go)}${ARROW}</span>` : ''}
         </${tag}>`;
 }
@@ -209,54 +223,80 @@ function caseCard(pg, l, { link = false, hero = false, i = 0 } = {}) {
 const caseGrid = (list, l) => `<div class="mx-stats pg-proof-grid c${colsFor(list.length)}">
         ${list.map((x, i) => caseCard(x, l, { link: true, i })).join('\n        ')}
       </div>`;
-// a section of linked case cards under a heading
-const caseSec = (list, l, h2, { id, eyebrow = C.results.eyebrow } = {}) => `  <!-- cases as the home page's stat cards, each going to its page -->
+// a section of linked case cards under a heading; all: a link to every case study under the cards
+const caseSec = (list, l, h2, { id, eyebrow = C.results.eyebrow, all = false } = {}) => `  <!-- cases as the home page's stat cards, each going to its page -->
   <section class="mx-res pg-res"${id ? ` id="${id}"` : ''} aria-labelledby="${id || 'oc'}-h">
     <div class="wrap">
       <div class="mx-head row"><div>${tx('p', 'mx-eyebrow', eyebrow, 'data-r')}${tx('h2', 'mx-h2', h2, `id="${id || 'oc'}-h" data-r`)}</div></div>
-      ${caseGrid(list, l)}
+      ${caseGrid(list, l)}${all ? `
+      <p class="pg-all center" data-r><a href="${byId('cases').path[l]}">${t(CW.allCases)}${ARROW}</a></p>` : ''}
     </div>
   </section>`;
 // a client the founder named, as a case's card (one card for both since 2026-11-28): its 3D object, its figure (without
-// one, its name), who it is, what we did; the whole card goes to its field page (go) or its own website, if either
-const clientCard = (c, i, go = null) => {
+// one, its name), who it is, what we did. Since 2026-11-28 every client card goes to the client's own case page (the
+// founder: some cards opened and some did not); a client's website is linked from that page. hero: its page's first screen
+const clientCard = (c, i, l, { link = true, hero = false } = {}) => {
   const name = typeof c.name === 'string' ? esc(c.name) : t(c.name), fig = c.n !== undefined;
-  const href = go ? go.href : c.url, tag = href ? 'a' : 'article';
-  return `<${tag} class="mx-card mx-stat pg-case${fig ? '' : ' pg-noun'}"${href ? ` href="${href}"${go ? '' : ' rel="noopener" target="_blank"'}` : ''} data-r style="--d:${i % 3}">
-          <img class="bob" style="--dur:${6.2 + (i % 6) * 0.5}s;--delay:-${(i % 6) * 1.2}s;--amp:-10px" src="${asset(c.obj + '-mix.webp')}" alt="" width="400" height="400" loading="lazy">
-          <p class="n${fig ? ' num' : ''}">${fig ? count(c.n, c.unit, c.en) : name}</p>
+  const page = link && byId(c.page), tag = page ? 'a' : 'article';
+  return `<${tag} class="mx-card mx-stat pg-case${fig ? '' : ' pg-noun'}${hero ? ' bob' : ''}"${page ? ` href="${page.path[l]}"` : ''}${hero ? ' style="--dur:6.8s;--amp:-8px"' : ` data-r style="--d:${i % 3}"`}>
+          <img class="bob" style="--dur:${6.2 + (i % 6) * 0.5}s;--delay:-${(i % 6) * 1.2}s;--amp:-10px" src="${asset(c.obj + '-mix.webp')}" alt="" width="400" height="400"${hero ? '' : ' loading="lazy"'}>
+          <p class="n${fig ? ' num' : ''}">${fig ? (hero ? figure : count)(c.n, c.unit, c.en) : name}</p>
           <p class="who">${fig ? `${name} · ` : ''}${t(c.kind)}</p>
-          ${tx('p', 'd', c.d)}${href ? `
-          <span class="pg-case-go">${go ? t(go.label) : esc(new URL(c.url).host)}${ARROW}</span>` : ''}
+          ${tx('p', 'd', c.d)}${page ? `
+          <span class="pg-case-go">${t(CW.go)}${ARROW}</span>` : ''}
         </${tag}>`;
 };
 // columns for a grid of n cards: one, two, or three to a row (site.css centres a last row that is not full)
 const colsFor = n => Math.min(n, 3);
 // real clients in one section (the founder, 2026-11-28: the cases and "Ügyfeleink" were two categories for one thing):
-// the cases first, each going to its page, then the clients the founder named. fields: each client card goes to the
-// field page that names it (the hub). The id is the one the hub's clients had (the link sent to the founder).
-const proofSec = (cases, ids = [], l, { h2 = CW.worked, eyebrow = C.results.eyebrow, fields = false } = {}) => {
+// the cases first, then the clients the founder named, every card going to its case page. The id is the one the hub's
+// clients had (the link sent to the founder).
+const proofSec = (cases, ids = [], l, { h2 = CW.worked, eyebrow = C.results.eyebrow } = {}) => {
   const n = cases.length + ids.length;
   if (!n) return '';
-  const field = id => fields && INDUSTRIES.find(x => (x.clients || []).includes(id));
-  return `  <!-- real clients: the cases, each going to its page, and the clients the founder named, as one set of cards -->
+  return `  <!-- real clients: the cases and the clients the founder named, as one set of cards, each going to its page -->
   <section class="mx-res pg-res" id="ugyfelek" aria-labelledby="cl-h">
     <div class="wrap">
       <div class="mx-head row"><div>${tx('p', 'mx-eyebrow', eyebrow, 'data-r')}${tx('h2', 'mx-h2', h2, 'id="cl-h" data-r')}</div></div>
       <div class="mx-stats pg-proof-grid c${colsFor(n)}">
         ${[...cases.map((x, i) => caseCard(x, l, { link: true, i })),
-          ...ids.map((id, k) => { const f = field(id); return clientCard(CLIENTS[id], cases.length + k, f ? { href: f.path[l], label: f.crumb } : null); })].join('\n        ')}
+          ...ids.map((id, k) => clientCard(CLIENTS[id], cases.length + k, l))].join('\n        ')}
       </div>
     </div>
   </section>`;
 };
-// what we do for a named client (the founder's own list), beside its heading, as a service's list is shown
+// the three cases after one in its first field (the field's cases, then its clients' pages, round again), topped up
+// from the case studies page's order: so every case is linked from the one before it (eighteen since 2026-11-28)
+const fieldsOf = pg => INDUSTRIES.filter(x => (x.cases || []).includes(pg.id) || (x.clients || []).some(id => CLIENTS[id].page === pg.id));
+const casesOf = ind => [...new Set([...built(ind.cases || []), ...built((ind.clients || []).map(id => CLIENTS[id].page))])];
+const after = (list, pg) => { const i = list.indexOf(pg); return i < 0 ? list : [...list.slice(i + 1), ...list.slice(0, i)]; };
+const related = (pg, n = 3) => { const f = fieldsOf(pg)[0]; return [...new Set([...(f ? after(casesOf(f), pg) : []), ...after(CASES, pg)])].filter(x => x !== pg).slice(0, n); };
+// a client's own website, under its page's answer
+const siteLink = pg => pg.url ? `
+          <p class="pg-all pg-site"><a href="${pg.url}" rel="noopener" target="_blank">${t(CW.site)}: ${esc(new URL(pg.url).host)}${ARROW}</a></p>` : '';
+// samples of our pages (the website page, 2026-11-28): each page's first screen in a browser frame, whose it is, a way
+// to the page and, for a client with a case page, to its story. They take the place of the clients' cards there
+const samplesSec = (pg, l) => `  <!-- samples of our pages: each one's first screen, whose page it is, the page itself and the client's story -->
+  <section class="mx-res pg-res pg-samples" id="ugyfelek" aria-labelledby="sm-h">
+    <div class="wrap">
+      <div class="mx-head row"><div>${tx('p', 'mx-eyebrow', CW.workEyebrow, 'data-r')}${tx('h2', 'mx-h2', CW.pagesBuilt, 'id="sm-h" data-r')}</div></div>
+      <ul class="pg-sample-grid">
+        ${pg.samples.map((s, i) => { const u = new URL(s.url), story = s.page && byId(s.page); return `<li class="mx-card pg-sample" data-r style="--d:${i % 2}">
+          <div class="pg-shot"><span class="pg-shot-bar" aria-hidden="true"><i></i><i></i><i></i><b>${esc(u.host + u.pathname.replace(/\/$/, ''))}</b></span><img src="${asset(s.img + '.webp')}" alt="${esc(s.name + ': ' + word(s.kind, l))}" width="960" height="600" loading="lazy"></div>
+          <p class="who">${t(s.kind)}</p>
+          <h3 class="k">${esc(s.name)}</h3>
+          <p class="pg-sample-go"><a href="${s.url}" rel="noopener" target="_blank">${t(CW.visit)}${ARROW}</a>${story ? `<a href="${story.path[l]}">${t(CW.go)}${ARROW}</a>` : ''}</p>
+        </li>`; }).join('\n        ')}
+      </ul>
+    </div>
+  </section>`;
+// what we do (now) or did for a client (the founder's own list), beside its heading, as a service's list is shown
 const didSec = pg => pg.did ? `  <!-- what we do for this client -->
   <section class="pg-incl" aria-labelledby="did-h">
     <div class="wrap pg-split">
       <div class="pg-split-l">
         ${tx('p', 'mx-eyebrow', { hu: 'A munka', en: 'The work' }, 'data-r')}
-        ${tx('h2', 'mx-h2', { hu: 'Mit csinálunk nekik?', en: 'What we do for them' }, 'id="did-h" data-r')}
+        ${tx('h2', 'mx-h2', pg.didH || (pg.now ? CW.didNow : CW.didPast), 'id="did-h" data-r')}
       </div>
       <ul class="mx-card checks pg-checks" data-r style="--d:1">${pg.did.map(x => tx('li', '', x)).join('')}</ul>
     </div>
@@ -318,7 +358,7 @@ const T = {
     hero(pg, l, `<div class="pg-obj">${obj(pg.s.icon + '-mix.webp', '', 0.035, 6.4)}</div>`, { band: pg.svc === 'ads' || pg.svc === 'strat' ? 'ticker' : 'tags' }),
     pain(pg), included(pg),
     pr.stats ? stats(l) : '', pr.named ? caseSec(pr.named.map(f => byId(f.page)), l, CW.named, { id: 'fiokok' }) : '',
-    proofSec([], pg.clients, l, { h2: CW.sites, eyebrow: CW.clientsEyebrow }),
+    pg.samples ? samplesSec(pg, l) : proofSec([], pg.clients || [], l, { h2: CW.sites, eyebrow: CW.clientsEyebrow }),
     pr.reels ? reels(pr.reels) : '', pr.quotes ? quotes(pr.quotes) : '', pr.compare ? mix.compareSec() : '',
     mix.stepsSec(), faqBlock(pg.faq, l), more(pg, l), mix.offerSec(),
   ]); },
@@ -326,15 +366,18 @@ const T = {
   cases: (pg, l) => shell(pg, l, [
     hero(pg, l, `<div class="pg-cluster">${obj('o-hall-mix.webp', 'c1', 0.035, 6.2)}${obj('o-door-mix.webp', 'c2', -0.03, 5.6)}${obj('o-webinar-mix.webp', 'c3', 0.05, 7)}</div>`),
     caseSec(CASES, l, CW.pick, { id: 'esetek' }),
-    quotes(CASES.filter(x => x.quote != null).map(x => x.quote)),
+    // the result cases' three reviews, as before (the clients' own reviews are on their pages)
+    quotes(RESULT_CASES.filter(x => x.quote != null).map(x => x.quote)),
     mix.stepsSec(), mix.offerSec(),
   ]),
 
+  // one case: its card on the first screen with the story beside it (and the client's own website, if we built it),
+  // the work, the client's words, its clips, the services it took, then the three nearest cases and a way to all
   case: (pg, l) => shell(pg, l, [
-    hero(pg, l, `<div class="pg-case-art">${caseCard(pg, l, { hero: true })}</div>`),
+    hero(pg, l, `<div class="pg-case-art">${caseCard(pg, l, { hero: true })}</div>`, { extra: siteLink(pg) }),
     // a short list of reels is repeated so the running row fills the screen
     didSec(pg), pg.quote != null ? quotes([pg.quote]) : '', pg.reels ? reels(Array.from({ length: Math.max(1, Math.ceil(8 / pg.reels.length)) }, () => pg.reels).flat()) : '',
-    used(pg, l), caseSec(CASES.filter(x => x !== pg), l, CW.more, { eyebrow: { hu: 'Esettanulmányok', en: 'Case studies' } }), mix.offerSec(),
+    used(pg, l), caseSec(related(pg), l, CW.more, { eyebrow: { hu: 'Esettanulmányok', en: 'Case studies' }, all: true }), mix.offerSec(),
   ]),
 
   about: (pg, l) => shell(pg, l, [
@@ -360,7 +403,7 @@ const T = {
     fieldsSec(l),
     // every case and every client on the hub too (the founder, 2026-11-27: "they are not under the kikkel dolgozunk"),
     // in one section (2026-11-28)
-    proofSec(built(PAGES.filter(x => x.type === 'case').map(x => x.id)), HUB_CLIENTS, l, { fields: true }),
+    proofSec(RESULT_CASES, HUB_CLIENTS, l),
     mix.stepsSec(), mix.offerSec(),
   ]),
 
