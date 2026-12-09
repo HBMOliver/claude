@@ -198,7 +198,7 @@ const ALL = [
       { img: 'w-asea', name: 'ASEA – Top Team', kind: p('Webinár-oldal', 'Webinar page'), url: 'https://crm.hbmarketing.hu/p/asea-top-team/egeszseg-webinar' },
     ],
     faq: [q('Landing oldalt vagy teljes weboldalt készítetek?', 'Do you build landing pages or whole websites?', 'Mindkettőt: gyors, mobilra tervezett landing oldalakat és weboldalakat, amik konvertálnak.', 'Both: fast, mobile-first landing pages and websites that convert.'),
-      q('Ki építi az oldalt?', 'Who builds the site?', 'David, a fejlesztőnk: weboldalak, landing oldalak, automatizálás.', 'David, our developer: websites, landing pages, automation.'),
+      q('Ki építi az oldalt?', 'Who builds the site?', 'Mi magunk, házon belül: weboldalak, landing oldalak, automatizálás.', 'We do, in-house: websites, landing pages, automation.'),
       q('A hirdetést is ti futtatjátok hozzá?', 'Do you run the ads for it too?', 'Igen. Mi gyártjuk a videót, mi futtatjuk a hirdetést, és mi építjük az oldalt, ami befejezi, amit a videó elkezdett.', 'Yes. We make the video, we run the ads, and we build the page that finishes what the video started.')],
   },
   {
@@ -213,7 +213,7 @@ const ALL = [
     // no proof yet: the doc asks the founder for examples
     proof: {},
     faq: [q('Mit automatizáltok?', 'What do you automate?', 'A lead-követést, az e-mail szekvenciákat és a tölcséreket: egyszer beállítjuk, utána dolgozik helyetted.', 'Lead follow-up, email sequences and funnels: set up once, then it works for you.'),
-      q('Ki építi meg?', 'Who builds it?', 'David, a fejlesztőnk: weboldalak, landing oldalak, automatizálás.', 'David, our developer: websites, landing pages, automation.'), homeQ(4)],
+      q('Ki építi meg?', 'Who builds it?', 'Mi magunk, házon belül: weboldalak, landing oldalak, automatizálás.', 'We do, in-house: websites, landing pages, automation.'), homeQ(4)],
   },
   {
     id: 'svc-strat', type: 'service', svc: 'strat', parent: 'services', path: p('/szolgaltatasok/novekedesi-strategia/', '/en/services/growth-strategy/'),
@@ -588,20 +588,20 @@ const ALL = [
   {
     id: 'about', type: 'about', path: p('/rolunk/', '/en/about/'),
     title: p('Rólunk: interest media ügynökség 2022 óta · SocialStream', 'About us: an interest media agency since 2022 · SocialStream'),
-    desc: p('2022 óta gyártjuk a videót, futtatjuk a hirdetést és mérjük, mit hozott. Négyen dolgozunk Tenerifén és Budapesten, havonta legfeljebb két új partnerrel.',
+    desc: p('2022 óta gyártjuk a videót, futtatjuk a hirdetést és mérjük, mit hozott. Hárman dolgozunk Tenerifén és Budapesten, havonta legfeljebb két új partnerrel.',
       'Since 2022 we have made the video, run the ads and measured what they bring in. A team of four in Tenerife and Budapest, with at most two new partners a month.'),
     crumb: p('Rólunk', 'About us'), nav: p('Rólunk', 'About us'),
     h1k: p('Rólunk', 'About us'), h1t: p('Interest media ügynökség, <em>2022 óta</em>.', 'An interest media agency <em>since 2022</em>.'),
     // Tenerife and Budapest stay off the first screen, as on the home page (the founder, 2026-11-16): they sit under the
     // team's heading lower down (teamWhere)
-    lead: p('Mi gyártjuk a videót, mi futtatjuk a hirdetést, és mi mérjük, mit hozott. Olivér 2022-ben alapította a SocialStreamet; ma négyen vagyunk, és havonta legfeljebb két új partnert vállalunk.',
-      'We make the video, we run the ads, and we measure what they bring in. Olivér founded SocialStream in 2022; today there are four of us, and we take on at most two new partners a month.'),
+    lead: p('Mi gyártjuk a videót, mi futtatjuk a hirdetést, és mi mérjük, mit hozott. Olivér 2022-ben alapította a SocialStreamet; ma hárman vagyunk, és havonta legfeljebb két új partnert vállalunk.',
+      'We make the video, we run the ads, and we measure what they bring in. Olivér founded SocialStream in 2022; today there are three of us, and we take on at most two new partners a month.'),
     teamWhere: p('Tenerifén és Budapesten dolgozunk.', 'We work from Tenerife and Budapest.'),
     // the one set of facts (the doc's AEO point 3), as figures; 300M+ Ft is €820K+ on the English page (content.mjs)
     facts: [
       { n: '2022', l: p('óta dolgozunk', 'the year we started') },
       { n: p('300M+ Ft', '€820K+'), l: p('kezelt hirdetési büdzsé', 'ad budget managed') },
-      { n: '4', l: p('ember a csapatban', 'people on the team') },
+      { n: '3', l: p('ember a csapatban', 'people on the team') },
       { n: '2', l: p('új partner havonta, legfeljebb', 'new partners a month, at most') },
     ],
     name: { eyebrow: p('A nevünk', 'Our name') },
@@ -644,7 +644,7 @@ const ALL = [
       { id: 'rolunk-kerdesek', h: p('Rólunk', 'About us'), items: [homeQ(4),
         q('Kinek nem való a SocialStream?', 'Who is SocialStream not for?', 'Annak, aki egy éjszaka alatti sikert vagy olcsó félmegoldást keres.', 'Anyone after overnight success or a cheap half-measure.'),
         q('Hány új partnert vállaltok?', 'How many new partners do you take on?', C.offer.scarce.hu, C.offer.scarce.en),
-        q('Kik dolgoznak a fiókomon?', 'Who works on my account?', 'Négyen: Olivér (alapító, kampánystratéga), David (kreatív és tartalomgyártás), Bálint (produkció és vágás) és David (fejlesztő).', 'Four of us: Olivér (founder, campaign strategist), David (creative and content production), Bálint (production and editing) and David (developer).'),
+        q('Kik dolgoznak a fiókomon?', 'Who works on my account?', 'Hárman: Olivér (alapító, kampánystratéga), David (kreatív és tartalomgyártás) és Bálint (produkció és vágás).', 'Three of us: Olivér (founder, campaign strategist), David (creative and content production) and Bálint (production and editing).'),
         homeQ(7),
         q('Mióta működtök?', 'How long have you been around?', '2022 óta: Olivér ekkor alapította a SocialStreamet.', 'Since 2022, when Olivér founded SocialStream.')] },
     ],

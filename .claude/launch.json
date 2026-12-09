@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "socialstream-split",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/skills/scroll-craft/scripts/serve.mjs",
+        "--root",
+        "scrollcraft/builds/socialstream-split",
+        "--port",
+        "4510"
+      ],
+      "port": 4510
+    },
+    {
+      "name": "socialstream-hu",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/skills/scroll-craft/scripts/serve.mjs",
+        "--root",
+        "scrollcraft/builds/socialstream-concepts/dist/site",
+        "--port",
+        "4565"
+      ],
+      "port": 4565
+    },
+    {
+      "name": "socialstream-es",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/skills/scroll-craft/scripts/serve.mjs",
+        "--root",
+        "scrollcraft/builds/socialstream-concepts/dist/site-es",
+        "--port",
+        "4566"
+      ],
+      "port": 4566
+    }
+  ]
+}

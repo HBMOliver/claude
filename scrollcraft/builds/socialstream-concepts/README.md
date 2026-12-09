@@ -96,6 +96,7 @@ The published pages are private until they are shared from their Share menu.
   ad's own caption. Those two are labelled "Okosóra hirdetés" without the brand's name (the V89 caption still names
   the model), and the founder cleared both for the site. For the other new clips the founder has the consent of the
   people shown; the FlyX customers and András's reels come from the clients' own published videos.
+- `tools/team-portraits.swift` (since 2026-12-09): the team photos. The originals are in `team-src/`; `swift tools/team-portraits.swift team-src/<name>.jpg assets/team-<name>` cuts the person out with Apple Vision on this Mac, puts the face at the same size and place on an 800 x 800 square, on one night-blue background with a violet light, with one grade for all, and writes the `.jpg` and `-400.jpg`. The team is three: Olivér, David and Bálint (the developer David left the page on 2026-12-09). New photos go into `team-src/` and through the same script.
 - `build.mjs`: writes `pulse.html`, `premiere.html`, `aurora.html`, `studio.html`, `mix.html`. It stops on an em dash
   in visible copy.
 - `tools/artifact.mjs`: packages each page for claude.ai.

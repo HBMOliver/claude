@@ -263,7 +263,7 @@
 
 /* ---------- the team: photo cards with a name pill (four since 2026-11-15: one row, two by two below 1080 px) ---------- */
 .mx-team { padding: clamp(40px, 6vh, 80px) 0 clamp(100px, 14vh, 160px); }
-.mx-team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
+.mx-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
 .mx-person { padding: 10px 10px 20px; }
 .mx-ph { position: relative; overflow: hidden; border-radius: 16px; }
 .mx-ph img { width: 100%; aspect-ratio: 1; object-fit: cover; }
@@ -318,7 +318,7 @@
   .mx-nav .lang { margin-left: auto; }
   .mx-offer .wrap { grid-template-columns: minmax(0, 1fr); }
   .mx-svc-grid, .mx-stats, .mx-who-grid, .mx-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mx-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mx-f.f1, .mx-f.f4 { display: none; }
 }
 @media (max-width: 760px) {

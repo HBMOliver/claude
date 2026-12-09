@@ -177,10 +177,9 @@ export const C = {
       { img: 'team-oliver', name: 'Olivér', role: ['Alapító, kampánystratéga', 'Founder, campaign strategist'], p: ['Meta Marketing Pro-ként látta, hogyan gondolkodnak a legkomolyabb márkák. 2022-ben alapította a SocialStreamet.', 'As a Meta Marketing Pro he saw how the most serious brands think. He founded SocialStream in 2022.'] },
       { img: 'team-david', name: 'David', role: ['Kreatív és tartalomgyártás', 'Creative and content production'], p: ['Hookok, forgatás, kreatív irány.', 'Hooks, shooting, creative direction.'] },
       // 2026-11-15: Bálint took Lidi's place as the production person (the line is the title of Bálint's own reference video:
-      // videóvágó, hangmérnök, fotós), and a second David, the developer, joined. team-balint.jpg and
-      // team-david-dev.jpg are stand-ins until the founder sends their photos.
+      // videóvágó, hangmérnök, fotós). 2026-12-09: the team is three again (the developer David left the page), and
+      // team-balint.jpg is Bálint's own photo. Olivér's and David's photos are to be replaced so all three match.
       { img: 'team-balint', name: 'Bálint', role: ['Produkció és vágás', 'Production and editing'], p: ['Forgatás, vágás, hang és fotó.', 'Shooting, editing, sound and photography.'] },
-      { img: 'team-david-dev', name: 'David', role: ['Fejlesztő', 'Developer'], p: ['Weboldalak, landing oldalak, automatizálás.', 'Websites, landing pages, automation.'] },
     ],
   },
 
