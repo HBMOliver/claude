@@ -174,12 +174,12 @@ export const C = {
     eyebrow: { hu: 'A csapat', en: 'The team' },
     h2: { hu: 'Akik a fiókodon dolgoznak.', en: 'The people working on your account.' },
     people: [
-      { img: 'team-oliver', name: 'Olivér', role: ['Alapító, kampánystratéga', 'Founder, campaign strategist'], p: ['Meta Marketing Pro-ként látta, hogyan gondolkodnak a legkomolyabb márkák. 2022-ben alapította a SocialStreamet.', 'As a Meta Marketing Pro he saw how the most serious brands think. He founded SocialStream in 2022.'] },
-      { img: 'team-david', name: 'David', role: ['Kreatív és tartalomgyártás', 'Creative and content production'], p: ['Hookok, forgatás, kreatív irány.', 'Hooks, shooting, creative direction.'] },
+      { img: 'team-oliver', name: 'Olivér', role: ['Alapító, kampánystratéga', 'Founder, campaign strategist'], p: ['Meta Marketing Pro, a SocialStream alapítója. Ő tervezi a kampányokat.', 'A Meta Marketing Pro and SocialStream’s founder. He plans the campaigns.'] },
+      { img: 'team-david', name: 'David', role: ['Kreatív és tartalomgyártás', 'Creative and content production'], p: ['Ő találja ki a hookokat és a kreatív irányt. A forgatásokat is ő vezeti.', 'He comes up with the hooks and the creative direction. He also leads the shoots.'] },
       // 2026-11-15: Bálint took Lidi's place as the production person (the line is the title of Bálint's own reference video:
       // videóvágó, hangmérnök, fotós). 2026-12-09: the team is three again (the developer David left the page), and
       // team-balint.jpg is Bálint's own photo. Olivér's and David's photos are to be replaced so all three match.
-      { img: 'team-balint', name: 'Bálint', role: ['Produkció és vágás', 'Production and editing'], p: ['Forgatás, vágás, hang és fotó.', 'Shooting, editing, sound and photography.'] },
+      { img: 'team-balint', name: 'Bálint', role: ['Produkció és vágás', 'Production and editing'], p: ['Videóvágó, hangmérnök és fotós. Forgat, vág, és ő felel a hangért.', 'Video editor, sound engineer and photographer. He shoots, edits and looks after the sound.'] },
     ],
   },
 
