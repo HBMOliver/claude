@@ -256,6 +256,24 @@ Before launch (2026-11-12):
   30.96 s, the same timeline in both cuts). The
   opening's shrink now ends at 0.56 of the scroll, so the two cuts line up while they crossfade (66918b5).
 
+## The December audit's fixes and the blog (2026-12-10)
+
+Branch `socialstream/audit-content`, from `socialstream/team-of-three`; the words are in COPY.md.
+- `lab/sitecheck.mjs` reads stamped addresses (`?v=`) and counts the team from `content.mjs` (three).
+- The team of three in the English and Spanish About description (meta, share text, AboutPage data).
+- `site/head.mjs`: the organisation's description per language (copy pack 01), other names, `location` (Budapest,
+  Tenerife; no address), `areaServed` (Hungary, Tenerife), the contact point's languages. No `sameAs` yet.
+- The Spanish home's own title and meta (`es` on the home page's words in `site/pages.mjs`; a page's `es` wins over the
+  lookup in es-words.mjs).
+- The footer's handle line (`siteFoot().handle`, `parts.mjs` footer); the case pages' market line (`MARKET`,
+  `site/templates.mjs`); Spanish euros written out (`parts.mjs` `figEs`, es-words.mjs).
+- **The blog** (`site/blog.mjs`, posts in `blog/`): a hub, a page per category that has posts, a page per post
+  (Markdown to HTML in `site/blog.mjs`), a BlogPosting node with the author and, once set, the dates (`DATES`). Hungarian
+  only: a page with `only: 'hu'` has no English or Spanish twin (`site/pages.mjs`, `tools/site.mjs`), and the menu leaves
+  out a link a language lacks. All drafts for now (`SS_DRAFTS=1 node tools/site.mjs` builds `dist/site-drafts`).
+  Going live: the owner's yes on the posts, the dates in `DATES`, `draft` off in `blogPages()`, and `lab/sitecheck.mjs`
+  taught that these pages have only a Hungarian address (it expects hu and en alternates on every page today).
+
 ## Run
 
 ```bash

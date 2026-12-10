@@ -164,8 +164,13 @@ export const tickerItems = (cls = 'tk') => C.ticker.map(p => `<span class="${cls
 // shows it as it is. Where a figure is money, `en` gives the English page its own in euros, the English film's figures
 // (content.mjs, results): { pre: '€', n, unit }
 const fig = (n, unit, pre, counted) => `${pre ? `<small class="pre">${esc(pre)}</small>` : ''}${counted && Number.isInteger(n) ? `<span data-count="${n}">${n}</span>` : `<span>${n}</span>`}${unit ? `<small>${esc(unit)}</small>` : ''}`;
-// a Spanish page shows the English page's euros the Spanish way: the number with a decimal comma, then "K €"
-const figEs = (en, counted) => fig(Number.isInteger(en.n) ? en.n : String(en.n).replace('.', ','), (en.unit || '') + (en.pre === '€' ? ' €' : ''), en.pre === '€' ? '' : en.pre, counted);
+// a Spanish page shows the English page's euros the Spanish way: a decimal comma ("0,29 €"), and since 2026-12-10 whole
+// thousands written out with a point ("216.000 €", the December audit 06 H4: "K" is English); those stand still, the
+// count-up writes no points
+const esK = en => /^K\+?$/.test(en.unit || '') && Number.isInteger(en.n);
+const figEs = (en, counted) => esK(en)
+  ? fig((en.n * 1000).toLocaleString('es-ES'), en.unit.slice(1) + (en.pre === '€' ? ' €' : ''), en.pre === '€' ? '' : en.pre, false)
+  : fig(Number.isInteger(en.n) ? en.n : String(en.n).replace('.', ','), (en.unit || '') + (en.pre === '€' ? ' €' : ''), en.pre === '€' ? '' : en.pre, counted);
 const both = (n, unit, en, counted) => !L ? (en ? `<span data-l="hu">${fig(n, unit, '', counted)}</span><span data-l="en">${fig(en.n, en.unit, en.pre, counted)}</span>` : fig(n, unit, '', counted))
   : L === 'en' && en ? fig(en.n, en.unit, en.pre, counted) : L === 'es' && en ? figEs(en, counted) : fig(n, unit, '', counted);
 export const count = (n, unit = '', en = null) => both(n, unit, en, true);
@@ -241,7 +246,8 @@ export function footer(cls = '', big = false, kit = false, site = null) {
   return `<footer class="foot ${cls}">${links}
   <div class="wrap">
     <a class="wm" href="${site ? site.home : '#top'}" aria-label="SocialStream">${wm}</a>
-    ${tx('span', '', site ? site.line : C.footer.line)}
+    ${tx('span', '', site ? site.line : C.footer.line)}${site && site.handle ? `
+    <span class="foot-handle">${site.handle}</span>` : ''}
     <span><a href="mailto:hello@socialstream.hu">hello@socialstream.hu</a><button type="button" id="copyMail2"${en(COPY_MAIL)}>${t(COPY_MAIL)}</button></span>
     <span>© 2026 SocialStream</span>
   </div>${big ? `

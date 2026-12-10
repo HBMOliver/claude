@@ -59,6 +59,8 @@ const CARD_TEXT = [80, 130];
 // the pages, each in every language
 const pages = [];
 for (const pg of PAGES) for (const l of LANGS) {
+  // a page that exists in one language only (the Hungarian blog, site/blog.mjs) has no other pages
+  if (!pg.path[l]) continue;
   onPage(pg.path[l]);
   const html = renderPage(pg, l), file = pg.path[l].replace(/^\//, '') + 'index.html';
   const visible = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
@@ -96,13 +98,15 @@ const plain = s => String(s).replace(/<[^>]+>/g, '');
 const link = (id, l) => `- [${plain(word(page(id).crumb, l))}${page(id).type === 'case' ? ({ en: ' (case study)', hu: ' (esettanulmány)', es: ' (caso de éxito)' })[l] : ''}](${url(page(id), l)})`;
 // the interest media page, the fields we work in and their pages come after the cases, once they are built (drafts until then)
 const ids = ['services', ...PAGES.filter(pg => pg.type === 'service').map(pg => pg.id), 'cases', ...PAGES.filter(pg => pg.type === 'case').map(pg => pg.id),
-  ...PAGES.filter(pg => ['explainer', 'audiences', 'industry'].includes(pg.type)).map(pg => pg.id), 'about', 'audit', 'faq', 'contact'];
+  ...PAGES.filter(pg => ['explainer', 'audiences', 'industry'].includes(pg.type)).map(pg => pg.id),
+  // the Hungarian blog, its categories and posts, once they are built (site/blog.mjs; drafts until the owner's yes)
+  ...PAGES.filter(pg => ['blog', 'blogcat', 'post'].includes(pg.type)).map(pg => pg.id), 'about', 'audit', 'faq', 'contact'];
 const unlisted = PAGES.filter(pg => !ids.includes(pg.id) && pg.id !== 'home').map(pg => pg.id);
 if (unlisted.length) throw new Error('llms.txt does not list ' + unlisted.join(', '));
 const HOME = { hu: 'Főoldal', en: 'Home', es: 'Inicio' };
 const pagesIn = l => `## Pages in ${({ hu: 'Hungarian', en: 'English', es: 'Spanish' })[l]}
 - [${HOME[l]}](${url(page('home'), l)})
-${ids.map(id => link(id, l)).join('\n')}`;
+${ids.filter(id => page(id).path[l]).map(id => link(id, l)).join('\n')}`;
 // an amount in euros, as the English and Spanish pages give it, with the forints beside it on socialstream.hu (2026-11-28)
 const money = (origin, eur, ft) => origin === ORIGINS.hu ? `${eur} (${ft})` : eur;
 const llms = (origin, langs, email) => `# SocialStream

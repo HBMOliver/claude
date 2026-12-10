@@ -14,6 +14,7 @@
 // No em dashes anywhere in the copy (tools/site.mjs stops on one).
 import { C } from '../content.mjs';
 import { ON as ES_ON, SLUGS } from './es.mjs';
+import { blogPages } from './blog.mjs';
 
 const DRAFTS = !!process.env.SS_DRAFTS;
 // The site's two domains (2026-11-26, the founder: "Spanish site on .es"): Hungarian and English on socialstream.hu,
@@ -120,8 +121,13 @@ const ALL = [
     id: 'home', type: 'home', path: p('/', '/en/'),
     // the title says what we do too (the founder's yes, 2026-11-28; it was "SocialStream · Interest media ügynökség");
     // the description stays the claim (the doc's drafts in its "Five fixes first", 2, were not taken)
-    title: p('SocialStream · Interest media ügynökség: videó, social, hirdetés', 'SocialStream · Interest media agency: video, social, ads'),
-    desc: p('A social media meghalt. Az érdeklődés vette át a helyét. Videó, social és hirdetés egy csapattól.', 'Social media is dead. Interest has taken its place. Video, social and ads from one team.'),
+    title: { ...p('SocialStream · Interest media ügynökség: videó, social, hirdetés', 'SocialStream · Interest media agency: video, social, ads'),
+      // the Spanish home names Tenerife (the December audit, report 06 H1: its example title; the owner's decision 18,
+      // Hungary and Tenerife are the markets); its own Spanish, not a translation of the English
+      es: 'SocialStream · Agencia de vídeo y anuncios en Tenerife' },
+    desc: { ...p('A social media meghalt. Az érdeklődés vette át a helyét. Videó, social és hirdetés egy csapattól.', 'Social media is dead. Interest has taken its place. Video, social and ads from one team.'),
+      // the Spanish meta: the who-and-where sentence (brain/copy-pack/01-who-and-where.md); the claim stays in the hero
+      es: 'SocialStream, agencia de interest media desde 2022 en Tenerife y Budapest. Hacemos el vídeo, gestionamos los anuncios y medimos el resultado.' },
     crumb: p('Főoldal', 'Home'),
   },
   {
@@ -589,7 +595,7 @@ const ALL = [
     id: 'about', type: 'about', path: p('/rolunk/', '/en/about/'),
     title: p('Rólunk: interest media ügynökség 2022 óta · SocialStream', 'About us: an interest media agency since 2022 · SocialStream'),
     desc: p('2022 óta gyártjuk a videót, futtatjuk a hirdetést és mérjük, mit hozott. Hárman dolgozunk Tenerifén és Budapesten, havonta legfeljebb két új partnerrel.',
-      'Since 2022 we have made the video, run the ads and measured what they bring in. A team of four in Tenerife and Budapest, with at most two new partners a month.'),
+      'Since 2022 we have made the video, run the ads and measured what they bring in. A team of three in Tenerife and Budapest, with at most two new partners a month.'),
     crumb: p('Rólunk', 'About us'), nav: p('Rólunk', 'About us'),
     h1k: p('Rólunk', 'About us'), h1t: p('Interest media ügynökség, <em>2022 óta</em>.', 'An interest media agency <em>since 2022</em>.'),
     // Tenerife and Budapest stay off the first screen, as on the home page (the founder, 2026-11-16): they sit under the
@@ -675,8 +681,11 @@ for (const pg of ALL) if (pg.faqFrom) pg.faq = [...(pg.faq || []), ...pg.faqFrom
   if (!it) throw new Error(`site/pages.mjs: ${pg.id} asks for the question ${ref}, which is not there`);
   return it;
 })];
-// the Spanish pages (site/es.mjs): every page gets its Spanish address, or the build stops
-if (ES_ON) for (const pg of ALL) { if (!SLUGS[pg.id]) throw new Error('site/es.mjs has no Spanish address for ' + pg.id); pg.path.es = SLUGS[pg.id]; }
+// the blog (site/blog.mjs): Hungarian only, drafts until the owner approves the posts
+ALL.push(...blogPages());
+// the Spanish pages (site/es.mjs): every page gets its Spanish address, or the build stops; a page with `only` (the
+// Hungarian blog) has no twin in the other languages
+if (ES_ON) for (const pg of ALL) { if (pg.only) continue; if (!SLUGS[pg.id]) throw new Error('site/es.mjs has no Spanish address for ' + pg.id); pg.path.es = SLUGS[pg.id]; }
 // the pages that are built: drafts only with SS_DRAFTS=1 (tools/site.mjs then writes dist/site-drafts)
 export const PAGES = ALL.filter(pg => DRAFTS || !pg.draft);
 export const IS_DRAFTS = DRAFTS;
@@ -685,4 +694,5 @@ export const url = (pg, l) => ORIGINS[l] + pg.path[l];
 // the header's links: the services, the results on the home page, About us, the questions, contact
 // the founder, 2026-11-27: the case studies and the new pages were hard to reach from the home page, so the header names
 // "Kikkel dolgozunk" and its "Eredmények" goes to the case studies page (it was the home page's #eredmenyek)
-export const NAV = [byId('services'), { ...byId('audiences'), nav: p('Kikkel dolgozunk', 'Who we work with') }, { ...byId('cases'), nav: p('Eredmények', 'Results') }, byId('about'), byId('faq'), byId('contact')];
+// the blog (Hungarian only, while it is built: drafts for now) after the results; siteNav leaves out a link a language lacks
+export const NAV = [byId('services'), { ...byId('audiences'), nav: p('Kikkel dolgozunk', 'Who we work with') }, { ...byId('cases'), nav: p('Eredmények', 'Results') }, ...(byId('blog') ? [byId('blog')] : []), byId('about'), byId('faq'), byId('contact')];

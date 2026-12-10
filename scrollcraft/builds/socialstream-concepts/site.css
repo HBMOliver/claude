@@ -343,3 +343,28 @@ a.pg-case { color: inherit; text-decoration: none; transition: background 200ms;
 .pg-all a { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line2); color: var(--fg); font: 600 15px/1 var(--font-b); text-decoration: none; transition: background 200ms; }
 .pg-all a svg { width: 16px; height: 16px; color: var(--pink); transition: transform 260ms var(--out); }
 @media (hover: hover) { .pg-all a:hover { background: rgba(255, 255, 255, 0.08); } .pg-all a:hover svg { transform: translateX(3px); } }
+/* where a case's result was earned (English and Spanish case pages, site/templates.mjs marketLine) */
+.pg-market { margin: 10px 0 0; font-size: 13.5px; color: var(--fg3); }
+.foot-handle { white-space: nowrap; }
+/* the blog (site/blog.mjs): the post cards, and a post in a reading layout */
+.pg-blog { padding: clamp(48px, 7vw, 88px) 0 0; }
+.pg-blog .mx-h2 a { color: inherit; text-decoration: none; }
+.pg-posts { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.pg-posts a { display: grid; align-content: start; gap: 8px; height: 100%; padding: 22px; text-decoration: none; color: var(--fg); }
+.pg-posts .k { font: 700 12px/1.2 var(--font-b); letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink); }
+.pg-posts .t { font: 700 1.15rem/1.3 var(--font-d); letter-spacing: -0.01em; }
+.pg-posts .d { color: var(--fg2); font-size: 15px; line-height: 1.5; }
+.pg-post { padding: clamp(110px, 14vw, 150px) 0 0; }
+.pg-post .wrap { max-width: 46rem; }
+.pg-post-k { margin: 18px 0 8px; font: 700 12.5px/1.2 var(--font-b); letter-spacing: 0.14em; text-transform: uppercase; }
+.pg-post-k a { color: var(--pink); text-decoration: none; }
+.pg-post-h { margin: 0; font: 700 clamp(2rem, 4.6vw, 3.2rem)/1.08 var(--font-d); letter-spacing: -0.03em; }
+.pg-post-by { margin: 14px 0 0; color: var(--fg3); font-size: 14px; }
+.pg-post-body { margin-top: 34px; color: var(--fg2); font-size: 17.5px; line-height: 1.7; }
+.pg-post-body h2 { margin: 2em 0 0.6em; color: var(--fg); font: 700 1.5rem/1.25 var(--font-d); letter-spacing: -0.02em; }
+.pg-post-body h3 { margin: 1.6em 0 0.5em; color: var(--fg); font: 700 1.2rem/1.3 var(--font-d); }
+.pg-post-body p, .pg-post-body ul, .pg-post-body ol { margin: 0 0 1em; }
+.pg-post-body ul, .pg-post-body ol { padding-left: 1.3em; }
+.pg-post-body li { margin: 0.35em 0; }
+.pg-post-body strong { color: var(--fg); }
+.pg-post-body a { color: var(--blush); text-underline-offset: 0.2em; }

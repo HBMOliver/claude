@@ -14,6 +14,7 @@ import { PAGES, NAV, W, byId, hrefTo, CLIENTS } from './pages.mjs';
 import { seo, trail } from './head.mjs';
 import { word } from './es.mjs';
 import { filmSrc } from './films.mjs';
+import { CATS } from './blog.mjs';
 
 const SERVICES = PAGES.filter(pg => pg.type === 'service');
 const CASES = PAGES.filter(pg => pg.type === 'case');
@@ -66,10 +67,22 @@ const plain = s => String(s).replace(/<[^>]+>/g, '');
 
 const siteNav = (pg, l) => ({
   home: byId('home').path[l],
-  links: NAV.map(x => ({ href: x.path[l], label: x.nav, current: x.id === pg.id })),
+  links: NAV.filter(x => x.path[l]).map(x => ({ href: x.path[l], label: x.nav, current: x.id === pg.id || (pg.type === 'post' || pg.type === 'blogcat') && x.id === 'blog' })),
   // the language switch: the same page in each language, a full address where that language has its own domain
   alt: Object.fromEntries(Object.entries(pg.path).map(([x, path]) => [x, hrefTo(path, x, l)])), menu: W.menu,
 });
+// Where a case's result was earned, on the English and Spanish case pages (the December audit, 06 H2 and 07 #4: a reader
+// abroad should not take a Hungarian result for a local one). Only the cases the copy pack (02-case-openings-en.md,
+// -es.md) marks as settled; the others wait for the owner's decision 51 (may the pages say "earned in Hungary").
+const MARKET = {
+  'case-karaja': { en: 'Hungary, Hungarian-language campaign', es: 'Hungría' },
+  'case-bridle': { en: 'Hungary', es: 'Hungría' },
+  'case-lunelle': { en: 'Hungary (Budapest)', es: 'Hungría (Budapest)' },
+  'case-flyx': { en: 'Spain, Tenerife', es: 'España, Tenerife' },
+  'case-church': { en: 'Europe, 30+ countries and languages', es: 'Europa (más de 30 países e idiomas)' },
+};
+const marketLine = (pg, l) => MARKET[pg.id] && MARKET[pg.id][l] ? `\n          <p class="pg-market">${l === 'es' ? 'Mercado' : 'Market'}: ${MARKET[pg.id][l]}</p>` : '';
+
 const siteFoot = l => ({
   home: byId('home').path[l], line: W.line,
   groups: [
@@ -78,6 +91,9 @@ const siteFoot = l => ({
     ...(INDUSTRIES.length ? [{ label: CW.who, links: built(['audiences', ...INDUSTRIES.map(x => x.id)]).map(x => ({ href: x.path[l], label: x.crumb })) }] : []),
     { label: W.pagesGroup, links: built(['interest-media', 'cases', 'about', 'audit', 'faq', 'contact']).map(x => ({ href: x.path[l], label: x.crumb })) },
   ],
+  // the social handle as text (the owner's decision 5, 2026-12-10: "SocialStream (@jointhestrm)"); the profile links
+  // come once their exact addresses are confirmed
+  handle: 'SocialStream (@jointhestrm)',
 });
 
 function shell(pg, l, body, film = false) {
@@ -374,7 +390,7 @@ const T = {
   // one case: its card on the first screen with the story beside it (and the client's own website, if we built it),
   // the work, the client's words, its clips, the services it took, then the three nearest cases and a way to all
   case: (pg, l) => shell(pg, l, [
-    hero(pg, l, `<div class="pg-case-art">${caseCard(pg, l, { hero: true })}</div>`, { extra: siteLink(pg) }),
+    hero(pg, l, `<div class="pg-case-art">${caseCard(pg, l, { hero: true })}</div>`, { extra: siteLink(pg) + marketLine(pg, l) }),
     // a short list of reels is repeated so the running row fills the screen
     didSec(pg), pg.quote != null ? quotes([pg.quote]) : '', pg.reels ? reels(Array.from({ length: Math.max(1, Math.ceil(8 / pg.reels.length)) }, () => pg.reels).flat()) : '',
     used(pg, l), caseSec(related(pg), l, CW.more, { eyebrow: { hu: 'Esettanulmányok', en: 'Case studies' }, all: true }), mix.offerSec(),
@@ -462,7 +478,46 @@ ${qa(g.items, l, s)}
         </div>`),
     mix.offerSec(),
   ]); },
+
+  // the blog (site/blog.mjs): the hub shows its categories and their posts, a category its posts, a post its text
+  blog: (pg, l) => shell(pg, l, [hero(pg, l, blogIndex(), { band: 'tags', cta: false }), ...CATS.map(c => postList(c, l)), mix.offerSec()]),
+  blogcat: (pg, l) => shell(pg, l, [hero(pg, l, blogIndex(pg.cat), { band: 'tags', cta: false }), postList(CATS.find(c => c.id === pg.cat), l, { head: false }), mix.offerSec()]),
+  post: (pg, l) => shell(pg, l, [postPage(pg, l), postList(CATS.find(c => c.id === pg.post.cat), l, { not: pg.id, eyebrow: 'Ugyanebben a témában' }), mix.offerSec()]),
 };
+
+// ---------- the blog's parts ----------
+const postsIn = cat => PAGES.filter(x => x.type === 'post' && x.post.cat === cat);
+const huDate = d => { const [y, m, day] = d.split('-').map(Number); return `${y}. ${['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'][m - 1]} ${day}.`; };
+// the categories as cards beside the heading (the FAQ page's index, the current one marked)
+const blogIndex = (cur = null) => `<ul class="pg-index">${CATS.filter(c => postsIn(c.id).length).map((c, i) => `<li class="bob" style="--dur:${6 + i * 0.5}s;--delay:-${i}s;--amp:-6px"><a class="mx-card" href="/blog/${c.id}/"${c.id === cur ? ' aria-current="page"' : ''}><span class="k">${esc(c.name)}</span><span class="d num">${postsIn(c.id).length}</span></a></li>`).join('')}</ul>`;
+// a category's posts as cards: on the hub under the category's name, on a post the others of its category
+function postList(c, l, { head = true, not = null, eyebrow = null } = {}) {
+  const posts = postsIn(c.id).filter(x => x.id !== not);
+  if (!posts.length) return '';
+  return `  <!-- the blog: ${esc(c.name)} -->
+  <section class="pg-blog" aria-labelledby="bl-${c.id}">
+    <div class="wrap">
+      ${head || eyebrow ? `<div class="mx-head"><p class="mx-eyebrow" data-r>${esc(eyebrow || 'Blog')}</p><h2 class="mx-h2" id="bl-${c.id}" data-r>${head ? `<a href="/blog/${c.id}/">${esc(c.name)}</a>` : esc(c.name)}</h2></div>` : `<h2 class="sr" id="bl-${c.id}">${esc(c.name)}</h2>`}
+      <ul class="pg-posts" data-r>${posts.map(x => `<li><a class="mx-card" href="${x.path.hu}"><span class="k">${esc(x.post.catName)}${x.post.date ? ` · ${huDate(x.post.date)}` : ''}</span><span class="t">${esc(x.post.title)}</span><span class="d">${esc(x.post.desc)}</span></a></li>`).join('')}</ul>
+    </div>
+  </section>`;
+}
+// a post: the breadcrumb, its category, the title, who wrote it and when, and the text as the marketing team wrote it
+function postPage(pg, l) {
+  const p = pg.post, tr = trail(pg), mins = Math.max(1, Math.round(p.words / 200));
+  return `  <!-- a blog post (site/blog.mjs) -->
+  <article class="pg-post" id="top" aria-labelledby="pg-h">
+    <div class="wrap">
+      <nav class="pg-crumbs"${ar(W.crumbs)}><ol>${tr.map((x, i) => i < tr.length - 1 ? `<li><a href="${x.path[l]}">${t(x.crumb)}</a></li>` : `<li aria-current="page">${t(x.crumb)}</li>`).join('')}</ol></nav>
+      <p class="pg-post-k"><a href="/blog/${p.cat}/">${esc(p.catName)}</a></p>
+      <h1 class="pg-post-h" id="pg-h">${esc(p.title)}</h1>
+      <p class="pg-post-by">${esc(p.author)} · ${p.date ? `<time datetime="${p.date}">${huDate(p.date)}</time>` : '[dátum]'} · ${mins} perc olvasás</p>
+      <div class="pg-post-body">
+${p.html}
+      </div>
+    </div>
+  </article>`;
+}
 
 export function renderPage(pg, l) {
   render({ lang: l, root: '/', word, film: k => filmSrc(l, k) });

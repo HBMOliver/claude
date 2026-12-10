@@ -2,7 +2,10 @@
 // language alternates (hu, en, es where the page has it, and x-default on Hungarian), the share tags and the
 // structured data. Every word goes through site/es.mjs's word(), so a Spanish page says it in Spanish.
 // Structured data only says what the page shows (the doc's AEO point 4): no star ratings, no address, no profile
-// links (sameAs) and no credential until the founder sends them.
+// links (sameAs) and no credential until the founder sends them. Since 2026-12-10 (the December audit, report 02 H3 and
+// 06 H1, and the owner's decisions of that day): the organisation's who-and-where description in each language (the
+// copy pack's 01-who-and-where.md), its other names, the places it works from and serves (Budapest and Tenerife,
+// Hungary and Tenerife: decision 18; no address while decision 12 is open) and the languages it answers in.
 import { C } from '../content.mjs';
 import { esc, pair, LANGS } from '../parts.mjs';
 import { ORIGIN, ORIGINS, PAGES, CLIENTS, byId, url, W } from './pages.mjs';
@@ -23,6 +26,17 @@ const claim = l => plain((l === 'hu' ? C.claim.hu : l === 'en' ? C.claim.en : C.
 // one organisation (its home is socialstream.hu), and one website per domain: socialstream.hu in Hungarian and English,
 // socialstream.es in Spanish (since 2026-11-26)
 const ORG = ORIGIN + '/#org', SITE = l => ORIGINS[l] + '/#website';
+// the organisation in one sentence per language (brain/copy-pack/01-who-and-where.md, "Organization description")
+const ORG_DESC = {
+  hu: 'A SocialStream 2022 óta működő interest media ügynökség Budapesten és Tenerifén. Videót gyártunk, social jelenlétet építünk, hirdetést futtatunk, weboldalt és automatizációt készítünk, és növekedési stratégiát adunk. Egy csapat, a videótól a mérésig.',
+  en: 'SocialStream is an interest media agency founded in 2022, working from Budapest and Tenerife. We make video, build social media presence, run paid ads, build websites and landing pages, set up automation and email, and plan growth strategy. One team, from the video to the measurement.',
+  es: 'SocialStream es una agencia de interest media fundada en 2022 que trabaja desde Tenerife y Budapest. Hacemos vídeo, gestionamos redes sociales y anuncios de pago, creamos webs y landing pages, montamos automatización y email, y diseñamos la estrategia de crecimiento. Un solo equipo, del vídeo a la medición.',
+};
+// where it works from (the city, no address: decision 12 is open) and the markets it serves (decision 18: Hungary and
+// Tenerife now; mainland Spain and the rest of Europe later)
+const TENERIFE = { '@type': 'Place', name: 'Tenerife', containedInPlace: { '@type': 'AdministrativeArea', name: 'Canary Islands', containedInPlace: { '@type': 'Country', name: 'Spain' } } };
+const WHERE = { location: [{ '@type': 'Place', name: 'Budapest', containedInPlace: { '@type': 'Country', name: 'Hungary' } }, TENERIFE],
+  areaServed: [{ '@type': 'Country', name: 'Hungary' }, TENERIFE] };
 // the film on the home page (the sizzle, 59.4 s, tools/hero.sh): what a search engine may show. Hungarian and English
 // live since 2026-11-16; the Spanish cut since v18 (the Spanish page played the English one until then)
 const FILM = { date: { hu: '2026-11-16', en: '2026-11-16', es: '2026-11-18' }, duration: 'PT59.4S' };
@@ -35,15 +49,16 @@ export const trail = pg => { const t = []; for (let x = pg; x; x = x.parent && b
 function graph(pg, l) {
   const u = url(pg, l), home = byId('home');
   const org = { '@type': 'Organization', '@id': ORG, name: 'SocialStream', url: ORIGIN + '/', logo: { '@type': 'ImageObject', url: ORIGIN + '/icon-512.png', width: 512, height: 512 },
-    email: 'hello@socialstream.hu', description: word(home.desc, l), slogan: claim(l), foundingDate: '2022',
+    alternateName: ['Social Stream', 'jointhestrm'],
+    email: 'hello@socialstream.hu', description: ORG_DESC[l], slogan: claim(l), foundingDate: '2022', ...WHERE,
     // the founder as the same person the About page names (its #person-1), and what the agency does, its six services
     // as the site names them; the contact point is the address every page shows (2026-11-28, from the SEO/AEO check)
     founder: { '@type': 'Person', '@id': url(byId('about'), l) + '#person-1', name: 'Olivér', jobTitle: word(pair(C.team.people[0].role), l) },
     knowsAbout: PAGES.filter(x => x.type === 'service').map(x => plain(word(x.crumb, l))),
-    contactPoint: { '@type': 'ContactPoint', email: 'hello@socialstream.hu', contactType: 'customer service' } };
+    contactPoint: { '@type': 'ContactPoint', email: 'hello@socialstream.hu', contactType: 'customer service', availableLanguage: ['Hungarian', 'English', 'Spanish'] } };
   const site = { '@type': 'WebSite', '@id': SITE(l), url: ORIGINS[l] + '/', name: 'SocialStream', inLanguage: langs(home).filter(x => ORIGINS[x] === ORIGINS[l]), publisher: { '@id': ORG } };
   // a case stays a WebPage (not an Article) until it has its story and a visible byline
-  const type = { about: 'AboutPage', contact: 'ContactPage', faq: 'FAQPage', cases: 'CollectionPage', audiences: 'CollectionPage' }[pg.type] || 'WebPage';
+  const type = { about: 'AboutPage', contact: 'ContactPage', faq: 'FAQPage', cases: 'CollectionPage', audiences: 'CollectionPage', blog: 'CollectionPage', blogcat: 'CollectionPage' }[pg.type] || 'WebPage';
   const page = { '@type': type, '@id': u + '#webpage', url: u, name: plain(word(pg.title, l)), description: word(pg.desc, l), inLanguage: l, isPartOf: { '@id': SITE(l) }, about: { '@id': ORG } };
   const nodes = [org, site, page];
   if (pg.id !== 'home') {
@@ -60,6 +75,14 @@ function graph(pg, l) {
     const s = pg.s, k = word(pair(s.k), l);
     nodes.push({ '@type': 'Service', '@id': u + '#service', name: k, serviceType: k, description: `${word(pair(s.t), l)} ${word(pair(s.p), l)}`, provider: { '@id': ORG }, url: u });
     page.mainEntity = { '@id': u + '#service' };
+  }
+  if (pg.type === 'post') {
+    // a blog post (site/blog.mjs): its author as the About page's person, its category, and its dates once it has them
+    const p = pg.post;
+    nodes.push({ '@type': 'BlogPosting', '@id': u + '#post', headline: p.title, description: p.desc, inLanguage: 'hu', articleSection: p.catName, wordCount: p.words,
+      author: { '@type': 'Person', '@id': url(byId('about'), 'hu') + '#person-1', name: p.author }, publisher: { '@id': ORG }, mainEntityOfPage: { '@id': u + '#webpage' },
+      ...(p.date ? { datePublished: p.date, dateModified: p.dateModified || p.date } : {}) });
+    page.mainEntity = { '@id': u + '#post' };
   }
   if (pg.type === 'about') {
     // the team as the page shows them: first name, role, and who they work for

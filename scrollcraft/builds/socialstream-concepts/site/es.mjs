@@ -3,7 +3,7 @@
 // stay { hu, en } pairs in content.mjs and site/pages.mjs; the Spanish is looked up here by the English text, so a
 // change to an English sentence shows up as a missing Spanish one and stops the build (tools/site.mjs), never as a
 // page that silently falls back to Hungarian or English. The words live in es-words.mjs.
-// Spanish pages show the English page's figures in euros (written the Spanish way, "216K €", "0,29 €") and play the
+// Spanish pages show the English page's figures in euros (written the Spanish way, "216.000 €", "0,29 €") and play the
 // film's Spanish cut (since v18, site/films.mjs).
 import { WORDS } from './es-words.mjs';
 

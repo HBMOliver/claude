@@ -4,6 +4,44 @@ All the words live in `content.mjs`, Hungarian first and English after. Almost a
 copy, already agreed. This file lists only what is new in the four concepts and still needs a yes.
 There are no new numbers: the only figures on the pages are the real ones.
 
+## NEW, to confirm: the December audit's fixes and the blog (2026-12-10)
+
+From the full audit (SocialStream Content/brain/audit-2026-12/) and the owner's decisions of 10 December (business.md).
+Words from the copy pack (brain/copy-pack/) where it has them; the rest is marked new.
+
+- **The team is three** (decision 1): the English About description "A team of three in Tenerife and Budapest, with at
+  most two new partners a month." and the Spanish "Un equipo de tres en Tenerife y Budapest, …" (it said four; the meta,
+  the share text and the AboutPage data all use it).
+- **The Spanish home** (audit 06 H1, decision 18): title "SocialStream · Agencia de vídeo y anuncios en Tenerife" (the
+  audit's example) and the meta "SocialStream, agencia de interest media desde 2022 en Tenerife y Budapest. Hacemos el
+  vídeo, gestionamos los anuncios y medimos el resultado." (copy pack 01). Not done, for the owner to decide: the
+  copy pack's line under the hero's heading ("Agencia de interest media en Tenerife y Budapest: …"); the founder kept
+  places off the first screen on 2026-11-16.
+- **The organisation in the structured data**: the copy pack's description in each language (01, "Organization
+  description"), "Social Stream" and "jointhestrm" as other names, Budapest and Tenerife as where it works from (no
+  address: decision 12), Hungary and Tenerife as where it serves (decision 18), Hungarian, English and Spanish on the
+  contact point. No profile links yet: they wait for the exact addresses (decision 5).
+- **The footer** (every page, every language): "SocialStream (@jointhestrm)" as text (decision 5); links once the
+  profile addresses are confirmed.
+- **Where a result was earned** (audit 06 H2, 07 #4), on the English and Spanish case pages, only where the copy pack
+  marks it settled: Karaja "Market: Hungary, Hungarian-language campaign" / "Mercado: Hungría"; Bridle Up Hope "Market:
+  Hungary" / "Mercado: Hungría"; Lunelle "Market: Hungary (Budapest)" / "Mercado: Hungría (Budapest)"; FlyX "Market:
+  Spain, Tenerife" / "Mercado: España, Tenerife" (the Spanish is new); the Easter campaign "Market: Europe, 30+
+  countries and languages" / "Mercado: Europa (más de 30 países e idiomas)". The other cases wait for decision 51.
+- **Euros the Spanish way** (audit 06 H4): "216.000 €", "21.000 €", "820.000 €", "820.000+ €" in place of "216K €" and the
+  like, in the text and the figures. The conversion note waits for each campaign's dates (decision 51).
+
+**The blog** (audit 04 H5 and M7; drafts, built only with SS_DRAFTS=1 until the owner approves): socialstream.hu/blog/,
+Hungarian only, in the main menu once live. The posts are the marketing team's drafts word for word (blog/, copied from
+brain/marketing/team/blogs/): Ügynökségválasztás (C013-1, C003-2, C063-1), Hirdetés és eredmények (C066-1, R2-BL2,
+C061-1), Videó és interest media (R2-BL1, C062-1); Mérés és nyomkövetés (C059-1, C065-1) waits until the site's analytics
+is live, and its category with it. New words: the hub "Blog" / "Videó, hirdetés és mérés, *a gyakorlatban*." / "Rövid,
+gyakorlati cikkek a munkánkból: mit kérdezz egy ügynökségtől, mit mérj, és mikor érdemes hirdetésre költeni."; the
+categories' lines ("Mit kérdezz, mit kérj és mit ellenőrizz, mielőtt ügynökséggel szerződsz." · "Hogyan látod, mi
+történik a hirdetés és a bejegyzés után." · "Mikor érdemes hirdetésre költeni, és mit jelentenek a számok." · "Videó,
+közösségi média és interest media a gyakorlatban."); on a post "N perc olvasás" and "Ugyanebben a témában". Author
+"Olivér" (the owner to confirm); dates "[dátum]" until each post has its Thursday (from 2026-12-17).
+
 ## NEW, to confirm: a case page for every client, and cards of one length (2026-11-28)
 
 The founder: every client card should open its own case study ("melyiknek mi volt a sztoria, és mit csináltam
