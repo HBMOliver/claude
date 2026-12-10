@@ -21,14 +21,52 @@ const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.a
 const CLAIM_HU = 'A social media meghalt. Az érdeklődés vette át a helyét.', CLAIM_EN = 'Social media is dead. Interest has taken its place.';
 const DESK = { viewport: { width: 1440, height: 900 } }, PHONE = { viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
 let total = 0, failed = 0;
+// since 2026-12-10 the site's pages open on a cookie banner (consent.js) and the Hungarian ones can open the free
+// guide's pop-up (first.js): a check turns the banner down at once, as a visitor would, and keeps the pop-up closed
+const quiet = async ctx => ctx.addInitScript(() => { try { localStorage.setItem('ss_pop', 'done'); } catch (e) {} });
+// Pulse's own API (the spam check's challenge that a form fetches once touched, the form posts) isn't on the lab's
+// static server: its 404s there are the lab's, not the page's
+const pulseApi = m => /\/api\/public\//.test((m.location() || {}).url || '');
+const noBanner = p => p.evaluate(() => { const h = document.querySelector('pulse-consent'), r = h && h.shadowRoot && h.shadowRoot.querySelector('[data-a="reject"]'); if (r) r.click(); });
+// the first step (site/first.mjs; Hungarian, since 2026-12-10 English and Spanish too): one half shown, and that half
+// works: the video audit's empty form says what to do in the page's language (the link, the email, the source question
+// and the consent box), or the quiz runs its 7 questions to the email gate, whose source question and consent box stop
+// it until answered. FS: those words in each language (site/first.mjs VIDEOS and HEARD, site/quiz*.mjs gate)
+const FS = {
+  hu: { video: ['Írj be egy teljes linket, például https://...', 'Ellenőrizd az e-mail címet.', 'Válaszd ki, honnan hallottál rólunk.', 'A küldéshez jelöld be a hozzájárulást.'],
+    gate: 'Kész. Az eredményed megvan.', gateErr: ['Válaszd ki, honnan hallottál rólunk.', 'Az eredmény elküldéséhez kell ez a jelölés.'] },
+  en: { video: ['Enter a full link, for example https://...', 'Please check your email address.', 'Please tell us where you heard about us.', 'Please tick the consent box to send your request.'],
+    gate: 'Done. Your result is ready.', gateErr: ['Please tell us where you heard about us.', 'We need this tick to send you the result.'] },
+  es: { video: ['Escribe un enlace completo, por ejemplo https://...', 'Revisa la dirección de email.', 'Elige una opción para continuar.', 'Para enviar la solicitud, marca la casilla de consentimiento.'],
+    gate: 'Listo. Tu resultado ya está.', gateErr: ['Elige una opción para continuar.', 'Para enviarte el resultado necesitamos esta casilla.'] },
+};
+const firstStep = async (p, ok, tag, l = 'hu') => {
+  const s = await p.evaluate(() => ({ step: document.documentElement.dataset.step, shown: ['video', 'quiz'].filter(k => [...document.querySelectorAll('.ss-only-' + k)].some(e => getComputedStyle(e).display !== 'none')) }));
+  ok(`${tag}: one first step shown`, s.shown.length === 1 && s.shown[0] === s.step, JSON.stringify(s));
+  if (s.step === 'video') {
+    await p.evaluate(() => document.querySelector('form[data-ss-form="video"]').scrollIntoView({ block: 'center' })); await p.waitForTimeout(600);
+    await p.locator('form[data-ss-form="video"] button[type="submit"]').click(); await p.waitForTimeout(300);
+    const e = await p.evaluate(() => ['v-link-e', 'v-email-e', 'v-heard-e', 'v-consent-e'].map(id => document.getElementById(id).textContent));
+    ok(`${tag}: the video audit's empty form says what to do`, JSON.stringify(e) === JSON.stringify(FS[l].video), JSON.stringify(e));
+  } else {
+    await p.evaluate(() => document.querySelector('[data-ss-quiz]').scrollIntoView({ block: 'center' })); await p.waitForTimeout(600);
+    await p.locator('[data-ss-start]').click(); await p.waitForTimeout(300);
+    for (let i = 0; i < 7; i++) { await p.locator('.ss-opt').nth(2).click(); await p.waitForTimeout(150); }
+    const g = await p.evaluate(() => { const f = document.querySelector('.ss-q-gate h3'); return f ? f.textContent : null; });
+    ok(`${tag}: the quiz runs its 7 questions to the email gate`, g === FS[l].gate, String(g));
+    await p.locator('#q-email').fill('proba@example.com'); await p.locator('.ss-q-gate button[type="submit"]').click(); await p.waitForTimeout(300);
+    const c = await p.evaluate(() => ['q-heard-e', 'q-consent-e'].map(id => document.getElementById(id).textContent));
+    ok(`${tag}: the gate's source question and consent box are required`, JSON.stringify(c) === JSON.stringify(FS[l].gateErr), JSON.stringify(c));
+  }
+};
 
 for (const name of names.filter(n => n !== 'site')) {
   let pass = 0, fail = 0;
   const ok = (what, cond, info = '') => { if (cond) pass++; else { fail++; console.log(`FAIL ${name}: ${what}`, info); } };
   const open = async opts => {
-    const ctx = await b.newContext(opts), p = await ctx.newPage(), errs = [];
-    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    await p.goto(BASE + name + '.html', { waitUntil: 'load' }); await p.waitForTimeout(1800);
+    const ctx = await b.newContext(opts); await quiet(ctx); const p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !pulseApi(m)) errs.push(m.text()); });
+    await p.goto(BASE + name + '.html', { waitUntil: 'load' }); await p.waitForTimeout(1800); await noBanner(p);
     return { p, ctx, errs };
   };
   const to = (p, sel, k = 0.3, wait = 900) => p.evaluate(([s, k]) => { const e = document.querySelector(s), r = e.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - innerHeight * k, behavior: 'instant' }); }, [sel, k]).then(() => p.waitForTimeout(wait));
@@ -107,7 +145,9 @@ for (const name of names.filter(n => n !== 'site')) {
       const got = await p.evaluate(() => [...document.querySelectorAll('[data-count]')].map(e => e.textContent.replace(/[\s  ]/g, '') === e.dataset.count.replace(/\B(?=(\d{3})+(?!\d))/g, '')).every(Boolean));
       ok(`${dev}: every counter ends on its real number`, got && ns > 0);
     }
-    // the audit form
+    // the audit form; on the site's Hungarian home the first step instead (site/first.mjs)
+    if (!(await p.evaluate(() => !!document.getElementById('appform')))) await firstStep(p, ok, dev);
+    else {
     await to(p, '#appform', 0.1, 600);
     await p.evaluate(() => { window.__mail = null; SS.send = (brand, body) => { window.__mail = body; }; });
     await p.locator('#appform button[type="submit"]').click(); await p.waitForTimeout(300);
@@ -123,6 +163,7 @@ for (const name of names.filter(n => n !== 'site')) {
     const mail = await p.evaluate(() => window.__mail || '');
     ok(`${dev}: the email carries the fields`, /Teszt Elek/.test(mail) && /teszt@pelda\.hu/.test(mail) && /Havi büdzsé: 300 ezer – 1 millió Ft/.test(mail), mail.slice(0, 160));
     ok(`${dev}: the sent note`, /Az e-mailed kész, már csak el kell küldened\./.test(await p.textContent('#sent')) && await p.evaluate(() => !document.getElementById('sent').hidden));
+    }
     // English: on a concept the EN button swaps the page in place; on the site (one language a page) the EN link opens
     // the English page, whose menu starts with the services
     const single = await p.evaluate(() => !document.querySelector('[data-set-lang]'));
@@ -202,7 +243,7 @@ if (names.includes('site')) {
     en: { e: ['Enter your name so we know who to reply to.', 'Enter your email. That’s where we’ll reply.', 'Enter your company or brand name.'], budget: 'Monthly budget: €800–€2,700' },
     es: { e: ['Escribe tu nombre para saber a quién responder.', 'Escribe tu email. Te responderemos ahí.', 'Escribe el nombre de tu empresa o marca.'], budget: 'Presupuesto mensual: 800–2.700 €' },
   };
-  const page = async (opts, p0) => { const ctx = await b.newContext(opts), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); await p.goto(/^https?:/.test(p0) ? p0 : BASE + p0.slice(1), { waitUntil: 'load' }); await p.waitForTimeout(1200); return { ctx, p, errs }; };
+  const page = async (opts, p0) => { const ctx = await b.newContext(opts); await quiet(ctx); const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !pulseApi(m)) errs.push(m.text()); }); await p.goto(/^https?:/.test(p0) ? p0 : BASE + p0.slice(1), { waitUntil: 'load' }); await p.waitForTimeout(1200); await noBanner(p); return { ctx, p, errs }; };
   const wideAt = async (p, mouse) => { const H = await p.evaluate(() => document.documentElement.scrollHeight), w = await p.evaluate(() => innerWidth), hh = await p.evaluate(() => innerHeight); let worst = 0;
     for (let y = 0; y < H; y += 800) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
       for (const [x, yy] of mouse ? [[w - 6, hh - 6], [6, 6]] : [[0, 0]]) { if (mouse) { await p.mouse.move(x, yy, { steps: 3 }); await p.waitForTimeout(350); } else await p.waitForTimeout(100); worst = Math.max(worst, await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)); } }
@@ -212,7 +253,7 @@ if (names.includes('site')) {
     {
       const { ctx, p, errs } = await page(DESK, p0);
       // the audit button, or on the free-audit page the form itself, which starts on the first screen
-      const first = await p.evaluate(() => { const on = e => { const r = e && e.getBoundingClientRect(); return !!r && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; }; const f = document.querySelector('#top #appform'), fr = f && f.getBoundingClientRect(); return { h1: on(document.querySelector('#top h1')), cta: on(document.querySelector('#top a.btn[href="#audit"]')) || (!!fr && fr.top >= 0 && fr.top < innerHeight * 0.4), lang: document.documentElement.lang }; });
+      const first = await p.evaluate(() => { const on = e => { const r = e && e.getBoundingClientRect(); return !!r && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; }; const f = document.querySelector('#top #appform, #top #audit'), fr = f && f.getBoundingClientRect(); return { h1: on(document.querySelector('#top h1')), cta: on(document.querySelector('#top a.btn[href="#audit"]')) || (!!fr && fr.top >= 0 && fr.top < innerHeight * 0.4), lang: document.documentElement.lang }; });
       ok(`${p0} desktop: the heading and the audit on the first screen`, first.h1 && first.cta && first.lang === l, JSON.stringify(first));
       const fxy = () => p.evaluate(() => [...document.querySelectorAll('#top [data-follow]')].map(e => [parseFloat(e.style.getPropertyValue('--fx')) || 0, parseFloat(e.style.getPropertyValue('--fy')) || 0]));
       await p.mouse.move(80, 140, { steps: 4 }); await p.waitForTimeout(1200); const f0 = await fxy();
@@ -226,7 +267,10 @@ if (names.includes('site')) {
       const x1 = await p.evaluate(() => document.querySelector('#top [data-rail] .track')?.style.transform);
       ok(`${p0} desktop: the row along the first screen's foot runs at rest`, x0 && x1 && x0 !== x1, x0 + ' -> ' + x1);
       ok(`${p0} desktop: the menu button stays hidden`, await p.evaluate(() => getComputedStyle(document.querySelector('.menu-btn')).display === 'none'));
-      // the audit form, in the page's language
+      // the audit form, in the page's language; on a page with the first step (every language since 2026-12-10) that
+      // instead (site/first.mjs)
+      if (!(await p.evaluate(() => !!document.getElementById('appform')))) await firstStep(p, ok, `${p0} desktop`, l);
+      else {
       await p.evaluate(() => { const r = document.getElementById('appform').getBoundingClientRect(); scrollTo({ top: scrollY + r.top - innerHeight * 0.1, behavior: 'instant' }); }); await p.waitForTimeout(600);
       await p.evaluate(() => { window.__mail = null; SS.send = (brand, body) => { window.__mail = body; }; });
       await p.locator('#appform button[type="submit"]').click(); await p.waitForTimeout(300);
@@ -236,6 +280,7 @@ if (names.includes('site')) {
       await p.locator('#appform button[type="submit"]').click(); await p.waitForTimeout(1300);
       const mail = await p.evaluate(() => window.__mail || '');
       ok(`${p0} desktop: the form writes the email`, mail.includes('Teszt Elek') && mail.includes(T[l].budget), mail.slice(0, 160));
+      }
       ok(`${p0} desktop: no page errors`, !errs.length, errs.join(' | '));
       await ctx.close();
     }

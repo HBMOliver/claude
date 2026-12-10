@@ -27,6 +27,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FILMS, CUTS, STORED, filmSrc, filmUrl } from '../site/films.mjs';
+import { LEGAL } from '../site/privacy.mjs';
+// the legal pages' files in every site folder (site/privacy.mjs): checked for a 200, not as site pages
+const LEGAL_FILES = new Set(Object.values(LEGAL).flatMap(S => Object.values(S.pages).map(([, p]) => p.replace(/^\//, '') + 'index.html')));
 const { chromium } = createRequire(process.cwd() + '/')('playwright-core');
 const BUILD = path.dirname(path.dirname(fileURLToPath(import.meta.url)));   // the build folder, where the cuts' files are
 const args = process.argv.slice(2);
@@ -66,7 +69,9 @@ for (const S of SITES) {
   const mine = urls.map(u => ({ ...u, S, path: new URL(u.loc).pathname, file: fileOf(u.loc) }));
   ok(S.origin + ' the sitemap lists pages', mine.length >= 2, mine.length);
   ok(S.origin + ' the sitemap lists only this domain', mine.every(pg => pg.loc.startsWith(S.origin + '/')), mine.map(pg => pg.loc).filter(u => !u.startsWith(S.origin + '/')).join(' '));
-  ok(S.origin + ' every page in the folder is in the sitemap', files.filter(f => f.endsWith('index.html')).length === mine.length, files.filter(f => f.endsWith('index.html')).length + ' vs ' + mine.length);
+  // the legal pages (site/privacy.mjs, 2026-12-10) are left out of the sitemap: they are not pages of the site's own
+  const listed = files.filter(f => f.endsWith('index.html') && !LEGAL_FILES.has(f.split(path.sep).join('/')));
+  ok(S.origin + ' every page in the folder is in the sitemap', listed.length === mine.length, listed.length + ' vs ' + mine.length);
   pages.push(...mine);
 }
 
@@ -147,7 +152,8 @@ for (const pg of pages) {
     ok(`${at} link ${m[1]} exists`, fs.existsSync(path.join(S.dir, decodeURI(target))) && (/\.[a-z0-9]+$/.test(p) || p.endsWith('/')));
     if (frag) ok(`${at} link ${m[1]} has its part`, read(target).includes(`id="${frag}"`));
   }
-  for (const m of html.matchAll(/href="#([^"]+)"/g)) ok(`${at} #${m[1]} is on the page`, html.includes(`id="${m[1]}"`));
+  // #cookie-settings is the cookie banner's own link (consent.js opens the banner on it), not a part of the page
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) if (m[1] !== 'cookie-settings') ok(`${at} #${m[1]} is on the page`, html.includes(`id="${m[1]}"`));
   // and every link to the other domain goes to a page there (when that folder is checked too)
   for (const m of html.matchAll(/<a [^>]*href="(https:\/\/socialstream\.(?:hu|es)\/[^"]*)"/g)) {
     const T = siteOf(m[1]); if (!T || T === S) { ok(`${at} no full link to its own domain: ${m[1]}`, T !== S); continue; }
@@ -209,6 +215,8 @@ const allowed = [...SITES.map(S => new URL(S.base).host), 'fonts.googleapis.com'
 const esSite = SITES.find(S => S.origin === ES);
 for (const [dev, opts] of [['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
   const ctx = await b.newContext(opts);
+  // the free guide's pop-up (first.js, 2026-12-10) stays closed while a check scrolls through a page
+  await ctx.addInitScript(() => { try { localStorage.setItem('ss_pop', 'done'); } catch (e) {} });
   for (const pg of pages) {
     const S = pg.S, p = await ctx.newPage(), bad = [], errs = [], foreign = new Set();
     p.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
@@ -221,7 +229,8 @@ for (const [dev, opts] of [['desktop', { viewport: { width: 1440, height: 900 } 
     for (let y = 0; y < H + 900; y += 700) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(110); wide = Math.max(wide, await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)); }
     await p.waitForTimeout(900);
     const st = await p.evaluate(() => ({
-      unarrived: [...document.querySelectorAll('[data-r]')].filter(e => !e.classList.contains('in')).length,
+      // only what is drawn: the half of the first step a visitor doesn't get (site/first.mjs) never arrives
+      unarrived: [...document.querySelectorAll('[data-r]')].filter(e => !e.classList.contains('in') && e.getClientRects().length).length,
       broken: [...document.images].filter(i => i.complete && i.currentSrc && !i.naturalWidth).map(i => i.currentSrc),
       lang: document.documentElement.lang, ssL: window.SS && SS.L,
       // what the scripts wrote: the sound and film buttons and the form's topics

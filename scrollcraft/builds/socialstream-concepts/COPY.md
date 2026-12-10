@@ -4,6 +4,179 @@ All the words live in `content.mjs`, Hungarian first and English after. Almost a
 copy, already agreed. This file lists only what is new in the four concepts and still needs a yes.
 There are no new numbers: the only figures on the pages are the real ones.
 
+## NEW, to confirm: the first steps, the free guide, the cookie banner and the privacy notice (2026-12-10)
+
+The owner's direction (2026-12-09 and 2026-12-10): the 30-minute audit is too big an ask, so the Hungarian pages offer a
+smaller first step instead, half the visitors the 5-minute video audit and half the quiz with an instant score; a pop-up
+offers a free download; the Meta pixel and the Google tag go on every page behind a cookie banner. Since the same day the
+English pages and socialstream.es have the two halves too, in their own words ("English and Spanish" below); the pop-up
+and the guide are Hungarian only. The Meta pixel stays switched off (`metaPixel: null` in site/first-config.mjs) until the
+owner answers, so the banner asks only about statistics.
+
+**Whose words.** The video audit, the quiz, the pop-up, the guide and the emails are the marketing session's assets, word
+for word (SocialStream Content/brain/marketing/assets: video-audit.md, quiz.md, lead-magnet.md, welcome-emails.md,
+2026-12-10). Where the words live here: `site/quiz.mjs` (the quiz), `site/first.mjs` (the video audit, the pop-up, the
+sections), `first.js` (the few words drawn in the browser), `tools/pulse-setup.mjs` (the emails), `site/privacy.mjs`,
+`tools/guide.html` (the PDF). The few changes, and why:
+
+| Where | The asset says | Here | Why |
+|---|---|---|---|
+| Video audit, confirmation email | "Ezt a linket nézzük meg: [BEKÜLDÖTT LINK]" | Dropped; "Egy emberünk végignézi a linket, amit küldtél, …" | Anyone can type anyone's address: the form must not mail a stranger a link of the sender's choosing |
+| Video audit, emails | [X munkanap], [KÜLDŐ NEVE], [LEIRATKOZÁS LINK] | "[X] munkanapon" until the owner sets `videoDays`; signed "Olivér" as the quiz email is; no unsubscribe link (Pulse sends these replies as transactional, without one) | The owner's decisions; a live build and the live form setup stop while [X] is left |
+| Quiz email, fix texts | Each fix's text | The same, except "Mérés" basic fix without its first sentence | Pulse keeps 200 characters of an allowed answer; the email may only contain allowed answers (see the first row) |
+| Quiz, a slot that scored 3 | "Tartsd így, és nézd meg havonta." | The area's name, then that line ("Mérés", "Első lépés" …) | A perfect score would print the same line three times |
+| Quiz email footer | Newsletter yes/no sentences, [CÉGADATOK] | The yes/no sentences dropped (Pulse can't choose between them); [CÉGADATOK] is `company` in site/first-config.mjs | Pulse's emails have no conditions |
+| Quiz, lowest band | "Ha szólunk, amikor kész van, pipáld be lent." | The newsletter box under the offer when it wasn't ticked at the gate, with "Feliratkozom" and "Köszönjük, feliratkoztál a hírlevelünkre." / "A feliratkozás most nem sikerült. Próbáld újra később." (new words) | The asset asks for a box "below" |
+| Pop-up | One box: the guide and the newsletter together ("Hozzájárulok, hogy a SocialStream elküldje nekem az útmutatót e-mailben, és időnként marketing tippeket …") | The guide goes to any address; the newsletter is a separate, unticked box with the quiz's newsletter sentence | A download that needs newsletter consent is consent that isn't free (GDPR Art. 7(4); the data review of 2026-12-10) |
+| Guide reply | Welcome email 1 ("Itt van, amit kértél") | Email 1 without its subscription paragraphs | It promises five emails over ten days; that sequence isn't built yet, and a guide-only address isn't subscribed |
+| Guide PDF, the close | The 30-minute audit's sentence and link | The video audit's headline and subtitle, linked to /ingyenes-audit/?lepes=video; the last small line says only newsletters carry an unsubscribe link | The lead-magnet asset's own note: swap them once the video audit is live |
+
+**Changed Hungarian words** (`patchFirst` in `site/first.mjs`, page texts in `site/pages.mjs`; the English and Spanish
+below):
+
+| Where | Was | Now |
+|---|---|---|
+| The ticks (first screens, contact) | Ingyenes · 30 perc · Kötelezettség nélkül | Ingyenes · Hívás nélkül · Kötelezettség nélkül |
+| Step 01, Audit | Ingyenes, 30 perces átvilágítás. Megnézzük a kampányaidat… | Ingyenes, hívás nélkül. Megnézzük a hirdetésedet, a tartalmadat vagy a landing oldaladat, és megmutatjuk, hol folyik el a pénz. |
+| The free-audit page's heading | 30 perc, ami megmutatja, hol hagysz pénzt az asztalon. | Pár perc, ami megmutatja, hol hagysz pénzt az asztalon. |
+| Its title and description | Ingyenes 30 perces marketing audit · … | Ingyenes marketing audit, hívás nélkül · SocialStream / Ingyenes audit, hívás nélkül: megmutatjuk, hol folyik el a pénz a hirdetéseidben, a tartalmadban vagy a funneledben, és mit javítanánk elsőként. |
+| FAQ: Mennyi ideig tart? | 30 percig. | Neked pár perc. Nincs hívás, és nem kell időpontot egyeztetni. |
+| FAQ: Mi történik, miután elküldöm? | …egyeztetünk egy időpontot a 30 perces auditra. | E-mailben kapod meg az eredményt. Ha utána beszélni szeretnél, az már a te döntésed. |
+| FAQ: Mit kapok az audit végén? | Átnézzük a kampányaidat… | Őszinte választ arra, hol folyik el a pénz a hirdetéseidben, a tartalmadban vagy a funneledben, és mit javítanánk elsőként. Még mielőtt bármit fizetnél. |
+| Contact page | …jelentkezz az ingyenes 30 perces auditra… | …kérd az ingyenes auditot… / A legegyszerűbb, ha kéred az ingyenes auditot: hívás nélkül, pár perc alatt. |
+| Growth strategy page | Kezdd az ingyenes 30 perces audittal. | Kezdd az ingyenes audittal. |
+
+**A: the 5-minute video audit** (video-audit.md, sections 1 to 4). Section: "Ingyenes videós audit" / "Küldj egy linket.
+*Kapsz egy videót*, hogy mit javíts." / the subtitle / the three "Mit kapsz" points / Hossz Kb. 5 perc · Ár Ingyenes ·
+Hívás Nincs / "A videó nem kötelez semmire. Ha utána együtt dolgoznánk, tudd: havonta legfeljebb két új partnert
+vállalunk." / the trust line "300M+ Ft kezelt büdzsé 2022 óta. …". The free-audit page adds, for this half, the three
+steps ("Hogyan működik", heading "Három lépés, *hívás nélkül*." is new) and the four questions. The form: "Link, amit
+megnézzünk" (with its help line), "E-mail cím, ahová küldjük", the consent box (required, Pulse records it), "Kérem a
+videót", "Nem küldünk reklámlevelet ebből a kérésből. Csak a videót és egy esetleges kérdést."; the error lines and the
+thank-you screen as written, the case studies linked. Not used on the page: "Kinek való / Kinek nem való" (the site
+doesn't say who the video audit is for). The team gets "Új videós audit kérés a weboldalról".
+
+**B: the quiz** (quiz.md): the 7 questions, their points, the three bands, the fix library and its tie order, the
+offers, the gate, the result email, all as written (`site/quiz.mjs`). The section around the box: "Ingyenes kvíz" /
+"Posztolsz, hirdetsz, de *nem tudod, mi működik*?" / "Válaszolj 7 rövid kérdésre." · "Kapsz egy pontszámot 0 és 21
+között, és a három dolgot, amit először javítanál." · the self-assessment line / Kérdés 7 · Pontszám 0–21 · Ár Ingyenes.
+New small words: "1. kérdés a 7-ből", "Vissza", "Vissza a kérdésekhez", "Újrakezdem". The middle band's button opens the
+video audit's form right under the result (the email filled in); the high band's books the Discovery Call; the lowest
+band's downloads the guide. A high score also alerts the team ("Magas kvíz pontszám a weboldalon").
+
+**The newsletter**: one sentence, the quiz's optional box ("Szeretnék hírlevelet kapni a SocialStreamtől marketing
+tanácsokkal, és értesítést arról, ha a készülő kurzus elindul. Bármikor leiratkozhatok, egy kattintással."), unticked,
+on the quiz's gate, under the lowest band's offer and in the pop-up. Ticked, it sends the address to its own Pulse form
+("Weboldal: hírlevél"): the consent record and the "hirlevel" tag exist only then. No email goes out from it: the
+welcome sequence (welcome-emails.md) is the owner's to build and switch on in Pulse, for the "hirlevel" tag only.
+
+**The pop-up** (lead-magnet.md): "Ingyenes letöltés" / "Az első másodperc dönt. Itt a nyitások tára." / the two lines /
+"E-mail-címed" / the newsletter box / "Kérem az ingyenes útmutatót" / "Nem küldünk spamet. Csak az e-mail-címedet
+kérjük. Részletek az adatkezelési tájékoztatóban." Sent: "Elküldtük. Nézd meg a bejövő leveleid között, és a Promóciók
+vagy Spam mappát is, ha nem látod." / "Itt azonnal is letöltheted:" / "Letöltöm (PDF)". It opens once, after 30 seconds,
+past 60% of a page, or when a computer's mouse leaves at the top; never over the cookie banner; closed, it stays closed
+for 14 days, and after any sign-up for good.
+
+**The guide** (`assets/az-elso-masodperc.pdf`, 9 pages, from `tools/guide.html`): "Az első másodperc", lead-magnet.md
+sections 1 to 5 as written (the close changed as in the table). Its facts are the site's: 2022, 300M+ Ft, Tenerife and
+Budapest, the experience centre's 69K reel (the FlyX case, unnamed as the asset has it), two new partners a month.
+
+**The emails** (Pulse forms, plain text): video audit "Megkaptuk a linkedet"; quiz "Az eredményed: {score} a 21-ből" (one
+form per band: the band's name, text and offer are fixed, the score and the three fixes are merged from allowed answers);
+guide "Itt van, amit kértél" (with the PDF link). Still to decide (the assets ask too): the sender's name ("Olivér,
+SocialStream" or "SocialStream"), the working days, the company line.
+
+**The cookie banner** (`consent.js`, Pulse's own banner and words): "Sütiket használunk", Összes elfogadása · Összes
+elutasítása · Beállítások; on the English pages Pulse's English words ("We use cookies", Accept all · Reject all ·
+Settings). socialstream.es loads no tracking, so it has no banner. The footer's links: the legal pages, below.
+
+**The privacy notice** (`/adatkezelesi-tajekoztato/`, a DRAFT from Pulse's template): every [bracketed] part is the
+owner's to fill in, and a lawyer should read it; the live build stops until none is left.
+
+**Where the lead came from** (the owner's decision of 2026-12-10, every lead form passes its source to Pulse; the
+audit's report 09, H4): "Honnan hallottál rólunk?", required on the video audit and the quiz's gate, "Válassz…" and the
+audit's ten answers: Instagram · TikTok · Facebook · Facebook-csoport · LinkedIn · YouTube · Google · ChatGPT vagy más AI ·
+Ajánlás · Egyéb (Pulse accepts only these). Error (new): "Válaszd ki, honnan hallottál rólunk." Hidden, on every form:
+the first visit's source, medium, campaign and landing page (kept only with consent to statistics) and the language.
+The English and Spanish forms show the same ten answers translated and send the Hungarian value, so Pulse keeps one set
+of sources (the parent session's decision of 2026-12-10; the assets' own lists are not used). New, for the native
+reviewer: Instagram · TikTok · Facebook · Facebook group · LinkedIn · YouTube · Google · ChatGPT or another AI · A
+recommendation · Other / Instagram · TikTok · Facebook · Grupo de Facebook · LinkedIn · YouTube · Google · ChatGPT u otra
+IA · Me lo recomendó alguien · Otro. The question and its error are the quiz assets': "Where did you hear about us?",
+"Please tell us where you heard about us." / "¿Cómo nos conociste?", "Elige una opción", "Elige una opción para
+continuar."; the English "Choose…" is new (the asset writes "[choose one]").
+
+**The legal pages, in three languages** (the audit's gate: nothing that collects data goes live before them). They are
+templates: the operators are the owner's decision 11 (socialstream.hu, its English pages too: Hütter Olivér egyéni
+vállalkozó; socialstream.es: Hologram Advertising OÜ), and the texts come from the owner and the lawyers
+(brain/audit-2026-12/lawyer-brief.md). Every open detail is in [brackets], a draft line tops each page, and the live build
+stops while any is left.
+- Hungarian (socialstream.hu): "Adatkezelési tájékoztató" (the draft from Pulse's template), "Süti-tájékoztató" (the
+  notice's own cookie section on its own page) and "Impresszum": "A weboldal üzemeltetője: Hütter Olivér egyéni
+  vállalkozó", "Székhely", "Nyilvántartási szám", "Adószám", "E-mail", "Telefon", "Tárhelyszolgáltató", then "Az
+  adatkezelésünkről az adatkezelési tájékoztató szól."
+- English (socialstream.hu/en/): "Privacy notice" (the controller line, "[The English privacy notice, as approved by the
+  lawyer.]", "Until it is ready, the Hungarian privacy notice applies."), "Cookie notice", "Legal notice" (the same rows
+  in English: "Hütter Olivér, sole trader (Hungary)"). Draft line: "DRAFT. A lawyer must check it before it goes live. The
+  parts in [square brackets] are still to be filled in."
+- Spanish (socialstream.es): "Política de privacidad" (responsable: Hologram Advertising OÜ), "Política de cookies",
+  "Aviso legal" (titular, domicilio, registro, NIF-IVA, correo, teléfono, alojamiento). Draft line: "BORRADOR. Debe
+  revisarlo un abogado antes de publicarse. Las partes entre [corchetes] están pendientes."
+- Every footer: HU "Adatkezelési tájékoztató · Süti-tájékoztató · Impresszum · Süti-beállítások"; EN "Privacy notice ·
+  Cookie notice · Legal notice · Cookie settings"; ES "Política de privacidad · Política de cookies · Aviso legal" (no
+  banner on socialstream.es yet, so no settings link).
+- The line under the English and Spanish audit form ("We use these details only to reply to you. More in our privacy
+  notice." / "Solo usamos estos datos para responderte. …") is no longer shown: no page has that form since the English
+  and Spanish first steps, which carry their own consent sentences.
+
+**English and Spanish** (2026-12-10): the same two halves on socialstream.hu's English pages and on socialstream.es, the
+marketing session's assets word for word (quiz-en.md, quiz-es.md, video-audit-en.md, video-audit-es.md). Where the words
+live: `site/quiz-en.mjs`, `site/quiz-es.mjs`, `VIDEOS` in `site/first.mjs`, `INTL` in `tools/pulse-setup.mjs` (the
+emails). The changes, and why:
+
+| Where | The asset says | Here | Why |
+|---|---|---|---|
+| The source question | Its own list of answers | The Hungarian ten, translated, sending the Hungarian value (above) | One set of sources in Pulse (the parent session's decision) |
+| The source question on the English video audit | Optional (video-audit-en.md: "Required: no") | Required, as in Hungarian and in the other three assets | Every lead form passes its source to Pulse (the owner's decision of 2026-12-10; the audit's H4) |
+| The source question's error on the Spanish video audit | "Elige una opción." | The quiz's "Elige una opción para continuar." | One error line per language for the same question on both forms |
+| Quiz, lowest band | The free download | The video audit's button and, unless ticked at the gate, the newsletter box with "Sign me up" / "Suscribirme" | There is no English or Spanish download; the asset's own rule: take that offer out and use the free audit page |
+| Quiz email, lowest band | The download link | The band's newsletter lines, then the video audit's sentence and link | The same |
+| Video audit, confirmation email | The link repeated | Dropped | As in Hungarian |
+| Quiz email, the Measuring fix's text | The text | Without its first sentence; the Spanish also without "además" | Pulse keeps 200 characters of an answer (the Spanish was 202) |
+| Quiz email footer | Newsletter yes/no lines, [COMPANY DETAILS] / [DATOS DE LA EMPRESA], an unsubscribe link | The yes/no lines and the unsubscribe link dropped; the company line is `company.en` / `company.es` in site/first-config.mjs; the privacy notice linked | As in Hungarian |
+| The trust line, the booking email | €820K+ since 2022 | The figure as the site has it, with the assets' wording: "(mostly in Hungary)" in the English trust line; the English booking email says the track record "was earned in Hungary", the Spanish that most published cases "se consiguieron en Hungría"; the Spanish trust line has no such label, as its asset | The parent session: the figure stays until the owner decides |
+
+The Spanish trust line keeps its asset's "820K+ €", as this branch's Spanish home page writes it; the booking email's
+"más de 820.000 €" is the asset's own. When this branch meets socialstream/audit-content, which writes the site's Spanish
+figures as "820.000+ €", the trust line should follow that format (the figure itself stays until the owner decides).
+
+Taken as written: the questions, points, bands, fix library, offers, gate, thank-you lines (the English only has them in
+its asset: "Thank you. Here is your result." and "Want to do it again?"), the video audit's section, form, errors and
+thank-you screen. The team alerts say which language: "Új videós audit kérés a weboldalról (EN)" / "(ES)", "Magas kvíz
+pontszám a weboldalon (EN)" / "(ES)". In Pulse, the forms are "Weboldal EN: …" and "Weboldal ES: …", with the Hungarian
+field names and the tags "en" or "es".
+
+New words, for the native reviewer (none in the assets):
+- The quiz on screen: "Question {i} of {n}" · "Back" · "Back to the questions" · "Retake the quiz" / "Pregunta {i} de
+  {n}" · "Atrás" · "Volver a las preguntas" · "Repetir el quiz".
+- The newsletter: "Sign me up", "Thank you, you are signed up for our newsletter.", "Signing up did not work just now.
+  Please try again later." / "Suscribirme", "Gracias, ya estás suscrito a nuestra newsletter.", "La suscripción no ha
+  funcionado ahora. Inténtalo de nuevo más tarde."
+- The 30-minute audit's words, changed (`patchFirst`; the Spanish in `site/es-words.mjs`):
+
+| Where | Was | Now (English / Spanish) |
+|---|---|---|
+| The ticks | 30 minutes | No call / Sin llamada |
+| Step 01, Audit | A free 30-minute review. We look at your campaigns, … | Free, no call. We look at your ad, your content or your landing page and show you where the money leaks. / Gratis y sin llamada. Miramos tu anuncio, tu contenido o tu landing page y te enseñamos dónde se escapa el dinero. |
+| The free-audit page's heading | 30 minutes that show where you're leaving money on the table. | A few minutes that show … / Unos minutos que muestran dónde estás perdiendo dinero. |
+| Its length | 30 minutes | A few minutes / Unos minutos |
+| Its title and description | Free 30-minute marketing audit · … | Free marketing audit, no call · SocialStream / A free audit with no call: we show you where the money leaks in your ads, your content or your funnel, and what we would fix first. (Spanish: "Auditoría de marketing gratuita, sin llamada", "Una auditoría gratuita sin llamada: …") |
+| FAQ: How long does it take? | 30 minutes. | A few minutes of your time. No call, and no appointment to arrange. / Unos minutos de tu tiempo. Sin llamada y sin concertar una cita. |
+| FAQ: What happens after I send it? | We reply to your email and set a time for the 30-minute audit. | You get the result by email. If you want to talk after that, that is your call. / Recibes el resultado por email. Si después quieres hablar, tú decides. |
+| FAQ: What do I get from it? | We go through your campaigns, … | An honest answer on where the money leaks in your ads, your content or your funnel, and what we would fix first. Before you pay anything. / Una respuesta sincera sobre dónde se escapa el dinero … |
+| Contact page | …apply for the free 30-minute audit… | …ask for the free audit… / The simplest way is to ask for the free audit: no call, a few minutes of your time. … (Spanish: "…pide la auditoría gratuita…", "Lo más sencillo es pedir la auditoría gratuita: sin llamada, …") |
+| Growth strategy page | Start with the free 30-minute audit. | Start with the free audit. (Spanish: from the same sentence in es-words.mjs) |
+
 ## NEW, to confirm: a case page for every client, and cards of one length (2026-11-28)
 
 The founder: every client card should open its own case study ("melyiknek mi volt a sztoria, és mit csináltam

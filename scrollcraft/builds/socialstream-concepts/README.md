@@ -256,6 +256,133 @@ Before launch (2026-11-12):
   30.96 s, the same timeline in both cuts). The
   opening's shrink now ends at 0.56 of the scroll, so the two cuts line up while they crossfade (66918b5).
 
+## The first steps, the tracking and the cookie banner (2026-12-10)
+
+The owner's direction: the Hungarian pages lose the 30-minute audit to two smaller first steps, tested half and half,
+a pop-up offers a free download, and every page of socialstream.hu gets the Meta pixel and the Google tag behind a
+cookie banner (the pixel is switched off for now: going-live item 4). Since the same day the English pages and socialstream.es have the same two halves in their own words
+(`site/quiz-en.mjs`, `site/quiz-es.mjs`, `VIDEOS` in `site/first.mjs`), without the pop-up and the guide (there is no
+English or Spanish download); socialstream.es loads no tracking, so it has no banner. The words are the marketing
+session's assets; COPY.md lists them and the few changes.
+
+- **The two first steps** (`site/first.mjs` writes them, `first.js` runs them): A, the 5-minute video audit (a link, an
+  email and a consent box; we send back a short screen recording, no call), and B, the quiz with an instant score
+  (`site/quiz.mjs`: 7 questions, 0 to 21 points, three bands, the three weakest answers' fixes by the asset's rule,
+  unlocked with an email and a consent box, then the band's offer: the free guide, the video audit's form opened under
+  the result, or the sub-account's "Discovery Call"; in English and Spanish the lowest band offers the video audit and
+  the newsletter box instead of the guide). They replace Mix's offer section at the end of every page, in every language
+  (`mix.main({ offer })`, `offer(l)` in `site/templates.mjs`), and the form on the free-audit page's first screen, where
+  the video half also gets its three steps and four questions. The words a page needs travel in its `SS_FIRST` config
+  (`firstCfg(l)`) and the quiz's JSON, so `first.js` is one file for all three languages.
+- **The split**: one line of script in the head picks before the first paint. `<html data-step>` is the half shown
+  (`?lepes=video|kviz`, else the `ss_step` cookie, else 50/50 at random; `first.css` shows `.ss-only-video` or
+  `.ss-only-quiz`, video with no script). `data-step-arm` is the half the visitor counts for: the cookie, else this
+  visit's coin toss; a `?lepes` link shows a half without changing anyone's arm. The arm is kept in `ss_step` only while
+  the visitor allows statistics. socialstream.es has no banner and stores nothing (not even the pop-up's `ss_pop`:
+  `firstCfg` `pop`), so there the half is drawn again on every page, and its halves compare only by Pulse sign-ups
+  (each lead carries the half it signed up in). Every lead carries "arm (how)" into Pulse ("quiz (random)", "video (kept)",
+  "none (link, shown: quiz)"), and every Analytics event `first_step` (the arm, or "none"), `step_shown` and `step_how`,
+  so the halves compare by sign-ups (Pulse: the video form against the three quiz forms) and by rate (Analytics:
+  `first_step_view`, `quiz_start`, `quiz_complete`, `quiz_gate`, `generate_lead`, `quiz_offer_click`,
+  `newsletter_signup`).
+- **The forms go to Pulse**, which serves this site: `first.js` posts to `/api/public/forms/<id>/submit` on the same
+  address, with Pulse's spam check solved in the background (its own ALTCHA solver, copied in) and the page's address
+  without its query (the utm tags go in `source`; ad click ids stay out). Sixteen Pulse forms, made by
+  `tools/pulse-setup.mjs` with the field ids `first.js` sends. In Hungarian six: the video audit, one quiz form per
+  band (each its own result email; only a high score alerts the team), the guide, and the newsletter ("news", only when
+  its box is ticked, so its consent record and the `hirlevel` tag mean exactly that). In English and Spanish five each,
+  the same without the guide (`video_en`, `quizLow_en` … `news_es`): named "Weboldal EN: …" / "Weboldal ES: …", with
+  the Hungarian field names and source values so every lead lands in the same custom fields, tagged `en` or `es`, their
+  emails in their language (the Spanish linking to socialstream.es), and the team's alerts marked (EN) or (ES). No visitor's words reach anyone else by
+  email: the replies are fixed text, the video confirmation doesn't repeat the link, and the quiz email merges only
+  radio answers Pulse checks against `site/quiz.mjs`'s lists (the score, each fix's title and text); the page takes one
+  bare address (no display name or list, which would put a visitor's words in a To line).
+  The setup reads every form back and stops if Pulse cut a word. The ids, the pixel, the Google
+  tag, the booking page, the privacy notice, the guide, `videoDays` and `company` (one line per language) are in
+  `site/first-config.mjs`; a missing or `TODO` form id (all sixteen by name, `FORM_KEYS`) or company line (`LANGS`)
+  stops a live build, and the build also stops on a [placeholder] left in a page's words.
+- **The pop-up** (`popup()`, `first.js`): the free guide "Az első másodperc" (`assets/az-elso-masodperc.pdf`, printed
+  from `tools/guide.html` with Chrome, the command is in the file), sent to any address, with the newsletter as a
+  separate unticked box. Once a page, after 30 s, past 60% of it or on a computer's mouse leaving at the top, never over
+  the cookie banner; closed, it stays closed 14 days (localStorage `ss_pop`), and never again after any sign-up.
+- **The cookie banner** (`consent.js`): Pulse's own banner, copied because Pulse serves an uploaded site's files as they
+  are and puts its banner only on its own pages; the site's night blue, the `pulse_consent` cookie of the SocialStream
+  sub-account, and saving a choice clears the cookies of every kind it refuses (or no longer asks about). The Google tag
+  (`G-TQ19S4WB5J`) waits in `<template data-pulse-consent="statistics">`, with Google's Consent Mode signals, and loads
+  only after a yes. The Meta pixel is switched off for now (going-live item 4); switched on, it waits in `"marketing"`
+  with its automatic events off (`fbq('set', 'autoConfig', false, …)`), and the banner then asks about marketing too. Not yet so for the fonts: every page loads Sora, Inter, Instrument Serif and Fraunces from Google Fonts
+  (`parts.mjs`, shared with the concepts and socialstream.es), which shows Google the visitor's address before any
+  choice. Self-hosting them is a go-live item (Inter is in Pulse's own bundle, Instrument Serif in the canvas-design
+  skill's fonts; Sora and Fraunces are a download).
+  Checked on the preview on 2026-12-10: before a choice no Google Analytics or Meta request; "Reject all" removed old
+  `_ga` and `_fbp` cookies; after "Accept all" Analytics got `page_view` and `quiz_start` with the split's fields, and
+  Meta only `PageView` (no button clicks, no email) while the quiz was answered.
+- **Where the lead came from** (the owner's decision of 2026-12-10: every lead form passes its source to Pulse, so
+  signed contracts count by channel): the video audit and the quiz's gate ask "Honnan hallottál rólunk?" (required, the
+  audit's ten answers, a radio field in Pulse so it takes no others), and every form sends the first visit's source,
+  medium, campaign and landing page, and the language, as hidden fields into custom fields (folder "Weboldal"). The first
+  visit is kept in localStorage `ss_first` only while the visitor allows statistics; otherwise the page's own source goes.
+  The English and Spanish forms show the ten answers translated and send the Hungarian value (`HEARD` in
+  `site/first.mjs`), so Pulse keeps one set of sources.
+- **The legal pages, in three languages** (`site/privacy.mjs`, the audit's gate): privacy, cookies and the operator's
+  details for each site language, written outside `site/pages.mjs` and linked from every footer (`footerLegal`).
+  (`formNote`, a line under the English and Spanish audit form through `parts.mjs` `render({ note })`, shows nowhere
+  since the first steps replaced that form.) Hungarian: the privacy draft from Pulse's template, its cookie section as `/suti-tajekoztato/`, and
+  `/impresszum/` (Hütter Olivér egyéni vállalkozó). English (`/en/privacy/`, `/en/cookies/`, `/en/legal-notice/`) and
+  Spanish (`/privacidad/`, `/politica-de-cookies/`, `/aviso-legal/`, Hologram Advertising OÜ) are templates for the
+  lawyers' texts. Every [bracketed] part stops a live build.
+- **The checks**: `lab/check.mjs` and `lab/sitecheck.mjs` turn the banner down and keep the pop-up closed; on every
+  page with a first step `check.mjs` tests the half shown in the page's language (`FS`: the video audit's four error
+  lines, or the quiz's 7 questions to its gate and the gate's two required answers), and `sitecheck.mjs` counts only the
+  arrivals that are drawn (the other half never arrives) and leaves the legal pages out of the sitemap count.
+  `check.mjs` leaves out the 404s of Pulse's own `/api/public/` paths (a touched form fetches the spam check's
+  challenge), which a static lab server doesn't serve. They take Playwright from wherever `NODE_PATH` points (on this machine an npx cache has `playwright-core`).
+
+**Preview** (never the owner's own Pulse folder: its `npm run seed` wipes the database, and other Pulse apps listen on
+nearby ports, Pulse Social on 5190). The demo login is the clone's own (pulse-crm `server/seed.js`), given in the
+environment:
+
+```bash
+git clone https://github.com/HBMOliver/pulse-crm <folder> && (cd <folder> && npm install)
+node tools/pulse-preview.mjs <folder> 5391 <folder>/data/preview.db
+PULSE_EMAIL=… PULSE_PASSWORD=… node tools/pulse-setup.mjs http://127.0.0.1:5391 --out dist/pulse-preview.json
+SS_PREVIEW=dist/pulse-preview.json node tools/site.mjs
+PULSE_EMAIL=… PULSE_PASSWORD=… node tools/pulse-setup.mjs http://127.0.0.1:5391 --out dist/pulse-preview.json --zip dist/site-preview.zip --zip-es dist/site-es-preview.zip
+```
+
+Then http://socialstream.localhost:5391/ is the site on that Pulse (its English at /en/) and
+http://socialstream-es.localhost:5391/ socialstream.es: leads land in its "SocialStream" sub-account and its emails
+print to the preview's output. `SS_CHECK=1 node tools/site.mjs` builds the live configuration into
+`dist/site-check` for comparing, never for uploading.
+
+**Going live** (each with the owner's yes):
+1. The owner's decisions in `site/first-config.mjs`: `videoDays` (the video's working days) and `company` (the quiz
+   email's company line: `hu`, `en` and `es`, each the operator of that language's pages, decision 11), and the
+   sender's name if not "Olivér".
+   The high band's booking page: the owner chose a new Pulse calendar; until it exists, `booking` points at the
+   sub-account's existing "Discovery Call".
+2. The legal pages' texts and [bracketed] details in all three languages (seats, register and tax numbers, hosts; the
+   English and Spanish texts themselves), from the owner and the lawyers (brain/audit-2026-12/lawyer-brief.md), and the points
+   for the lawyer in item 9's note. The notice and the impresszum are Hungarian only while the English pages are tracked too.
+3. The fonts self-hosted (above), and the notice's Google Fonts row removed.
+4. The Meta pixel is OFF (`metaPixel: null` in `site/first-config.mjs`, 2026-12-10, at the marketing session's request
+   in line with the audit and the owner's "no paid ads until revenue allows"), until the owner decides. Off means no pixel
+   code, a banner that asks only about statistics, and a privacy notice without Meta or marketing cookies. To switch it
+   on, put his dataset id `1194451270207384` back, and turn automatic advanced matching off in Events Manager.
+5. The forms in the live Pulse, in the SocialStream sub-account, whose id stays out of this repository: `SS_PULSE_LOC`,
+   or `site/first-config.local.json` (git-ignored) as `{"pulseLoc": "loc_…"}` on the machine that builds the live site.
+   `node tools/pulse-setup.mjs --print-live` prints a snippet for the owner's signed-in session (it refuses while a
+   [placeholder], a `TODO` company line or the id is missing); the sixteen ids into `site/first-config.mjs`. Before the English and Spanish forms go live, a native speaker reads
+   the new English and Spanish words (COPY.md, decision 80).
+6. The welcome sequence (welcome-emails.md) built in Pulse for the `hirlevel` tag only, and DMARC for socialstream.hu
+   before any newsletter goes out.
+7. Optionally Pulse's own cookie banner switched on for the sub-account (Settings → Privacy, same categories, its `rev`
+   copied into `consentRev`), so the booking page asks the same way and Pulse reads the same choice.
+8. Rebase on `socialstream/team-of-three`, `node tools/site.mjs`, and the ZIP as before.
+9. In Pulse itself (pulse-crm, the owner's to change), before the forms go live: the data review's points of
+   2026-12-10, kept out of this repository in the sessions' private hand-over note (first-steps-tracking.md). And the
+   booking page shows in the sub-account's language (English), to Hungarian and Spanish visitors too.
+
 ## Run
 
 ```bash

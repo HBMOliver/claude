@@ -16,8 +16,9 @@ import { LOGO_ANIM } from './logo-anim.mjs';
 export const LANGS = ['hu', 'en', 'es'];
 // film: where a one-language page's film cuts are (the site passes site/films.mjs's, k 'w' wide or 'v' upright);
 // without it, kit.js picks them from assets/ by the page's language, as the concepts do
-let L = null, ROOT = '', WORD = (p, l) => p[l], FILM = null;
-export function render({ lang = null, root = '', word = null, film = null } = {}) { L = LANGS.includes(lang) ? lang : null; ROOT = root; WORD = word || ((p, l) => p[l]); FILM = film; }
+let L = null, ROOT = '', WORD = (p, l) => p[l], FILM = null, NOTE = '';
+// note: a line under the audit form (the site's English and Spanish pages: its privacy line, site/privacy.mjs)
+export function render({ lang = null, root = '', word = null, film = null, note = '' } = {}) { L = LANGS.includes(lang) ? lang : null; ROOT = root; WORD = word || ((p, l) => p[l]); FILM = film; NOTE = note; }
 export const lang = () => L;
 // a pair whose two sides are built from parts (the claim's two lines, a heading's pieces): each side built, and on a
 // Spanish page the Spanish built from the English parts, each looked up on its own
@@ -49,8 +50,9 @@ export const toSvc = (it, cls = '', href = `#svc-${it.id}`) => `<a class="${cls}
 export const btn = (p = C.cta, cls = 'btn', href = '#audit') => `<a class="${cls}" href="${href}"><span${en(p)}>${t(p)}</span>${ARROW}</a>`;
 
 // seo: the site's own head lines (title, canonical, alternates, share tags, structured data; site/head.mjs), which
-// replace the title here and go right after the description; css: one file or a list
-export function head({ title, fonts, css, theme = '#ffffff', desc, seo = '' }) {
+// replace the title here and go right after the description; css: one file or a list; extra: lines for the end of the
+// head (the site's cookie banner, tracking and first-step split, site/first.mjs; the concepts pass none)
+export function head({ title, fonts, css, theme = '#ffffff', desc, seo = '', extra = '' }) {
   const d = desc || 'A social media meghalt. Az érdeklődés vette át a helyét. Videó, social és hirdetés egy csapattól.';
   return `<!doctype html>
 <html lang="${L || 'hu'}">
@@ -70,7 +72,7 @@ export function head({ title, fonts, css, theme = '#ffffff', desc, seo = '' }) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fonts}&display=swap">
 <link rel="stylesheet" href="${file('base.css')}">
 ${[].concat(css).map(c => `<link rel="stylesheet" href="${file(c)}">`).join('\n')}
-</head>
+${extra ? extra + '\n' : ''}</head>
 <body>
 `;
 }
@@ -205,7 +207,7 @@ export function form(cls = 'app') {
   <div class="actions">
     <button class="btn" type="submit" aria-describedby="f-hint"><span${en(F.send)}>${t(F.send)}</span>${ARROW}</button>
     <p class="hint" id="f-hint"${en(F.hint)}>${t(F.hint)}</p>
-    <p class="direct"><span${en(F.or)}>${t(F.or)}</span> <a href="mailto:hello@socialstream.hu">hello@socialstream.hu</a><button type="button" class="copy-mini" id="copyMail"${en(F.copy)}>${t(F.copy)}</button></p>
+${NOTE ? `    <p class="hint ss-form-note">${NOTE}</p>\n` : ''}    <p class="direct"><span${en(F.or)}>${t(F.or)}</span> <a href="mailto:hello@socialstream.hu">hello@socialstream.hu</a><button type="button" class="copy-mini" id="copyMail"${en(F.copy)}>${t(F.copy)}</button></p>
   </div>
   <div class="sending" id="sending" hidden><i></i><span id="stext"></span></div>
   <div class="sent" id="sent" hidden aria-live="polite"></div>
@@ -227,8 +229,9 @@ ${C.faq.items.map(([q, a], i) => `  <details><summary><span class="qn">${String(
 // kit: the logo kit's files instead of the typed wordmark, for a dark footer (Aurora Mix, the page that goes live):
 // the small-cut dark lockup in the line, and the full dark lockup as the giant sign-off. The giant one is the kit's
 // logo animation in place (logo-anim.mjs, played by logo-anim.js); its markup alone is the kit's dark master
-// site: on a one-language page, { home, line: { hu, en }, groups: [{ label: { hu, en }, links: [{ href, label }] }] }:
-// the logo goes home, the line is the site's, and the footer carries a row of links to every page
+// site: on a one-language page, { home, line: { hu, en }, groups: [{ label: { hu, en }, links: [{ href, label }] }],
+// legal }: the logo goes home, the line is the site's, the footer carries a row of links to every page, and legal (the
+// privacy notice and cookie settings links, site/first.mjs) closes the line
 const COPY_MAIL = { hu: 'Cím másolása', en: 'Copy address' };
 export function footer(cls = '', big = false, kit = false, site = null) {
   const wm = kit ? `<img src="${asset('socialstream-logo-horizontal-small-dark.svg')}" alt="" width="172" height="30">` : 'Social<em>Stream</em>';
@@ -243,7 +246,8 @@ export function footer(cls = '', big = false, kit = false, site = null) {
     <a class="wm" href="${site ? site.home : '#top'}" aria-label="SocialStream">${wm}</a>
     ${tx('span', '', site ? site.line : C.footer.line)}
     <span><a href="mailto:hello@socialstream.hu">hello@socialstream.hu</a><button type="button" id="copyMail2"${en(COPY_MAIL)}>${t(COPY_MAIL)}</button></span>
-    <span>© 2026 SocialStream</span>
+    <span>© 2026 SocialStream</span>${site && site.legal ? `
+    ${site.legal}` : ''}
   </div>${big ? `
   ${giant}` : ''}
 </footer>`;

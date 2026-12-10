@@ -619,4 +619,18 @@ export const WORDS = [
   ["Their first Facebook and Instagram ads", "Sus primeros anuncios en Facebook e Instagram"],
   ["Dorombolda Cicahotel: starting capital from ads · SocialStream", "Dorombolda Cicahotel: capital inicial con anuncios · SocialStream"],
   ["We started the first Facebook and Instagram ads for Dorombolda Cicahotel, a cat hotel, and they brought in the starting capital for its next steps.", "Pusimos en marcha los primeros anuncios en Facebook e Instagram de Dorombolda Cicahotel, un hotel para gatos, y con ellos reunió su capital inicial."],
+  // the first steps on the English and Spanish pages (2026-12-10, site/first.mjs patchFirst and site/pages.mjs): the
+  // 30-minute audit's words replaced; new Spanish, for the native reviewer
+  ["No call", "Sin llamada"],
+  ["Free, no call. We look at your ad, your content or your landing page and show you where the money leaks.", "Gratis y sin llamada. Miramos tu anuncio, tu contenido o tu landing page y te enseñamos dónde se escapa el dinero."],
+  ["A few minutes that show <em>where you're leaving money on the table</em>.", "Unos minutos que muestran <em>dónde estás perdiendo dinero</em>."],
+  ["A few minutes", "Unos minutos"],
+  ["A few minutes of your time. No call, and no appointment to arrange.", "Unos minutos de tu tiempo. Sin llamada y sin concertar una cita."],
+  ["You get the result by email. If you want to talk after that, that is your call.", "Recibes el resultado por email. Si después quieres hablar, tú decides."],
+  ["An honest answer on where the money leaks in your ads, your content or your funnel, and what we would fix first. Before you pay anything.", "Una respuesta sincera sobre dónde se escapa el dinero en tus anuncios, tu contenido o tu embudo, y qué arreglaríamos primero. Antes de que pagues nada."],
+  ["Campaign strategy, funnel audit and market positioning, as a partner: we see the video, the click and the sale as one. Start with the free audit.", "Estrategia, auditoría del embudo y posicionamiento, como socio: vemos el vídeo, el clic y la venta como un todo. Empieza con la auditoría gratuita."],
+  ["Free marketing audit, no call · SocialStream", "Auditoría de marketing gratuita, sin llamada · SocialStream"],
+  ["A free audit with no call: we show you where the money leaks in your ads, your content or your funnel, and what we would fix first.", "Una auditoría gratuita sin llamada: te enseñamos dónde se escapa el dinero en tus anuncios, tu contenido o tu embudo, y qué arreglaríamos primero."],
+  ["Write to hello@socialstream.hu or ask for the free audit. We work from Tenerife and Budapest.", "Escribe a hello@socialstream.hu o pide la auditoría gratuita. Trabajamos desde Tenerife y Budapest."],
+  ["The simplest way is to ask for the free audit: no call, a few minutes of your time. If you only have a question, write to hello@socialstream.hu.", "Lo más sencillo es pedir la auditoría gratuita: sin llamada, unos minutos de tu tiempo. Si solo tienes una pregunta, escribe a hello@socialstream.hu."],
 ];

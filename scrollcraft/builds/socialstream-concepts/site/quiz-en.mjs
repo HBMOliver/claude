@@ -1,0 +1,80 @@
+// The quiz in English (the English pages' first step, half B, since 2026-12-10): word for word the marketing session's
+// asset (SocialStream Content/brain/marketing/assets/quiz-en.md, "How hard is your marketing working for you?"), in the
+// shape of the Hungarian (site/quiz.mjs): the same questions, points, bands and fix rule. Two changes, as the asset's
+// own rule asks ("if the download is not ready, take that offer out of the band and use the free audit page"): there is
+// no English download, so the lowest band offers the video audit and the newsletter box; and the source question uses
+// the Hungarian answers, translated (site/first.mjs HEARD). New words: the newsletter button and its two lines, and the
+// small words the quiz needs on screen (ui).
+export const QUIZ_EN = {
+  title: 'How hard is your marketing working for you?',
+  lead: 'You post, you run ads, but you are not sure what is working? Answer 7 short questions. You get a score and the three things to fix first.',
+  self: 'This is a self assessment built from your own answers. It is not an audit, and it does not compare you with anyone.',
+  start: 'Start',
+  intro: 'Answer 7 short questions. You get a score and the three things to fix first.',
+  questions: [
+    { key: 'meres', topic: 'Measuring', q: 'Are the Meta pixel and the Google tag installed on your website?',
+      help: 'These are two small pieces of code that tell your ad accounts who visited your site. Without them you cannot see what your ads brought in, and you cannot show your ad again to people who already visited.',
+      a: [['Both are installed, and I checked in the ad accounts that they record visits', 3], ['Both are installed, but I have not checked that they record visits', 2], ['Only one is installed, or I am not sure', 1], ['Neither is installed, or I have no idea', 0]] },
+    { key: 'elso', topic: 'The first step', q: 'What can a visitor do if they are not ready to buy or ask for a quote yet?',
+      a: [['There is a small first step (for example a download, a quiz or a sign up), we save their details, and they get a reply automatically', 3], ['There is a small first step, but we send the reply by hand, or not every time', 2], ['They only see a contact page or a phone number', 1], ['Nothing. They either buy or leave', 0]] },
+    { key: 'video', topic: 'Frequency of short video', q: 'How often does a new short video (Reels, TikTok, Shorts) go out?',
+      a: [['Several times a week', 3], ['About once a week', 2], ['A few times a month, not regularly', 1], ['Hardly ever, or never', 0]] },
+    { key: 'hook', topic: 'The hook', q: 'Does the first second of your videos say or show why someone should keep watching?',
+      help: 'The hook is the first second or two that stops the scroll. For example a question, a bold statement or a surprising image.',
+      a: [['Yes, we write it on purpose, and we try different openings', 3], ['In most of them, but we do not test', 2], ['Sometimes, mostly by gut feeling', 1], ['No. They start with an introduction, a logo or music', 0]] },
+    { key: 'honnan', topic: 'Where customers come from', q: 'Do you know which channel brought your last few customers or enquiries?',
+      a: [['Yes, we track it (for example we ask, or we measure it), and we write it down', 3], ['Roughly, because I ask them', 2], ['I guess', 1], ['I do not know', 0]] },
+    { key: 'oldal', topic: 'Where your ad sends people', q: 'Where does someone land when they click your ad?',
+      a: [['Every ad has its own page that promises exactly what the ad promised', 3], ['Some ads have their own page', 2], ['On the home page or a general page', 0], ['I am not running ads at the moment', 2, 'noFix']] },
+    { key: 'koveto', topic: 'Follow up', q: 'What happens to someone who signs up or gets in touch but does not buy straight away?',
+      a: [['They get an automatic email sequence, and we keep writing to them later', 3], ['We have a newsletter or a list, but no automatic follow up', 2], ['I reply by hand when I remember', 1], ['Nothing. There is no list and we do not follow up', 0]] },
+  ],
+  order: ['meres', 'elso', 'honnan', 'oldal', 'hook', 'koveto', 'video'],
+  fixes: {
+    meres: { base: ['Install the pixel and the tag, and check them.', 'It is a waste to spend on ads until you can see what happens on your site after the click. Put the Meta pixel and the Google tag on every page of your site. Then check in the ad accounts that visits are coming in. If your site uses cookies, you also need a consent banner.',
+        // the email's version (Pulse keeps 200 characters of an answer, tools/pulse-setup.mjs): without the first sentence
+        'Put the Meta pixel and the Google tag on every page of your site. Then check in the ad accounts that visits are coming in. If your site uses cookies, you also need a consent banner.'],
+      fine: ['Set up an event for your most important step.', 'If it already measures, mark the step that matters most (for example an enquiry or a purchase), so the account counts results and not just clicks.'] },
+    elso: { base: ['Offer a small first step.', 'Someone who does not want to buy today still needs something they can do in two minutes: a download, a short quiz or a sign up. Save their details, and send an automatic reply.'],
+      fine: ['Send an instant, automatic reply.', 'If you have a small first step but the reply goes out by hand, automate it. A lead is warmest at the moment they sign up.'] },
+    honnan: { base: ['Ask every new customer how they found you.', 'One line on the quote or order form is enough. Write it into a spreadsheet by channel. In a few weeks you will see what is worth spending on.'],
+      fine: ['Connect that question to your measuring.', 'Compare what customers tell you with what the ad account shows. Wherever they differ, that is where the lesson is.'] },
+    oldal: { base: ['Build a separate page for the ad.', 'The home page is about many things, an ad is about one. The first sentence of the page should say the same thing the ad promised, and the page should ask for one action.'],
+      fine: ['Build a page of its own for your other ads too.', 'Start with the ad that takes the most money, and compare two versions of the page there.'] },
+    hook: { base: ['Rewrite the first second of every video.', 'The first second should say what the viewer gets. Write three openings for the same video and see which one keeps more people watching.'],
+      fine: ['Test your openings.', 'Post the same video with two different openings and note which one holds the viewer better. Use the winner in the next video too.'] },
+    koveto: { base: ['Set up a short, automatic email sequence.', 'Three emails are enough: a welcome, one useful tip, one offer. Nobody who signs up should be left without a reply.'],
+      fine: ['Add an automatic sequence to your newsletter.', 'A newsletter is for everyone. An automatic sequence reaches the person who has just shown interest.'] },
+    video: { base: ['Pick a rhythm you can keep.', 'One video a week beats one a day for two weeks and then nothing. Film several in one go and schedule them.'],
+      fine: ['Double down on what works.', 'Look at which of your videos held the most viewers, and make more like it.'] },
+  },
+  keep: 'Keep it as it is, and check it monthly.',
+  bands: [
+    { k: 'quizLow', max: 7, name: 'The basics are missing',
+      text: 'This is not a verdict. It simply means that several basics are missing right now, and without them content and ads easily leak. The good news: most basics do not cost much money. It is a matter of time and order. Start with your three weakest points.',
+      offer: { h: 'The agency is not your next step yet. That is good news.', p: ['Sign up for our newsletter. We write practical tips on how to get started on your own.', 'A course is also on the way for people who are not ready for an agency yet. It is not available yet. If you want to hear from us when it is ready, tick the box below.'], btn: 'Get my 5 minute video audit', to: 'video', news: true } },
+    { k: 'quizMid', max: 14, name: 'Running, but leaking',
+      text: 'Something is already working for you, that is clear. But there are a few points where leads or data slip away, and you probably cannot see it because not everything is measured. These are the cheapest places to fix. It is worth starting with your three weakest points.',
+      offer: { h: 'Do not guess. Let us look together, in 5 minutes.', p: ['Send us the link to your website or one of your ads. We send back a short screen recording showing what we see and what we would improve. No call, no obligation.'], btn: 'Get my 5 minute video audit', to: 'video' } },
+    { k: 'quizHigh', max: 21, name: 'On the right track, time to fine tune',
+      text: 'Most of your basics are in order, and that is not true for everyone. That does not mean the gaps are gone: your three weakest points are usually where the most is still left to gain. Those are worth polishing. When things already run well, the next question is how to get more out of them, and an outside pair of eyes helps with that.',
+      offer: { h: 'Let us talk about what more you can get out of it.', p: ['In a short conversation we look at where you are, and tell you honestly where we can help and where we cannot. No obligation.'], btn: 'Book a time', to: 'booking' } },
+  ],
+  result: { score: 'Your score: {n} out of 21.', note: 'This is based on your own answers. We did not look into your accounts, and we do not compare you with others.', three: 'The three things to fix first' },
+  // the asset's thank-you lines around the result (section 6)
+  thanks: { h: 'Thank you. Here is your result.', p: 'We have also sent it to {email}. If it has not arrived in 10 minutes, check your spam folder.' },
+  again: { h: 'Want to do it again?', p: 'You can retake the quiz at any time. Your new result will come to you by email as well.', q: 'A question? Write to hello@socialstream.hu.' },
+  gate: {
+    h: 'Done. Your result is ready.',
+    p: 'Enter your email address and we will show you your score, your band and the three things to fix first. We also email you the same, so you can find it later.',
+    email: 'Email address',
+    consent: 'I agree that SocialStream may send my quiz result to the email address I entered, and store my answers for that purpose. I can ask for them to be deleted at any time.',
+    btn: 'Show me my result',
+    small: 'We only ask for your email address. We do not need your name or phone number.',
+    errMail: 'This email address does not look valid. Please check it again.',
+    errConsent: 'We need this tick to send you the result.',
+  },
+  news: { btn: 'Sign me up', done: 'Thank you, you are signed up for our newsletter.', fail: 'Signing up did not work just now. Please try again later.' },
+  newsConsent: 'I would like to receive the SocialStream newsletter with marketing tips, and to be told when the course we are preparing is ready. I can unsubscribe at any time, with one click.',
+  ui: { count: 'Question {i} of {n}', back: 'Back', backQ: 'Back to the questions', again: 'Retake the quiz' },
+};

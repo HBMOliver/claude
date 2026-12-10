@@ -32,6 +32,16 @@ import { PAGES, ORIGINS, DOMAINS, url, IS_DRAFTS } from '../site/pages.mjs';
 import { renderPage } from '../site/templates.mjs';
 import { ON as ES_ON, TODO as ES_TODO, MISSES, onPage, word } from '../site/es.mjs';
 import { FILMS, CUTS, STORED, filmFiles } from '../site/films.mjs';
+import { PREVIEW, todo } from '../site/first-config.mjs';
+import { legalPages, privacyTodo } from '../site/privacy.mjs';
+
+// The first steps and the tracking (site/first.mjs, 2026-12-10) need their ids and the privacy notice's company details
+// before the site can go live: a live build stops while any is missing. SS_PREVIEW=<ids file> builds the preview for a
+// local Pulse instead (dist/site-preview), and SS_CHECK=1 a build only for comparing (dist/site-check), never uploaded.
+const CHECK = !!process.env.SS_CHECK;
+const missing = [...todo(), ...privacyTodo().map(x => `privacy notice ${x}`)];
+if (!PREVIEW && !CHECK && !IS_DRAFTS && missing.length) throw new Error(`not ready to go live (site/first-config.mjs, site/privacy.mjs): ${missing.join(', ')}. SS_PREVIEW=<file> builds a preview, SS_CHECK=1 a build to compare.`);
+const SUFFIX = PREVIEW ? '-preview' : CHECK ? '-check' : IS_DRAFTS ? '-drafts' : '';
 
 // the site's languages: Hungarian and English on socialstream.hu, Spanish on socialstream.es (site/es.mjs)
 const LANGS = ['hu', 'en', ...(ES_ON ? ['es'] : [])];
@@ -63,6 +73,10 @@ for (const pg of PAGES) for (const l of LANGS) {
   const html = renderPage(pg, l), file = pg.path[l].replace(/^\//, '') + 'index.html';
   const visible = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   if (/—/.test(visible)) throw new Error(`${file}: an em dash in the visible copy, the title or the description`);
+  // an owner's decision still open in the words ("[X] munkanapon", the marketing assets' [CAPITALS] placeholders): fine on
+  // a preview, never live
+  const open = [...new Set(visible.match(/\[(?:X|[A-ZÁÉÍÓÖŐÚÜŰ]{3,}[^\]]*)\]/g) || [])];
+  if (open.length && !PREVIEW && !CHECK && !IS_DRAFTS) throw new Error(`${file}: a placeholder in the copy: ${open.join(', ')}`);
   // the cards of a grid read as one set (the founder, 2026-11-28: one card's text ran long, two beside it were one
   // line): every case and client card's line is CARD_TEXT long in every language (the first screen's card is exempt)
   for (const m of html.matchAll(/<(a|article) class="mx-card mx-stat pg-case[^"]*"[^>]*\bdata-r\b[^>]*>([\s\S]*?)<\/\1>/g)) {
@@ -140,7 +154,7 @@ Clients include FlyX Tenerife, Hoofbútor, onlineajtok.hu, Karaja Makeup Hungary
 At most two new partners a month.
 
 ## Free audit
-A free 30-minute review of your ads, campaigns, landing page and offer.
+A free first step with no call, in Hungarian, English and Spanish: a 5-minute video review of a link you send (an ad, a landing page, a webshop or a profile), or a 7-question quiz with an instant score (0 to 21) and the three things to fix first.
 
 ## Contact
 Email: ${email}
@@ -204,14 +218,14 @@ const day = new Date().toISOString().slice(0, 10);
 for (const D of DOMAINS) {
   const langs = D.langs.filter(l => LANGS.includes(l));
   if (!langs.length) continue;
-  const OUT = D.out + (IS_DRAFTS ? '-drafts' : '');
+  const OUT = D.out + SUFFIX;
   const mine = pages.filter(x => langs.includes(x.l));
   const email = (mine[0].html.match(/mailto:([^"?]+)/) || [])[1];
   if (!email) throw new Error(OUT + ': the home page has no contact address');
 
   // what the pages need
   const local = new Set(), assets = new Set(filmFiles(langs));
-  const named = t => [...t.matchAll(/assets\/[A-Za-z0-9._-]+\.(?:webp|jpg|jpeg|png|svg|gif|mp4|webm|woff2?|vtt)/g)].map(m => m[0]);
+  const named = t => [...t.matchAll(/assets\/[A-Za-z0-9._-]+\.(?:webp|jpg|jpeg|png|svg|gif|mp4|webm|woff2?|vtt|pdf)/g)].map(m => m[0]);
   for (const { html } of mine) {
     for (const m of html.matchAll(/<link rel="stylesheet" href="\/([a-z0-9-]+\.css)">/g)) local.add(m[1]);
     for (const m of html.matchAll(/<script src="\/([a-z0-9-]+\.js)"><\/script>/g)) local.add(m[1]);
@@ -262,6 +276,13 @@ ${LANGS.filter(x => pg.path[x]).map(x => `    <xhtml:link rel="alternate" hrefla
 
   const lang = langs[0];
   fs.writeFileSync(OUT + '/404.html', notFound(lang, LANGS.filter(x => x !== lang).map(x => NOT_FOUND_LINES[x](lang))));
+  // the legal pages of each language this domain carries (site/privacy.mjs): privacy, cookies and the operator's
+  // details; drafts while anything in them is still open
+  for (const l of langs) for (const { file, html } of legalPages(l)) {
+    if (/—/.test(html.replace(/<!--[\s\S]*?-->/g, ''))) throw new Error(`${file}: an em dash in a legal page`);
+    fs.mkdirSync(path.join(OUT, path.dirname(file)), { recursive: true });
+    fs.writeFileSync(path.join(OUT, file), stamp(html));
+  }
   if (!fs.existsSync(path.join(OUT, 'assets/socialstream-logo-horizontal-small-dark.svg'))) throw new Error('404.html names a logo the site does not carry');
 
   // check the result the way Pulse will take it

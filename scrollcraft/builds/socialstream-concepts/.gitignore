@@ -7,3 +7,4 @@ lab/*
 !lab/herocheck-site.mjs
 !lab/soundcheck.mjs
 !lab/lowpower.mjs
+site/first-config.local.json

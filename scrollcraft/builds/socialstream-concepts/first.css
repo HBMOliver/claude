@@ -1,0 +1,79 @@
+/* The first steps, the pop-up with the free guide, the footer's legal line and the cookie banner's colours, on
+   socialstream.hu's pages only (site/first.mjs links this from the head; socialstream.es and the concepts never load it).
+   Its own file, so the shared site.css, and with it every Spanish page's ?v= stamp, stays as it was. */
+html[data-step="quiz"] .ss-only-video, html:not([data-step="quiz"]) .ss-only-quiz { display: none !important; }
+.ss-note { font-size: 13px; line-height: 1.4; color: var(--fg3); }
+.ss-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ss-form .hint a, .ss-quiz .hint a { color: var(--fg2); text-underline-offset: 0.2em; }
+.ss-fail { grid-column: 1 / -1; margin: 0; }
+.ss-form .sent { outline: none; }
+/* the video audit's words around its form (video-audit.md): the subtitle, the bold leads, the trust line */
+.mx-offer .ss-sub { margin: 14px 0 0; max-width: 36em; color: var(--fg2); line-height: 1.55; }
+.mx-offer .checks b, .pg-copy .checks b { color: var(--fg); }
+.ss-trust { margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--fg3); }
+.ss-form .ss-check a, .ss-quiz .ss-check a { color: inherit; text-underline-offset: 0.2em; }
+.ss-check-err:empty { display: none; }
+.field select[aria-invalid="true"] { border-color: #d0342c; }
+.ss-form .sent ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.ss-form .sent a:not(.btn) { color: inherit; text-underline-offset: 0.2em; }
+.ss-sent-k { margin-top: 8px; font-weight: 700; }
+/* the video audit's three steps on the free-audit page */
+.ss-how { padding: clamp(56px, 8vw, 96px) 0 0; }
+.ss-how-list { list-style: none; counter-reset: how; margin: 28px auto 0; padding: 0; max-width: 60rem; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.ss-how-list li { counter-increment: how; padding: 20px; border-radius: 18px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); color: var(--fg2); line-height: 1.5; }
+.ss-how-list li::before { content: counter(how, decimal-leading-zero); display: block; margin-bottom: 8px; font: 700 12.5px/1 var(--font-b); letter-spacing: 0.14em; color: var(--pink); }
+.ss-how-list b { display: block; margin-bottom: 4px; font: 700 1.1rem/1.3 var(--font-d); color: var(--fg); }
+/* the quiz, in the same panel as a form */
+.mx-form .ss-quiz { display: block; }
+.ss-quiz h3 { margin: 0 0 10px; font: 700 1.3rem/1.25 var(--font-d); letter-spacing: -0.02em; }
+.ss-quiz p { margin: 0; color: var(--fg2); }
+.ss-q-start .btn { margin: 20px 0 12px; }
+.ss-q-top { display: grid; gap: 8px; margin-bottom: 16px; }
+.ss-q-count { font: 700 12.5px/1.2 var(--font-b); letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink) !important; }
+.ss-q-bar { height: 4px; border-radius: 3px; background: var(--field); overflow: hidden; }
+.ss-q-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--btn-bg), var(--accent)); transition: width 420ms var(--out); }
+.ss-q-opts { display: grid; gap: 10px; margin-top: 16px; }
+.ss-opt { padding: 15px 18px; border: 1px solid var(--field-line); border-radius: 14px; background: var(--field); color: var(--fg); font: 600 15.5px/1.35 var(--font-b); text-align: left; cursor: pointer; transition: border-color 160ms, background-color 160ms; }
+.ss-opt:focus-visible, .ss-q-back:focus-visible { outline: 2px solid var(--blush); outline-offset: 2px; }
+.ss-opt[aria-pressed="true"] { border-color: var(--btn-bg); background: rgba(106, 77, 255, 0.2); }
+@media (hover: hover) { .ss-opt:hover { border-color: rgba(var(--ring), 0.6); background: rgba(255, 255, 255, 0.09); } }
+.ss-q-back { margin-top: 14px; padding: 6px 0; border: 0; background: none; color: var(--fg3); font: 600 14px/1 var(--font-b); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.ss-q-gate { display: grid; gap: 14px; }
+.ss-q-gate .ss-q-back, .ss-q-result .ss-q-back { justify-self: start; }
+.ss-q-lead { line-height: 1.55; }
+.ss-q-score { margin: 6px 0 10px !important; font: 800 clamp(3rem, 7vw, 4.4rem)/1 var(--font-d); letter-spacing: -0.03em; color: var(--fg) !important; }
+.ss-q-score small { margin-left: 6px; font-size: 0.38em; color: var(--fg3); }
+.ss-q-k { margin: 20px 0 8px !important; font-weight: 700; color: var(--fg) !important; }
+.ss-q-fixes { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; color: var(--fg2); line-height: 1.5; }
+.ss-q-result .actions { margin-top: 22px; }
+.ss-q-result .actions .btn { width: 100%; }
+.ss-q-help { margin: 0 0 4px !important; font-size: 14px; line-height: 1.5; color: var(--fg3) !important; }
+.ss-q-note { margin: 10px 0 0 !important; font-size: 13px; line-height: 1.45; color: var(--fg3) !important; }
+.ss-q-fixes li b { display: block; color: var(--fg); }
+.ss-q-offer { display: grid; gap: 10px; margin-top: 24px; padding: 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); }
+.ss-q-offer h4 { margin: 0; font: 700 1.1rem/1.3 var(--font-d); letter-spacing: -0.01em; color: var(--fg); }
+.ss-q-result .ss-q-offer .actions { margin-top: 4px; }
+.ss-q-offer .ss-q-news { justify-self: start; margin-top: 0; }
+.ss-q-newsnote { font-size: 14px; }
+.ss-q-video:empty { display: none; }
+.ss-q-video .ss-form { margin-top: 6px; }
+/* the pop-up with the hook guide */
+.ss-pop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; }
+.ss-pop[hidden] { display: none; }
+.ss-pop-back { position: absolute; inset: 0; background: rgba(3, 5, 12, 0.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ss-pop-box { position: relative; box-sizing: border-box; width: min(520px, 100%); max-height: calc(100dvh - 32px); overflow: auto; padding: clamp(22px, 4vw, 34px); border-radius: 24px; background: #0b1024; box-shadow: inset 0 0 0 1px var(--line2), 0 40px 90px -30px rgba(var(--hot-2), 0.5); }
+.ss-pop-box:focus { outline: none; }
+.ss-pop .eyebrow { margin: 0; font: 700 12.5px/1.2 var(--font-b); letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink); }
+.ss-pop-box h2 { margin: 8px 44px 10px 0; font: 700 clamp(1.5rem, 3.4vw, 1.9rem)/1.15 var(--font-d); letter-spacing: -0.02em; }
+.ss-pop-d { margin: 0 0 18px; color: var(--fg2); line-height: 1.55; }
+.ss-pop-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--field); color: var(--fg); cursor: pointer; }
+.ss-pop-x svg { width: 16px; height: 16px; }
+.ss-pop-x:focus-visible { outline: 2px solid var(--blush); outline-offset: 2px; }
+.ss-pop .ss-form { display: grid; gap: 12px; }
+.ss-pop .sent { background: var(--sent-bg); color: #141118; }
+.ss-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--fg2); cursor: pointer; }
+.ss-check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--btn-bg); }
+html.ss-pop-open { overflow: hidden; }
+/* the cookie banner's colours (it draws itself in its own shadow root, consent.js) */
+pulse-consent { --brand: #6a4dff; --font: "Inter", system-ui, sans-serif; }
+@media (prefers-reduced-motion: reduce) { .ss-q-bar i, .ss-opt { transition: none; } }

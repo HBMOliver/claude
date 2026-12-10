@@ -315,10 +315,11 @@ export const finalSec = () => `  <!-- the last call in a panel, under the aurora
   </section>`;
 
 // the page's <main>, the same on the concept page and on the site's home
-// opts (the site's home page): links for the services', results' and who cards; the concept page passes none
+// opts (the site's home page): links for the services', results' and who cards, and offer, the section in place of the
+// offer (the Hungarian first steps, site/first.mjs); the concept page passes none
 export const main = (opts = {}) => `
 <main>
-${[heroSec(), saySec(), painsSec(), servicesSec(opts.services || null), resultsSec(opts.results || null), compareSec(), stepsSec(), whoSec(opts.who || null), voicesSec(), teamSec(), offerSec(), faqSec(), finalSec()].join('\n\n')}
+${[heroSec(), saySec(), painsSec(), servicesSec(opts.services || null), resultsSec(opts.results || null), compareSec(), stepsSec(), whoSec(opts.who || null), voicesSec(), teamSec(), opts.offer ? opts.offer() : offerSec(), faqSec(), finalSec()].join('\n\n')}
 </main>
 `;
 export const PAGE_SCRIPTS = ['logo-anim.js', 'reels.js'];

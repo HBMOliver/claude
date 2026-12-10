@@ -343,3 +343,6 @@ a.pg-case { color: inherit; text-decoration: none; transition: background 200ms;
 .pg-all a { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line2); color: var(--fg); font: 600 15px/1 var(--font-b); text-decoration: none; transition: background 200ms; }
 .pg-all a svg { width: 16px; height: 16px; color: var(--pink); transition: transform 260ms var(--out); }
 @media (hover: hover) { .pg-all a:hover { background: rgba(255, 255, 255, 0.08); } .pg-all a:hover svg { transform: translateX(3px); } }
+/* the footer's legal line and the line under the audit form, in every language (site/privacy.mjs, since 2026-12-10) */
+.ss-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
+.ss-legal a, .ss-form-note a { color: inherit; text-underline-offset: 0.2em; }

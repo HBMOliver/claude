@@ -14,6 +14,8 @@ import { PAGES, NAV, W, byId, hrefTo, CLIENTS } from './pages.mjs';
 import { seo, trail } from './head.mjs';
 import { word } from './es.mjs';
 import { filmSrc } from './films.mjs';
+import { firstSec, stepFacts, videoForm, quizBox, videoHow, videoFaq, popup, headExtra } from './first.mjs';
+import { footerLegal, formNote } from './privacy.mjs';
 
 const SERVICES = PAGES.filter(pg => pg.type === 'service');
 const CASES = PAGES.filter(pg => pg.type === 'case');
@@ -23,8 +25,17 @@ const RESULT_CASES = CASES.filter(pg => !pg.client);
 // the fields we work in (each with its page), and pages that may be drafts: only those built here are linked
 const INDUSTRIES = PAGES.filter(pg => pg.type === 'industry');
 const built = ids => ids.map(byId).filter(Boolean);
-// the site's own script after Mix's: the film with sound, the light round the audit form, the services' beams
+// the site's own script after Mix's: the film with sound, the light round the audit form, the services' beams; and the
+// first steps (first.js: the Hungarian pages since 2026-12-10, the English and Spanish since the same day's assets)
 const SITE_SCRIPTS = [...mix.PAGE_SCRIPTS, 'site.js'];
+const scriptsFor = l => scripts([...SITE_SCRIPTS, 'first.js']);
+// socialstream.hu's pages (Hungarian and English) carry the cookie banner and the tracking; socialstream.es's do not yet
+const tracked = l => l !== 'es';
+// the end of a page: the first step in the page's language (the video audit or the quiz, site/first.mjs), in place of
+// Mix's offer with the 30-minute audit form
+const offer = l => firstSec(l);
+// after the footer: the hook guide's pop-up, on the Hungarian pages
+const afterFoot = l => (l === 'hu' ? '\n' + popup() + '\n' : '');
 const CW = {
   pick: { hu: 'Válassz egy esetet.', en: 'Pick a case.' },
   more: { hu: 'További esetek.', en: 'More cases.' },
@@ -71,7 +82,7 @@ const siteNav = (pg, l) => ({
   alt: Object.fromEntries(Object.entries(pg.path).map(([x, path]) => [x, hrefTo(path, x, l)])), menu: W.menu,
 });
 const siteFoot = l => ({
-  home: byId('home').path[l], line: W.line,
+  home: byId('home').path[l], line: W.line, legal: footerLegal(l),
   groups: [
     { label: W.more, links: [{ href: byId('services').path[l], label: { hu: 'Minden szolgáltatás', en: 'All services' } }, ...SERVICES.map(pg => ({ href: pg.path[l], label: pg.crumb }))] },
     // the fields we work in, once their pages are built (drafts until the founder approves them)
@@ -81,10 +92,10 @@ const siteFoot = l => ({
 });
 
 function shell(pg, l, body, film = false) {
-  return head({ title: plain(word(pg.title, l)), desc: word(pg.desc, l), fonts: mix.FONTS, css: ['mix.css', 'site.css'], theme: mix.THEME, seo: seo(pg, l) })
+  return head({ title: plain(word(pg.title, l)), desc: word(pg.desc, l), fonts: mix.FONTS, css: ['mix.css', 'site.css'], theme: mix.THEME, seo: seo(pg, l), extra: headExtra(l) })
     + nav('mx-nav', { ground: 'dark', film, site: siteNav(pg, l) })
     + `\n<main>\n${body.filter(Boolean).join('\n\n')}\n</main>\n`
-    + footer('mx-foot', true, true, siteFoot(l)) + scripts(SITE_SCRIPTS);
+    + footer('mx-foot', true, true, siteFoot(l)) + afterFoot(l) + scriptsFor(l);
 }
 
 // ---------- the parts a subpage is made of ----------
@@ -343,15 +354,15 @@ const fieldsSec = l => `  <!-- the fields we work in, each card going to its pag
 // ---------- the templates ----------
 
 const T = {
-  home: (pg, l) => head({ title: plain(word(pg.title, l)), desc: word(pg.desc, l), fonts: mix.FONTS, css: ['mix.css', 'site.css'], theme: mix.THEME, seo: seo(pg, l) })
-    + nav('mx-nav', { ground: 'dark', film: true, site: siteNav(pg, l) }) + mix.main(homeLinks(l))
-    + footer('mx-foot', true, true, siteFoot(l)) + scripts(SITE_SCRIPTS),
+  home: (pg, l) => head({ title: plain(word(pg.title, l)), desc: word(pg.desc, l), fonts: mix.FONTS, css: ['mix.css', 'site.css'], theme: mix.THEME, seo: seo(pg, l), extra: headExtra(l) })
+    + nav('mx-nav', { ground: 'dark', film: true, site: siteNav(pg, l) }) + mix.main({ ...homeLinks(l), offer: () => firstSec(l) })
+    + footer('mx-foot', true, true, siteFoot(l)) + afterFoot(l) + scriptsFor(l),
 
   hub: (pg, l) => shell(pg, l, [
     hero(pg, l, flowArt()),
     mix.painsSec(it => SERVICES.find(x => x.svc === it.id).path[l]),
     mix.servicesSec({ href: it => SERVICES.find(x => x.svc === it.id).path[l], label: W.details }),
-    mix.compareSec(), mix.stepsSec(), mix.offerSec(),
+    mix.compareSec(), mix.stepsSec(), offer(l),
   ]),
 
   service: (pg, l) => { const pr = pg.proof || {}; return shell(pg, l, [
@@ -360,7 +371,7 @@ const T = {
     pr.stats ? stats(l) : '', pr.named ? caseSec(pr.named.map(f => byId(f.page)), l, CW.named, { id: 'fiokok' }) : '',
     pg.samples ? samplesSec(pg, l) : proofSec([], pg.clients || [], l, { h2: CW.sites, eyebrow: CW.clientsEyebrow }),
     pr.reels ? reels(pr.reels) : '', pr.quotes ? quotes(pr.quotes) : '', pr.compare ? mix.compareSec() : '',
-    mix.stepsSec(), faqBlock(pg.faq, l), more(pg, l), mix.offerSec(),
+    mix.stepsSec(), faqBlock(pg.faq, l), more(pg, l), offer(l),
   ]); },
 
   cases: (pg, l) => shell(pg, l, [
@@ -368,7 +379,7 @@ const T = {
     caseSec(CASES, l, CW.pick, { id: 'esetek' }),
     // the result cases' three reviews, as before (the clients' own reviews are on their pages)
     quotes(RESULT_CASES.filter(x => x.quote != null).map(x => x.quote)),
-    mix.stepsSec(), mix.offerSec(),
+    mix.stepsSec(), offer(l),
   ]),
 
   // one case: its card on the first screen with the story beside it (and the client's own website, if we built it),
@@ -377,13 +388,13 @@ const T = {
     hero(pg, l, `<div class="pg-case-art">${caseCard(pg, l, { hero: true })}</div>`, { extra: siteLink(pg) }),
     // a short list of reels is repeated so the running row fills the screen
     didSec(pg), pg.quote != null ? quotes([pg.quote]) : '', pg.reels ? reels(Array.from({ length: Math.max(1, Math.ceil(8 / pg.reels.length)) }, () => pg.reels).flat()) : '',
-    used(pg, l), caseSec(related(pg), l, CW.more, { eyebrow: { hu: 'Esettanulmányok', en: 'Case studies' }, all: true }), mix.offerSec(),
+    used(pg, l), caseSec(related(pg), l, CW.more, { eyebrow: { hu: 'Esettanulmányok', en: 'Case studies' }, all: true }), offer(l),
   ]),
 
   about: (pg, l) => shell(pg, l, [
     hero(pg, l, `<dl class="pg-facts">${pg.facts.map((f, i) => `<div class="mx-card bob" style="--dur:${6 + i * 0.6}s;--delay:-${i * 1.1}s;--amp:-8px"><dt>${t(f.l)}</dt><dd class="num">${typeof f.n === 'string' ? esc(f.n) : t(f.n)}</dd></div>`).join('')}</dl>`),
     nameSec(pg.name.eyebrow),
-    mix.teamSec(pg.teamWhere), mix.stepsSec(), mix.whoSec(), mix.offerSec(),
+    mix.teamSec(pg.teamWhere), mix.stepsSec(), mix.whoSec(), offer(l),
   ]),
 
   // what interest media is: the definition on the first screen, the claim, what goes wrong without it and which
@@ -394,7 +405,7 @@ const T = {
     mix.painsSec(it => SERVICES.find(x => x.svc === it.id).path[l]),
     // the organic accounts first, then the paid results: one section since 2026-11-28 (it was two, with one eyebrow twice)
     caseSec(built(['case-flyx', 'case-enzo', 'case-door', 'case-hall', 'case-watch', 'case-webinar']), l, C.results.h2, { id: 'eredmenyek' }),
-    faqBlock(pg.faq, l), mix.offerSec(),
+    faqBlock(pg.faq, l), offer(l),
   ]),
 
   // the fields we work in, each card going to its page
@@ -404,7 +415,7 @@ const T = {
     // every case and every client on the hub too (the founder, 2026-11-27: "they are not under the kikkel dolgozunk"),
     // in one section (2026-11-28)
     proofSec(RESULT_CASES, HUB_CLIENTS, l),
-    mix.stepsSec(), mix.offerSec(),
+    mix.stepsSec(), offer(l),
   ]),
 
   // one field: its problems (each to its service), its cases, its clients' words and clips, the services, questions
@@ -415,7 +426,7 @@ const T = {
     pg.quotes ? quotes(pg.quotes) : '',
     // a short list of reels is repeated so the running row fills the screen
     pg.reels ? reels(Array.from({ length: Math.max(1, Math.ceil(8 / pg.reels.length)) }, () => pg.reels).flat()) : '',
-    used(pg, l, CW.forIt, true), faqBlock(pg.faq, l), mix.offerSec(),
+    used(pg, l, CW.forIt, true), faqBlock(pg.faq, l), offer(l),
   ]),
 
   audit: (pg, l) => { const tr = trail(pg), o = C.offer; return shell(pg, l, [
@@ -428,16 +439,17 @@ const T = {
           <nav class="pg-crumbs"${ar(W.crumbs)}><ol>${tr.map((x, i) => i < tr.length - 1 ? `<li><a href="${x.path[l]}">${t(x.crumb)}</a></li>` : `<li aria-current="page">${t(x.crumb)}</li>`).join('')}</ol></nav>
           <h1 class="pg-h1" id="pg-h"><span class="pg-k">${t(pg.h1k)}<span class="sr">:</span></span> <span class="pg-t">${h(pg.h1t)}</span></h1>
           <p class="pg-lead">${h(pg.lead)}</p>
-          <ul class="checks">${o.checks.map(c => tx('li', '', c)).join('')}</ul>
-          <dl class="specs">${o.specs.map(([dt, dd]) => `<div><dt>${t(pair(dt))}</dt><dd>${t(pair(dd))}</dd></div>`).join('')}</dl>
+          <div class="ss-only-video">${stepFacts('video', l)}</div><div class="ss-only-quiz">${stepFacts('quiz', l)}</div>
           <p class="scarce"><i aria-hidden="true"></i><span>${t(o.scarce)}</span></p>
         </div>
-        <div class="mx-form pg-form" id="audit">${form()}</div>
+        <div class="mx-form pg-form ss-first" id="audit"><div class="ss-only-video">${videoForm(l)}</div><div class="ss-only-quiz">${quizBox(l)}</div></div>
       </div>
       <div class="mx-band">${rail(tickerItems('mx-tk'), 'mx-band-rail', 1, 46)}</div>
     </div>
   </section>`,
-    faqBlock(pg.faq, l), stats(l), mix.stepsSec(),
+    // the video half gets the video audit's own steps and questions (site/first.mjs), the quiz half the page's usual ones
+    `  <div class="ss-only-video">\n${videoHow(l)}\n${faqBlock(videoFaq(l), l, { id: 'video-kerdesek' })}\n  </div>\n  <div class="ss-only-quiz">\n${faqBlock(pg.faq, l)}\n  </div>`,
+    stats(l), mix.stepsSec(),
   ]); },
 
   faq: (pg, l) => { let n = 0; return shell(pg, l, [
@@ -451,7 +463,7 @@ ${qa(g.items, l, s)}
       </div>
     </div>
   </section>`; }),
-    mix.offerSec(),
+    offer(l),
   ]); },
 
   contact: (pg, l) => { const c = pg.cards; return shell(pg, l, [
@@ -460,11 +472,11 @@ ${qa(g.items, l, s)}
           <div class="mx-card pg-c-where bob" style="--dur:7.2s;--delay:-2s;--amp:-8px">${tx('p', 'k', c.where)}${tx('p', 'v', c.places)}</div>
           <a class="mx-card pg-c-audit bob" style="--dur:5.8s;--delay:-1s;--amp:-8px" href="#audit">${tx('span', 'k', c.audit)}<span class="v">${C.ticks.map(x => t(x)).join(' · ')}</span>${ARROW}</a>
         </div>`),
-    mix.offerSec(),
+    offer(l),
   ]); },
 };
 
 export function renderPage(pg, l) {
-  render({ lang: l, root: '/', word, film: k => filmSrc(l, k) });
+  render({ lang: l, root: '/', word, film: k => filmSrc(l, k), note: formNote(l) });
   try { return T[pg.type](pg, l); } finally { render({}); }
 }

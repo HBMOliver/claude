@@ -1,0 +1,77 @@
+// The quiz in Spanish (socialstream.es's first step, half B, since 2026-12-10): word for word the marketing session's
+// asset (SocialStream Content/brain/marketing/assets/quiz-es.md, "¿Cuánto trabaja tu marketing para ti?"), in the shape
+// of the Hungarian (site/quiz.mjs): the same questions, points, bands and fix rule. The same two changes as the English
+// (site/quiz-en.mjs): no Spanish download exists, so the lowest band offers the video audit and the newsletter box, as
+// the asset's own rule asks; the source question uses the Hungarian answers, translated (site/first.mjs HEARD). New
+// words: the newsletter button and its two lines, and the small words on screen (ui).
+export const QUIZ_ES = {
+  title: '¿Cuánto trabaja tu marketing para ti?',
+  lead: '¿Publicas, haces anuncios y no sabes qué funciona? Responde 7 preguntas cortas. Recibes una puntuación y las tres cosas que arreglarías primero.',
+  self: 'Es una autoevaluación hecha con tus respuestas. No es una auditoría y no te compara con nadie.',
+  start: 'Empezar',
+  intro: 'Responde 7 preguntas cortas. Recibes una puntuación y las tres cosas que arreglarías primero.',
+  questions: [
+    { key: 'meres', topic: 'Medición', q: '¿Tienes instalados el Meta Pixel y la etiqueta de Google en tu web?',
+      help: 'Son dos códigos pequeños que le dicen a tu cuenta de anuncios quién ha visitado tu web. Sin ellos no ves qué resultado dio un anuncio ni puedes volver a mostrárselo a quien ya te visitó.',
+      a: [['Los dos están instalados y he comprobado en la cuenta de anuncios que miden', 3], ['Los dos están instalados, pero no he comprobado que midan', 2], ['Solo hay uno, o no estoy seguro', 1], ['Ninguno, o no tengo ni idea', 0]] },
+    { key: 'elso', topic: 'Primer paso', q: '¿Qué puede hacer en tu web alguien que todavía no quiere comprar ni pedir presupuesto?',
+      a: [['Hay un paso pequeño (por ejemplo una descarga, un quiz o una suscripción), guardamos sus datos y recibe una respuesta automática', 3], ['Hay un paso pequeño, pero la respuesta se envía a mano o no siempre', 2], ['Solo ve la página de contacto o un teléfono', 1], ['Nada. O compra, o se va', 0]] },
+    { key: 'video', topic: 'Frecuencia del vídeo corto', q: '¿Con qué frecuencia sale un vídeo corto nuevo (Reels, TikTok, Shorts)?',
+      a: [['Varias veces por semana', 3], ['Más o menos una vez por semana', 2], ['Unas pocas veces al mes, sin regularidad', 1], ['Casi nunca o nunca', 0]] },
+    { key: 'hook', topic: 'Gancho', q: '¿Los primeros segundos de tus vídeos dicen o muestran por qué merece la pena seguir viendo?',
+      help: 'El gancho son el primer segundo o los dos primeros, los que frenan el scroll. Por ejemplo, una pregunta, una afirmación o una imagen que sorprende.',
+      a: [['Sí, lo escribimos con intención y probamos varias aperturas', 3], ['En la mayoría sí, pero no lo probamos', 2], ['A veces, más bien a ojo', 1], ['No. Empiezan con una presentación, un logo o música', 0]] },
+    { key: 'honnan', topic: 'De dónde viene el cliente', q: '¿Sabes qué canal te trajo a tus últimos clientes o consultas?',
+      a: [['Sí, lo seguimos (por ejemplo preguntando o midiendo) y lo anotamos', 3], ['Más o menos, porque se lo pregunto', 2], ['Lo adivino', 1], ['No lo sé', 0]] },
+    { key: 'oldal', topic: 'La página del anuncio', q: '¿A dónde llega quien hace clic en tu anuncio?',
+      a: [['Cada anuncio tiene su propia página, que promete justo lo que promete el anuncio', 3], ['Algunos anuncios tienen su propia página', 2], ['A la página de inicio o a una página genérica', 0], ['Ahora mismo no hago anuncios', 2, 'noFix']] },
+    { key: 'koveto', topic: 'Seguimiento', q: '¿Qué pasa con quien se suscribe o te contacta pero no compra enseguida?',
+      a: [['Recibe una secuencia automática de emails y le escribimos también más adelante', 3], ['Tenemos newsletter o una lista, pero sin seguimiento automático', 2], ['Respondo a mano cuando me acuerdo', 1], ['Nada. No hay lista y no hacemos seguimiento', 0]] },
+  ],
+  order: ['meres', 'elso', 'honnan', 'oldal', 'hook', 'koveto', 'video'],
+  fixes: {
+    meres: { base: ['Instala el píxel y la etiqueta, y comprueba que funcionan.', 'No merece la pena gastar en anuncios mientras no veas qué pasa en tu web después del clic. Instala el Meta Pixel y la etiqueta de Google en todas las páginas. Después comprueba en las cuentas de anuncios que llegan visitas. Si la web usa cookies, hace falta además un banner de consentimiento.',
+        // the email's version (Pulse keeps 200 characters of an answer): without the first sentence, and without "además"
+        // (202 characters with it)
+        'Instala el Meta Pixel y la etiqueta de Google en todas las páginas. Después comprueba en las cuentas de anuncios que llegan visitas. Si la web usa cookies, hace falta un banner de consentimiento.'],
+      fine: ['Configura un evento para el paso más importante.', 'Si ya mide, marca el paso clave (por ejemplo la solicitud de presupuesto o la compra) para que la cuenta cuente resultados y no solo clics.'] },
+    elso: { base: ['Ofrece un primer paso pequeño.', 'Quien hoy no quiere comprar necesita algo que pueda hacer en dos minutos: un material descargable, un quiz corto o una suscripción. Guarda sus datos y envía una respuesta automática.'],
+      fine: ['Envía una respuesta inmediata y automática.', 'Si ya hay un paso pequeño pero la respuesta va a mano, automatízala. El interesado está más caliente justo cuando se suscribe.'] },
+    honnan: { base: ['Pregunta a cada cliente nuevo cómo te encontró.', 'Basta una frase en el formulario de presupuesto o de pedido. Apúntalo en una hoja de cálculo por canal. En unas semanas verás en qué merece la pena invertir.'],
+      fine: ['Cruza la pregunta con la medición.', 'Compara lo que dicen los clientes con lo que muestra la cuenta de anuncios. Donde no coincidan está la lección.'] },
+    oldal: { base: ['Crea una página propia para el anuncio.', 'La página de inicio habla de muchas cosas y el anuncio habla de una. La primera frase de la página debe decir lo mismo que prometía el anuncio, y llevar a una sola acción.'],
+      fine: ['Crea páginas propias también para el resto de anuncios.', 'Empieza por el anuncio al que va más dinero y compara allí dos versiones.'] },
+    hook: { base: ['Reescribe el primer segundo de cada vídeo.', 'El primer segundo debe decir qué recibe quien mira. Escribe tres aperturas para el mismo vídeo y mira con cuál se queda más gente.'],
+      fine: ['Prueba las aperturas.', 'Publica el mismo vídeo con dos aperturas distintas y anota cuál retiene mejor. Usa la ganadora también en el siguiente.'] },
+    koveto: { base: ['Configura una secuencia corta de emails automáticos.', 'Bastan tres: bienvenida, un consejo útil y una propuesta. Quien se suscribe no debería quedarse sin respuesta.'],
+      fine: ['Completa la newsletter con una secuencia automática.', 'La newsletter es para todos. La secuencia automática llega a la persona que acaba de interesarse.'] },
+    video: { base: ['Elige un ritmo que puedas mantener.', 'Mejor un vídeo por semana que uno al día durante dos semanas y luego nada. Graba varios de una vez y prográmalos.'],
+      fine: ['Haz el doble de lo que funciona.', 'Mira qué vídeo retuvo a más gente y haz otros parecidos.'] },
+  },
+  keep: 'Mantenlo así y revísalo cada mes.',
+  bands: [
+    { k: 'quizLow', max: 7, name: 'Faltan las bases',
+      text: 'Esto no es un veredicto. Significa que ahora faltan varios elementos básicos y que, sin ellos, el contenido y los anuncios se escapan con facilidad. La buena noticia: la mayoría de las bases no cuestan mucho dinero. Es cuestión de tiempo y de orden. Empieza por los tres puntos más débiles.',
+      offer: { h: 'Aquí todavía no toca una agencia. Y es una buena noticia.', p: ['Suscríbete a nuestra newsletter. Escribimos consejos prácticos para empezar por tu cuenta.', 'También estamos preparando un curso para quienes aún no están listos para una agencia. Todavía no está a la venta. Si quieres que te avisemos cuando esté listo, marca la casilla de abajo.'], btn: 'Quiero la auditoría en vídeo de 5 minutos', to: 'video', news: true } },
+    { k: 'quizMid', max: 14, name: 'Funciona, pero pierdes por el camino',
+      text: 'Ya hay algo que funciona en lo tuyo, se nota. Pero hay puntos donde se escapan interesados o datos, y probablemente no lo ves porque no mides todo. Son los sitios más baratos de arreglar. Conviene empezar por los tres puntos más débiles.',
+      offer: { h: 'No adivines. Miremos juntos, en 5 minutos.', p: ['Mándanos el enlace de tu web o de un anuncio. Te devolvemos una grabación de pantalla corta con lo que vemos y lo que cambiaríamos. Sin llamada y sin compromiso.'], btn: 'Quiero la auditoría en vídeo de 5 minutos', to: 'video' } },
+    { k: 'quizHigh', max: 21, name: 'Vas bien, toca afinar',
+      text: 'Las bases están bien en su mayoría, y eso no lo consigue todo el mundo. Aun así, los huecos no han desaparecido: los tres puntos más débiles suelen ser justo donde queda más por ganar. Vale la pena pulirlos. Cuando ya va bien, la siguiente pregunta es cómo sacarle más, y para eso ayuda una mirada externa.',
+      offer: { h: 'Hablemos de lo que aún se puede sacar.', p: ['En una conversación corta vemos cómo estás y te decimos con sinceridad en qué podemos ayudarte y en qué no. Sin compromiso.'], btn: 'Reservar una hora', to: 'booking' } },
+  ],
+  result: { score: 'Tu resultado: {n} sobre 21.', note: 'Esto se ha hecho a partir de tu autoevaluación. No hemos mirado tus cuentas y no te comparamos con otros.', three: 'Las tres cosas que arreglarías primero' },
+  gate: {
+    h: 'Listo. Tu resultado ya está.',
+    p: 'Escribe tu email y te mostramos tu puntuación, tu franja y las tres cosas que arreglarías primero. Te lo enviamos también por email, para que lo tengas a mano más adelante.',
+    email: 'Email',
+    consent: 'Acepto que SocialStream envíe el resultado del quiz al email que he indicado y guarde mis respuestas con ese fin. Puedo pedir su eliminación en cualquier momento.',
+    btn: 'Ver mi resultado',
+    small: 'Solo pedimos el email. No necesitamos nombre ni teléfono.',
+    errMail: 'Este email no parece válido. Revísalo otra vez.',
+    errConsent: 'Para enviarte el resultado necesitamos esta casilla.',
+  },
+  news: { btn: 'Suscribirme', done: 'Gracias, ya estás suscrito a nuestra newsletter.', fail: 'La suscripción no ha funcionado ahora. Inténtalo de nuevo más tarde.' },
+  newsConsent: 'Quiero recibir la newsletter de SocialStream con consejos de marketing y un aviso cuando se lance el curso que estamos preparando. Puedo darme de baja en cualquier momento con un clic.',
+  ui: { count: 'Pregunta {i} de {n}', back: 'Atrás', backQ: 'Volver a las preguntas', again: 'Repetir el quiz' },
+};

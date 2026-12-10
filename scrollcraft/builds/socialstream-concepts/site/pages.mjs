@@ -14,6 +14,11 @@
 // No em dashes anywhere in the copy (tools/site.mjs stops on one).
 import { C } from '../content.mjs';
 import { ON as ES_ON, SLUGS } from './es.mjs';
+import { patchFirst } from './first.mjs';
+
+// Every language's pages lose the 30-minute audit to the first steps (site/first.mjs, 2026-12-10): its words change
+// here, once, before any page below takes them (the Spanish from the changed English, site/es-words.mjs).
+patchFirst(C);
 
 const DRAFTS = !!process.env.SS_DRAFTS;
 // The site's two domains (2026-11-26, the founder: "Spanish site on .es"): Hungarian and English on socialstream.hu,
@@ -218,8 +223,8 @@ const ALL = [
   {
     id: 'svc-strat', type: 'service', svc: 'strat', parent: 'services', path: p('/szolgaltatasok/novekedesi-strategia/', '/en/services/growth-strategy/'),
     title: p('Marketing stratégia és funnel audit · SocialStream', 'Marketing strategy and funnel audit · SocialStream'),
-    desc: p('Kampánystratégia, funnel audit és piaci pozicionálás, partnerként: egyben látjuk a videót, a kattintást és a vásárlást. Kezdd az ingyenes 30 perces audittal.',
-      'Campaign strategy, funnel audit and market positioning, as a partner: we see the video, the click and the sale as one. Start with the free 30-minute audit.'),
+    desc: p('Kampánystratégia, funnel audit és piaci pozicionálás, partnerként: egyben látjuk a videót, a kattintást és a vásárlást. Kezdd az ingyenes audittal.',
+      'Campaign strategy, funnel audit and market positioning, as a partner: we see the video, the click and the sale as one. Start with the free audit.'),
     h1k: p('Marketing stratégia és funnel audit', 'Marketing strategy and funnel audit'),
     lead: p('Kampánystratégiát, funnel auditot és piaci pozicionálást adunk, partnerként. Nem a platformmal van a baj, hanem azzal, hogy senki nem látja egyben. Mi egyben látjuk, a videótól a kattintáson át a vásárlásig.',
       'We bring campaign strategy, a funnel audit and market positioning, as a partner. The platform isn’t the problem. Nobody sees the whole picture. We see it whole, from the video through the click to the sale.'),
@@ -608,9 +613,9 @@ const ALL = [
   },
   {
     id: 'audit', type: 'audit', path: p('/ingyenes-audit/', '/en/free-audit/'),
-    title: p('Ingyenes 30 perces marketing audit · SocialStream', 'Free 30-minute marketing audit · SocialStream'),
-    desc: p('Ingyenes, 30 perces átvilágítás: átnézzük a hirdetéseidet és a kampányaidat, a landing oldaladat és az ajánlatodat, és őszintén megmondjuk, hol folyik el a pénz.',
-      'A free 30-minute review: we go through your ads and campaigns, your landing page and your offer, and tell you honestly where the money leaks.'),
+    title: p('Ingyenes marketing audit, hívás nélkül · SocialStream', 'Free marketing audit, no call · SocialStream'),
+    desc: p('Ingyenes audit, hívás nélkül: megmutatjuk, hol folyik el a pénz a hirdetéseidben, a tartalmadban vagy a funneledben, és mit javítanánk elsőként.',
+      'A free audit with no call: we show you where the money leaks in your ads, your content or your funnel, and what we would fix first.'),
     crumb: p('Ingyenes audit', 'Free audit'),
     h1k: p('Ingyenes audit', 'Free audit'), h1t: C.offer.h2,
     lead: p(C.steps.items[0].hu[1], C.steps.items[0].en[1]),
@@ -652,12 +657,12 @@ const ALL = [
   {
     id: 'contact', type: 'contact', path: p('/kapcsolat/', '/en/contact/'),
     title: p('Kapcsolat · SocialStream', 'Contact · SocialStream'),
-    desc: p('Írj nekünk a hello@socialstream.hu címre, vagy jelentkezz az ingyenes 30 perces auditra. Tenerifén és Budapesten dolgozunk.',
-      'Write to hello@socialstream.hu or apply for the free 30-minute audit. We work from Tenerife and Budapest.'),
+    desc: p('Írj nekünk a hello@socialstream.hu címre, vagy kérd az ingyenes auditot. Tenerifén és Budapesten dolgozunk.',
+      'Write to hello@socialstream.hu or ask for the free audit. We work from Tenerife and Budapest.'),
     crumb: p('Kapcsolat', 'Contact'), nav: p('Kapcsolat', 'Contact'),
     h1k: p('Kapcsolat', 'Contact'), h1t: p('Írj nekünk, <em>válaszolunk</em>.', 'Write to us. <em>We’ll reply.</em>'),
-    lead: p('A legegyszerűbb, ha jelentkezel az ingyenes 30 perces auditra: válaszolunk az e-mailedre, és egyeztetünk egy időpontot. Ha csak kérdeznél, írj a hello@socialstream.hu címre.',
-      'The simplest way is to apply for the free 30-minute audit: we’ll reply to your email and set a time. If you only have a question, write to hello@socialstream.hu.'),
+    lead: p('A legegyszerűbb, ha kéred az ingyenes auditot: hívás nélkül, pár perc alatt. Ha csak kérdeznél, írj a hello@socialstream.hu címre.',
+      'The simplest way is to ask for the free audit: no call, a few minutes of your time. If you only have a question, write to hello@socialstream.hu.'),
     cards: {
       mail: p('E-mail', 'Email'),
       where: p('Hol dolgozunk', 'Where we work'), places: p('Tenerife és Budapest', 'Tenerife and Budapest'),

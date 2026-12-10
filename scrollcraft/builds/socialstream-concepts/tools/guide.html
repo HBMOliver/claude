@@ -1,0 +1,202 @@
+<!doctype html>
+<!-- The free guide behind the pop-up and the quiz's lowest band (since 2026-12-10): "Az első másodperc", word for word
+     the marketing session's asset (SocialStream Content/brain/marketing/assets/lead-magnet.md), with two changes
+     (COPY.md): the closing's free audit is the video audit that replaced the 30-minute one on the Hungarian pages, and
+     its last small line no longer says every email has an unsubscribe button (only the newsletter's do). Its only facts
+     are the site's own (2022, 300M+ Ft, Tenerife and Budapest, the experience centre's 69K reel, two new partners a
+     month). Printed to assets/az-elso-masodperc.pdf with Chrome, from this build's folder:
+       "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+         --print-to-pdf=assets/az-elso-masodperc.pdf "file://$PWD/tools/guide.html" -->
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Az első másodperc · SocialStream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..800&family=Inter:wght@400..700&display=swap">
+<style>
+  @page { size: A4; margin: 16mm 18mm 18mm; @bottom-left { content: "SocialStream · Az első másodperc"; font: 8pt "Inter", sans-serif; color: #8a8fa8; } @bottom-right { content: counter(page); font: 8pt "Inter", sans-serif; color: #8a8fa8; } }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 10.5pt/1.55 "Inter", system-ui, sans-serif; color: #1b1e2e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { font-family: "Sora", "Inter", sans-serif; letter-spacing: -0.02em; margin: 0; }
+  p { margin: 0 0 3mm; }
+  .k { font: 700 8.5pt/1.2 "Inter", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #6a4dff; margin: 0 0 3mm; }
+  section { break-before: page; }
+  section.cover { break-before: auto; }
+  h2 { font-size: 21pt; line-height: 1.15; margin: 0 0 5mm; }
+  h3 { font-size: 12.5pt; line-height: 1.3; }
+  .lead { font-size: 11.5pt; color: #3b3f55; max-width: 160mm; }
+  b { color: #11131f; }
+
+  /* the cover, in the site's night blue, full page */
+  .cover { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; color: #eef1f8; display: flex; flex-direction: column; background: radial-gradient(70% 60% at 0% 100%, rgba(66, 92, 255, 0.45), transparent 62%), radial-gradient(60% 50% at 100% 0%, rgba(136, 78, 255, 0.35), transparent 60%), radial-gradient(40% 30% at 85% 85%, rgba(255, 64, 104, 0.22), transparent 70%), #05070f; }
+  .cover img { width: 52mm; height: auto; }
+  .cover .k { color: #aab2ff; margin-top: auto; }
+  .cover h1 { font-size: 50pt; line-height: 1.02; }
+  .cover h1 em { font-style: normal; color: #b8b0ff; }
+  .cover .sub { font: 600 16pt/1.3 "Sora", sans-serif; color: #d6dbea; margin: 6mm 0 0; max-width: 150mm; }
+  .cover .for { margin: 12mm 0 0; padding-top: 7mm; border-top: 1px solid rgba(255, 255, 255, 0.16); display: grid; gap: 2mm; max-width: 160mm; }
+  .cover .for p { margin: 0; color: #c9cfe0; font-size: 11pt; }
+  .cover .foot { margin: 12mm 0 0; font-size: 9pt; color: #8a94ad; }
+
+  /* 1. why the first second decides */
+  .three { list-style: none; counter-reset: t; margin: 5mm 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .three li { counter-increment: t; padding: 5mm; border-radius: 4mm; background: #f4f4fb; border: 1px solid #e3e3f1; font-size: 10pt; color: #3b3f55; }
+  .three li::before { content: counter(t); display: block; font: 800 16pt/1 "Sora", sans-serif; color: #6a4dff; margin-bottom: 2mm; }
+  .three b { display: block; font: 700 11.5pt/1.3 "Sora", sans-serif; margin-bottom: 1mm; }
+  .rule { margin: 5mm 0; padding: 5mm 6mm; border-radius: 4mm; background: #11131f; color: #eef1f8; font-size: 11pt; }
+  .rule b { color: #fff; }
+  .use h3 { margin: 7mm 0 3mm; }
+  ul.dots { margin: 0; padding-left: 5mm; display: grid; gap: 2mm; color: #3b3f55; }
+
+  /* 2. twelve openings */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-top: 4mm; }
+  .card { padding: 3.6mm 4.4mm; border-radius: 4mm; background: #f4f4fb; border: 1px solid #e3e3f1; break-inside: avoid; }
+  .card .n { font: 800 9pt/1 "Sora", sans-serif; color: #6a4dff; }
+  .card h3 { margin: 1.2mm 0 1.5mm; font-size: 11.5pt; }
+  .card p { margin: 0 0 1.5mm; font-size: 8.9pt; line-height: 1.4; color: #3b3f55; }
+  .card p:last-child { margin-bottom: 0; }
+  .card .ex { padding: 2mm 3mm; border-radius: 2.5mm; background: #fff; border-left: 2.5px solid #ff5272; color: #1b1e2e; }
+  .card .lbl { display: block; font: 700 7.3pt/1.2 "Inter", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8fa8; margin-bottom: 0.8mm; }
+
+  /* 3. five mistakes */
+  .miss { margin-top: 5mm; display: grid; gap: 4mm; }
+  .miss .card h3 { font-size: 12pt; }
+  .miss .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+
+  /* 4. the checklist */
+  .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; margin-top: 4mm; }
+  .group { break-inside: avoid; }
+  .group h3 { font-size: 11.5pt; margin: 0 0 2mm; color: #6a4dff; }
+  .boxes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6mm; }
+  .boxes li { display: flex; gap: 3mm; align-items: flex-start; font-size: 9.6pt; line-height: 1.4; color: #3b3f55; }
+  .boxes li::before { content: ""; flex: none; width: 3.8mm; height: 3.8mm; margin-top: 0.4mm; border-radius: 1mm; border: 1.5px solid #6a4dff; }
+  .final { margin-top: 6mm; padding: 5mm 6mm; border-radius: 4mm; background: #f4f4fb; border: 1px solid #e3e3f1; font-size: 10.5pt; }
+
+  /* 5. where next */
+  .next { margin-top: 6mm; display: grid; gap: 4mm; }
+  .box { padding: 6mm 7mm; border-radius: 5mm; background: #f4f4fb; border: 1px solid #e3e3f1; break-inside: avoid; }
+  .box h3 { margin-bottom: 2mm; }
+  .box p:last-child { margin-bottom: 0; }
+  .box.dark { color: #eef1f8; border: 0; background: radial-gradient(70% 90% at 0% 100%, rgba(66, 92, 255, 0.5), transparent 62%), radial-gradient(60% 70% at 100% 0%, rgba(255, 64, 104, 0.3), transparent 60%), #05070f; }
+  .box.dark p { color: #c9cfe0; }
+  .box.dark b { color: #fff; }
+  .box .cta { display: inline-block; margin-top: 2mm; padding: 3mm 6mm; border-radius: 99px; background: #6a4dff; color: #fff; font-weight: 700; text-decoration: none; }
+  .small { margin-top: 6mm; font-size: 9pt; color: #6b7089; }
+  .contact { font-size: 9.5pt; color: #3b3f55; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <img src="../assets/socialstream-logo-horizontal-small-dark.svg" alt="SocialStream">
+  <p class="k">Ingyenes ötlettár és mini útmutató</p>
+  <h1>Az első <em>másodperc</em></h1>
+  <p class="sub">Nyitások rövid videókhoz, amiket végignéznek</p>
+  <div class="for">
+    <p>Ingyenes ötlettár és mini útmutató márkatulajdonosoknak és marketingeseknek.</p>
+    <p>Készítette: SocialStream, interest media ügynökség, Tenerife és Budapest.</p>
+  </div>
+  <p class="foot">socialstream.hu · hello@socialstream.hu</p>
+</section>
+
+<section>
+  <p class="k">1. rész</p>
+  <h2>Miért dönt az első másodperc</h2>
+  <p class="lead">Görgetsz. Egy videó elindul. Eldöntöd, hogy marad-e vagy mész tovább. Ez nem tudatos döntés. Nincs rá idő. A hüvelykujjad már mozog.</p>
+  <p>A te videód ugyanígy fut. Nem a témád dönt, nem az ötleted, nem a vágás. Az első másodpercek döntik el, hogy a néző megáll-e. Ha nem áll meg, a videó többi része nem létezik számára.</p>
+  <p>Ez jó hír is. Nem kell jobb kamera, nem kell drágább vágás. Az első mondaton, az első képen és az első szövegsoron sokat lehet javítani, és ez ingyen van.</p>
+  <p><b>Mit kell tennie egy nyitásnak?</b> Három dolgot, mindhármat egyszerre:</p>
+  <ol class="three">
+    <li><b>Megállít.</b>Valami szokatlant, élőt vagy személyeset mutat, nem egy átlagos bemutatkozást.</li>
+    <li><b>Szól valakinek.</b>A néző érzi, hogy ez róla van. Nem „mindenkinek”, hanem egy konkrét emberről.</li>
+    <li><b>Ígér valamit.</b>Kimondja vagy megmutatja, mit kap, ha marad. És a videó be is tartja.</li>
+  </ol>
+  <p>Ha ebből egy hiányzik, a nyitás gyenge. Ha mindhárom megvan, a néző marad.</p>
+  <p class="rule"><b>Egy fontos szabály az egészre:</b> a nyitás ígéret. Amit ígérsz, azt add is meg a videóban. A jó nyitás nem trükk, hanem pontos előzetes.</p>
+  <div class="use">
+    <h3>Hogyan használd ezt az anyagot</h3>
+    <ul class="dots">
+      <li>A 12 mintát ne kívülről tanuld. Válassz egyet, írd át a saját termékedre, és vedd fel háromféleképpen.</li>
+      <li>Egy videóban egy nyitás legyen. Ne gyömöszölj kettőt egymás mögé.</li>
+      <li>Teszteld: ugyanaz a videó, csak a nyitás más. Nézd meg a saját statisztikádban, melyiknél nézik tovább az emberek. Egyszerre mindig csak egy dolgot változtass, különben nem tudod, mi hozta a különbséget.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <p class="k">2. rész</p>
+  <h2>Tizenkét nyitás-minta</h2>
+  <p class="lead">Minden mintánál találsz: a minta lényegét, egy rövid példát egy kisvállalkozásnak, és azt, hogy mikor érdemes használni. A példák mondatok, amiket a videó első másodpercében mondasz vagy írsz ki a képre. Írd át őket a saját szavaidra.</p>
+  <div class="grid">
+    <div class="card"><span class="n">01</span><h3>Az eredmény elöl</h3><p><span class="lbl">Lényeg</span>A kész eredménnyel kezdesz, és csak utána mutatod meg, hogyan jutottál el idáig.</p><p class="ex"><span class="lbl">Példa (virágbolt)</span>Kép: egy kész, hatalmas csokor. Szöveg: „Ezt a csokrot két perc alatt kötöm. Megmutatom, hogyan.”</p><p><span class="lbl">Mikor használd</span>Ha a munkád látványos eredménnyel végződik: átalakítás, étel, kész termék, rendberakott helyiség.</p></div>
+    <div class="card"><span class="n">02</span><h3>A kérdés, amire a néző már gondolt</h3><p><span class="lbl">Lényeg</span>Egy kérdéssel indítasz, amit a célközönséged tényleg feltesz magának.</p><p class="ex"><span class="lbl">Példa (kozmetikus)</span>„Miért néz ki másképp a smink este, mint reggel?”</p><p><span class="lbl">Mikor használd</span>Ha van egy visszatérő kérdés az ügyfeleidtől. Ez a legjobb téma: amit tízszer megkérdeztek, azt több száz ember is megkérdezné.</p></div>
+    <div class="card"><span class="n">03</span><h3>Az ellentmondás</h3><p><span class="lbl">Lényeg</span>Kimondod az ellenkezőjét annak, amit a néző hisz vagy amit mindenki mond a szakmádban.</p><p class="ex"><span class="lbl">Példa (edzőterem)</span>„Ne ezzel kezdd az edzést. Ezt rosszul tanítják.”</p><p><span class="lbl">Mikor használd</span>Ha tényleg van véleményed és meg tudod védeni. Ha nem tudod megindokolni a videó végéig, ne használd, mert az ígéret üres lesz.</p></div>
+    <div class="card"><span class="n">04</span><h3>A hiba, amit te is elkövetsz</h3><p><span class="lbl">Lényeg</span>Egy gyakori hibát nevezel meg, és jelzed, hogy a néző is benne lehet.</p><p class="ex"><span class="lbl">Példa (könyvelő)</span>„A legtöbb kisvállalkozó ezt a papírt rossz helyre teszi. Te hova teszed?”</p><p><span class="lbl">Mikor használd</span>Oktató, szakértői videókban. Jól működik, ha a hiba kicsi és mindennapi, nem ijesztő.</p></div>
+    <div class="card"><span class="n">05</span><h3>Megszólítás név szerint</h3><p><span class="lbl">Lényeg</span>Megnevezed, kinek szól a videó, így aki nem ő, továbbgörget, aki ő, megáll.</p><p class="ex"><span class="lbl">Példa (webshop, cipő)</span>„Ha webshopod van, és a kosárig eljutnak, de nem vásárolnak, ez neked szól.”</p><p><span class="lbl">Mikor használd</span>Ha szűk, jól körülírható célközönséged van. Hirdetésnél és ajánlatnál különösen hasznos, mert szűri a nézőt.</p></div>
+    <div class="card"><span class="n">06</span><h3>Számozott ígéret</h3><p><span class="lbl">Lényeg</span>Megmondod, hány dolgot kap a néző. A szám ígéret és határ is: tudja, meddig tart.</p><p class="ex"><span class="lbl">Példa (étterem)</span>„Három dolog, amit a pincér soha nem mond el a menüről.”</p><p><span class="lbl">Mikor használd</span>Tippekhez, listákhoz. A számot tartsd kicsinek (három, öt), és tartsd be: ha hármat ígértél, pontosan hármat adj.</p></div>
+    <div class="card"><span class="n">07</span><h3>Közben kezdesz</h3><p><span class="lbl">Lényeg</span>Nem a felvezetéssel indítasz, hanem a sűrűjével: mozgás, hang, munka közben.</p><p class="ex"><span class="lbl">Példa (autószerelő)</span>Kép: a motor nyitva, kéz nyúl be. Hang: „Hallod ezt a kattogást? Ez nem normális.”</p><p><span class="lbl">Mikor használd</span>Folyamatot, munkát, helyszínt mutató videóknál. Ha a kamera előtt történik valami, kezdd azzal.</p></div>
+    <div class="card"><span class="n">08</span><h3>Előtte és utána</h3><p><span class="lbl">Lényeg</span>A két állapotot egymás mellé teszed, és a néző kíváncsi lesz az útra.</p><p class="ex"><span class="lbl">Példa (festő-mázoló)</span>Kép megosztva: bal oldalt kopott ajtó, jobb oldalt kész. Szöveg: „Ugyanaz az ajtó. Egy nap különbség.”</p><p><span class="lbl">Mikor használd</span>Ha a különbség első ránézésre látszik. Ha nem látszik, ne erőltesd.</p></div>
+    <div class="card"><span class="n">09</span><h3>A kulissza mögött</h3><p><span class="lbl">Lényeg</span>Olyasmit mutatsz meg, amit a vevő általában nem lát.</p><p class="ex"><span class="lbl">Példa (kézműves pékség)</span>„Reggel négy óra. Ezt látod, mielőtt a kenyér a polcra kerül.”</p><p><span class="lbl">Mikor használd</span>Ha a munkád folyamata érdekesebb, mint a végeredmény. Építi a bizalmat is, mert látszik, hogy valódi emberek dolgoznak mögötte.</p></div>
+    <div class="card"><span class="n">10</span><h3>A tiltás</h3><p><span class="lbl">Lényeg</span>Egy „ne csináld” mondattal nyitsz. Az emberek reagálnak arra, ha valamit el kellene kerülniük.</p><p class="ex"><span class="lbl">Példa (fodrászat)</span>„Ne vágasd le a hajad, mielőtt ezt nem láttad.”</p><p><span class="lbl">Mikor használd</span>Ha tényleg segítesz elkerülni egy hibát. Ne használd riogatásra, mert elveszíted a bizalmat.</p></div>
+    <div class="card"><span class="n">11</span><h3>A nyitott történet</h3><p><span class="lbl">Lényeg</span>Egy rövid történet első mondatával kezdesz, de a vége még nincs meg. A néző tudni akarja a folytatást.</p><p class="ex"><span class="lbl">Példa (szálláshely)</span>„Tegnap egy vendég visszajött a recepcióra, és azt kérdezte, hova tűnt a kulcs. A válasz meglepett mindenkit.”</p><p><span class="lbl">Mikor használd</span>Ha van valódi, rövid, jól elmondható történeted. A kifejtést ne húzd, a végén tényleg legyen megoldás.</p></div>
+    <div class="card"><span class="n">12</span><h3>Az azonnali kihívás</h3><p><span class="lbl">Lényeg</span>A nézőt kéred meg valamire a nyitásban: próbálja ki, találja ki, számolja meg.</p><p class="ex"><span class="lbl">Példa (jógastúdió)</span>„Próbáld ki most, a székről felállás nélkül. Csak ennyit kell csinálnod.”</p><p><span class="lbl">Mikor használd</span>Ha a kihívás egyszerű, biztonságos és másodpercek alatt kipróbálható. Aktivizálja a nézőt, aki így tovább marad.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="k">3. rész</p>
+  <h2>Öt gyakori nyitási hiba, és a javítása</h2>
+  <div class="miss">
+    <div class="card"><span class="n">1. hiba</span><h3>Köszönéssel és bemutatkozással kezdesz</h3><div class="row"><p><span class="lbl">Hogy néz ki</span>„Sziasztok, én vagyok X, és ma arról szeretnék beszélni, hogy...”</p><p><span class="lbl">Miért baj</span>Az első másodperc a bemutatkozásra megy el, ami még senkit nem érdekel. A néző nem tudja, miért maradjon.</p><p class="ex"><span class="lbl">Javítás</span>A lényeggel indíts. A neved ráér később, vagy a profilod úgyis megmutatja. Az első mondat már a hasznot vagy az ígéretet mondja ki.</p></div></div>
+    <div class="card"><span class="n">2. hiba</span><h3>Logóval, animált intróval, hosszú átvezetővel indítasz</h3><div class="row"><p><span class="lbl">Hogy néz ki</span>Két-három másodpercnyi logó vagy zene, és csak utána jön a tartalom.</p><p><span class="lbl">Miért baj</span>A legértékesebb másodperceket egy olyan képre költöd, ami nem mond semmit a nézőnek.</p><p class="ex"><span class="lbl">Javítás</span>Vedd ki. A logó mehet a végére vagy a sarokba. A videó az első képkockától a témáról szóljon.</p></div></div>
+    <div class="card"><span class="n">3. hiba</span><h3>A nyitás csak hangban van meg</h3><div class="row"><p><span class="lbl">Hogy néz ki</span>Az első mondatot elmondod, de nincs kiírva a képre, a kép pedig lapos vagy semmit nem mutat.</p><p><span class="lbl">Miért baj</span>Sokan hang nélkül nézik a videót. Ha nem látják a nyitást, nem értik, miről van szó, és továbbmennek.</p><p class="ex"><span class="lbl">Javítás</span>A nyitás három helyen is létezzen: mondd el, írd ki jól olvashatóan, és a kép mutasson is valami érdekeset. Nézd meg a videót elnémítva is, és kérdezd meg magadtól: érteném?</p></div></div>
+    <div class="card"><span class="n">4. hiba</span><h3>Olyat ígérsz, amit a videó nem tart be</h3><div class="row"><p><span class="lbl">Hogy néz ki</span>Hangzatos nyitás („Ezt senki nem mondja el!”), de a videó semmi újat nem mutat.</p><p><span class="lbl">Miért baj</span>A néző megérzi, és legközelebb nem hisz neked. Az algoritmus nem tudja, hogy átvertél valakit, de az ember tudja.</p><p class="ex"><span class="lbl">Javítás</span>Írd meg először a videó lényegét, utána a nyitást, ami pontosan arra ígér, ami benne van. A nyitás legyen izgalmas, de igaz.</p></div></div>
+    <div class="card"><span class="n">5. hiba</span><h3>Mindenkinek szólsz, ezért senkinek nem szól</h3><div class="row"><p><span class="lbl">Hogy néz ki</span>„Szeretnéd, hogy jobb legyen a vállalkozásod?” Erre bárki bólint, és senki nem áll meg.</p><p><span class="lbl">Miért baj</span>Túl általános, ezért nem érint meg senkit.</p><p class="ex"><span class="lbl">Javítás</span>Válassz egy embert. Egy helyzetet, egy problémát, egy pillanatot. Minél pontosabb a kép, annál inkább érzi a néző, hogy róla beszélsz.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <p class="k">4. rész</p>
+  <h2>Egyoldalas ellenőrzőlista: mielőtt posztolsz vagy felturbózod a videót</h2>
+  <p class="lead">Nyomtasd ki, vagy tedd ki a monitorod mellé. Posztolás vagy hirdetésként való felturbózás előtt menj végig rajta. Ha valamire nem tudsz igent mondani, javítsd ki, mielőtt kiteszed. Különösen felturbózás előtt érdemes: ne fizess azért, hogy egy gyenge nyitást többen lássanak.</p>
+  <div class="groups">
+    <div class="group"><h3>1. Hook (az első másodperc)</h3><ul class="boxes"><li>Az első másodpercben történik valami: kép, mozdulat vagy mondat.</li><li>Nincs köszönés, logó vagy hosszú bevezető.</li><li>A nyitás megmondja, kinek szól.</li><li>A nyitás mutat vagy kimond egy ígéretet.</li></ul></div>
+    <div class="group"><h3>2. Egy tiszta ötlet</h3><ul class="boxes"><li>A videó egy dologról szól, és ezt egy mondatban el tudom mondani.</li><li>Nincs benne három téma egyszerre.</li><li>Minden jelenet a fő ötletet szolgálja, ami nem, azt kivágtam.</li></ul></div>
+    <div class="group"><h3>3. Ok a további nézésre</h3><ul class="boxes"><li>A nyitás nyit egy kérdést vagy hurkot, amit a videó a végén zár le.</li><li>A tempó tartja magát: nincs üresjárat, nincs hosszú szünet.</li><li>A videó betartja azt, amit az elején ígért.</li></ul></div>
+    <div class="group"><h3>4. Felirat hang nélküli nézéshez</h3><ul class="boxes"><li>A nyitás ki van írva a képre, jól olvasható méretben.</li><li>A beszéd feliratozva van, és ellenőriztem a hibákat.</li><li>Elnémítva is megértem, miről szól a videó.</li><li>A felirat nem lóg bele a platform saját gombjaiba és szövegeibe.</li></ul></div>
+    <div class="group"><h3>5. Egy tiszta következő lépés</h3><ul class="boxes"><li>Egyetlen dolgot kérek a nézőtől: követés, mentés, üzenet vagy kattintás.</li><li>A lépés benne van a videóban és a leírásban is.</li><li>A link, ahová küldöm őket, működik, és mobilról is jól néz ki.</li></ul></div>
+    <div class="group"><h3>6. Mérés a helyén</h3><ul class="boxes"><li>Tudom, mit akarok mérni ettől a videótól (megtekintés, megtartás, üzenet, kattintás, vásárlás).</li><li>Ha van link, külön követőkóddal látom (például UTM paraméterrel), honnan jött a látogató.</li><li>A weboldalamon be van állítva a mérés, így látom, mi történik a kattintás után.</li><li>Leírtam, mit változtattam ebben a videóban, hogy később össze tudjam hasonlítani a többivel.</li></ul></div>
+  </div>
+  <p class="final"><b>Végső teszt:</b> nézd meg a videót elnémítva, az első három másodpercét. Ha így nem akarnád megnézni a többit, még nem kész.</p>
+</section>
+
+<section>
+  <p class="k">5. rész</p>
+  <h2>És innen hova tovább?</h2>
+  <p class="lead">Ha idáig eljutottál, már többet tudsz a nyitásokról, mint a legtöbb márka, amelyik naponta posztol. Ezt már csak gyakorolni kell. Vegyél fel öt videót, mindegyiknek más nyitással, és nézd meg, melyiknél maradnak többen.</p>
+  <p>Ha viszont azt érzed, hogy a videó csak a kezdet, és szeretnéd, ha valaki megnézné a teljes képet, itt a következő lépés.</p>
+  <div class="next">
+    <div class="box dark">
+      <h3>Ingyenes videós audit</h3>
+      <p><b>Küldj egy linket. Kapsz egy videót, hogy mit javíts.</b> Az oldaladat, a hirdetésedet vagy a profilodat végignézzük, és egy rövid képernyőfelvételen megmutatjuk, mi tartja vissza a vásárlót. Nincs hívás. Ingyenes, és nem jár kötelezettséggel.</p>
+      <a class="cta" href="https://socialstream.hu/ingyenes-audit/?lepes=video">socialstream.hu/ingyenes-audit</a>
+    </div>
+    <div class="box">
+      <h3>Mi a SocialStream?</h3>
+      <p>Interest media ügynökség vagyunk, Tenerifén és Budapesten. Egy csapat gyártja a videót, futtatja a hirdetést, építi az oldalt, és méri, mit hozott. 2022 óta 300M+ Ft hirdetési büdzsét kezeltünk. Egy tenerifei élményközpontnak a reeljei közül az egyik 69K organikus megtekintést ért el, és az első posztjuk óta mi forgatjuk a videóikat.</p>
+      <p>Havonta legfeljebb két új partnert vállalunk, ezért érdemes időben jelentkezni.</p>
+    </div>
+    <div class="box">
+      <h3>Ha még nem állsz készen egy ügynökségre</h3>
+      <p>Ez teljesen rendben van. Nem mindenki van ott, hogy befektessen. Ezért készül egy kurzus azoknak, akik egyedül szeretnék elkezdeni, és eljutni oda, hogy később ügynökséggel dolgozzanak. Még nem érhető el, de készül. Ha elkészül, a feliratkozóinknak is szólunk róla.</p>
+    </div>
+  </div>
+  <p class="small">Nem kérünk többet az e-mail-címednél. Ha feliratkoztál a hírlevelünkre, bármikor leiratkozhatsz: minden hírlevelünk alján van egy leiratkozás link.</p>
+  <p class="contact">hello@socialstream.hu · socialstream.hu</p>
+</section>
+
+</body>
+</html>
