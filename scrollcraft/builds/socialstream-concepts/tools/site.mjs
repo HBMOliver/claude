@@ -230,7 +230,16 @@ for (const D of DOMAINS) {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT + '/assets', { recursive: true });
   for (const f of files) fs.copyFileSync(fs.realpathSync(f), path.join(OUT, f));
-  for (const { file, html } of mine) { fs.mkdirSync(path.join(OUT, path.dirname(file)), { recursive: true }); fs.writeFileSync(path.join(OUT, file), html); }
+  // 2026-12-10: Pulse lets browsers keep a file for 4 hours under the same name, so a changed photo or style sheet
+  // stayed old for returning visitors (the team photos did). Every local style, script and picture a page names
+  // carries ?v= and the first 8 characters of its content's sha256, so a changed file is a new address.
+  const ver = new Map();
+  const v = f => { if (!ver.has(f)) ver.set(f, createHash('sha256').update(fs.readFileSync(fs.realpathSync(f))).digest('hex').slice(0, 8)); return ver.get(f); };
+  const stamp = html => html
+    .replace(/(<link rel="stylesheet" href="\/)([a-z0-9-]+\.css)(")/g, (m, a, f, z) => a + f + '?v=' + v(f) + z)
+    .replace(/(<script src="\/)([a-z0-9-]+\.js)(")/g, (m, a, f, z) => a + f + '?v=' + v(f) + z)
+    .replace(/((?:https:\/\/[a-z.]+)?\/assets\/)([A-Za-z0-9._-]+\.(?:webp|jpg|jpeg|png|svg|gif))(?![?\w.-])/g, (m, a, f) => fs.existsSync('assets/' + f) ? a + f + '?v=' + v('assets/' + f) : m);
+  for (const { file, html } of mine) { fs.mkdirSync(path.join(OUT, path.dirname(file)), { recursive: true }); fs.writeFileSync(path.join(OUT, file), stamp(html)); }
 
   // robots.txt: the doc's draft, the same effect as before (every crawler allowed), with the AI crawlers named
   // (whether to keep them allowed is the founder's call; recommended yes)
