@@ -116,7 +116,8 @@ for (const pg of pages) {
     ok(at + ' a visible breadcrumb', /<nav class="pg-crumbs"/.test(html));
   } else {
     const vo = node('VideoObject');
-    ok(at + ' the film as a video, its own language\'s cut', vo && vo.inLanguage === lang && vo.contentUrl === filmUrl(lang, 'w') && vo.thumbnailUrl === S.origin + '/assets/hero-poster.jpg', JSON.stringify(vo && [vo.inLanguage, vo.contentUrl, vo.thumbnailUrl]));
+    // the poster's address carries its ?v= stamp since 2026-12-10 (a changed file gets a new address): compared without it
+    ok(at + ' the film as a video, its own language\'s cut', vo && vo.inLanguage === lang && vo.contentUrl === filmUrl(lang, 'w') && (vo.thumbnailUrl || '').split('?')[0] === S.origin + '/assets/hero-poster.jpg', JSON.stringify(vo && [vo.inLanguage, vo.contentUrl, vo.thumbnailUrl]));
     const boxes = [...html.matchAll(/<div class="film [^"]*" data-film[^>]*>/g)].map(m => m[0]);
     ok(at + ' every film names its language\'s two cuts', boxes.length > 0 && boxes.every(t => t.includes(`data-src-w="${filmSrc(lang, 'w')}"`) && t.includes(`data-src-v="${filmSrc(lang, 'v')}"`)), boxes.join(' '));
   }
