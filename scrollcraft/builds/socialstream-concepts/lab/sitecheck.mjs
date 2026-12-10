@@ -27,6 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FILMS, CUTS, STORED, filmSrc, filmUrl } from '../site/films.mjs';
+import { C } from '../content.mjs';
 const { chromium } = createRequire(process.cwd() + '/')('playwright-core');
 const BUILD = path.dirname(path.dirname(fileURLToPath(import.meta.url)));   // the build folder, where the cuts' files are
 const args = process.argv.slice(2);
@@ -92,7 +93,8 @@ for (const pg of pages) {
   const langs = Object.keys(hd.alt).filter(k => k !== 'x-default');
   ok(at + ' alternates hu, en, x-default (and es)', hd.alt.hu && hd.alt.en && hd.alt['x-default'] === hd.alt.hu && hd.alt[lang] === pg.loc && langs.every(l => ['hu', 'en', 'es'].includes(l) && langOf(hd.alt[l]) === l), JSON.stringify(hd.alt));
   ok(at + ' sitemap alternates match the page', JSON.stringify(pg.alt) === JSON.stringify(hd.alt), JSON.stringify(pg.alt));
-  ok(at + ' share tags', hd.ogUrl === pg.loc && hd.ogTitle && hd.ogImg === S.origin + '/assets/' + ({ hu: 'og-image.jpg', en: 'og-image-en.jpg', es: 'og-image-es.jpg' })[lang] && hd.ogLocale === LOCALE[lang], JSON.stringify([hd.ogUrl, hd.ogImg, hd.ogLocale]));
+  // the image's address carries its ?v= stamp since 2026-12-10 (a changed file gets a new address): compared without it
+  ok(at + ' share tags', hd.ogUrl === pg.loc && hd.ogTitle && (hd.ogImg || '').split('?')[0] === S.origin + '/assets/' + ({ hu: 'og-image.jpg', en: 'og-image-en.jpg', es: 'og-image-es.jpg' })[lang] && hd.ogLocale === LOCALE[lang], JSON.stringify([hd.ogUrl, hd.ogImg, hd.ogLocale]));
   // the switch links every language's page (this one marked current), on its own domain; no other language and no
   // switch buttons are left in the page
   const sw = [...html.matchAll(/<a href="([^"]+)" hreflang="(hu|en|es)" lang="\2"/g)].map(m => [m[2], m[1]]);
@@ -123,7 +125,7 @@ for (const pg of pages) {
     const shownQ = (html.match(/<details>/g) || []).length, fq = g.find(n => n['@type'] === 'FAQPage');
     ok(at + ' FAQ data has every question shown', fq && fq.mainEntity.length === shownQ && shownQ > 8, (fq && fq.mainEntity.length) + ' vs ' + shownQ);
   }
-  if (KIND.about.test(pg.path)) ok(at + ' the team as people', g.filter(n => n['@type'] === 'Person').length === 4);
+  if (KIND.about.test(pg.path)) ok(at + ' the team as people', g.filter(n => n['@type'] === 'Person').length === C.team.people.length, g.filter(n => n['@type'] === 'Person').length + ' of ' + C.team.people.length);
   // case studies: the hub lists every case as a link, as many as its list for search engines; a case sits under the hub
   // and shows its number (a named client without one, its name) on its first screen, then the three nearest cases and
   // a way to all of them (since 2026-11-28 every client the founder named has a case page)
@@ -143,7 +145,8 @@ for (const pg of pages) {
   ok(at + ' every case and client card opens its case page', grid.every(m => m[1] === 'a' && KIND.caseOne.test(new URL((/href="([^"]+)"/.exec(m[2]) || [, '/'])[1], S.base).pathname)), grid.filter(m => m[1] !== 'a').length + ' not links');
   // every link inside the site goes somewhere that exists
   for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
-    const [p, frag] = m[1].split('#'), target = p.endsWith('/') ? p.slice(1) + 'index.html' : p.slice(1);
+    // the file without its ?v= stamp (since 2026-12-10, a changed file gets a new address)
+    const [p0, frag] = m[1].split('#'), p = p0.split('?')[0], target = p.endsWith('/') ? p.slice(1) + 'index.html' : p.slice(1);
     ok(`${at} link ${m[1]} exists`, fs.existsSync(path.join(S.dir, decodeURI(target))) && (/\.[a-z0-9]+$/.test(p) || p.endsWith('/')));
     if (frag) ok(`${at} link ${m[1]} has its part`, read(target).includes(`id="${frag}"`));
   }
