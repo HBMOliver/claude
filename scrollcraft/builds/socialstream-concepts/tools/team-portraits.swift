@@ -13,17 +13,18 @@ import CoreImage
 import CoreImage.CIFilterBuiltins
 
 let S: CGFloat = 800
-let FACE_H: CGFloat = 0.30 * S        // face box height on the square
-let FACE_TOP: CGFloat = 0.30          // face centre, as a share of the square from the top
-// the shoot's photos are seated half-length shots (laptop, armchair), so they are framed wider than Bálint's chest-up one
-let SHOOT_FACE_H: CGFloat = 0.20 * S
-let SHOOT_FACE_TOP: CGFloat = 0.26
-
 let args = CommandLine.arguments
 guard args.count >= 3, let src = CIImage(contentsOf: URL(fileURLWithPath: args[1]), options: [.applyOrientationProperty: true]) else {
-  print("usage: team-portraits <in.jpg> <out-prefix> [cutout]"); exit(1)
+  print("usage: team-portraits <in.jpg> <out-prefix> [cutout] [face=0.20] [top=0.28]"); exit(1)
 }
-let cutout = args.count > 3 && args[3] == "cutout"
+let cutout = args.contains("cutout")
+// face=: the face box's height as a share of the square (smaller is further out); top=: the face centre from the top
+func opt(_ k: String, _ d: CGFloat) -> CGFloat {
+  for a in args where a.hasPrefix(k + "=") { if let v = Double(a.dropFirst(k.count + 1)) { return CGFloat(v) } }
+  return d
+}
+let FACE_H = opt("face", 0.20) * S
+let FACE_TOP = opt("top", 0.28)
 let img = src.transformed(by: CGAffineTransform(translationX: -src.extent.minX, y: -src.extent.minY))
 let W = img.extent.width, H = img.extent.height
 
@@ -40,8 +41,9 @@ let FACE_CY = S * (1 - FACE_TOP)
 var out: CIImage
 if !cutout {
   // the shoot's photo: a wider crop round the face, the face in the middle, so the chair and the laptop show
-  let scale = SHOOT_FACE_H / fh
-  let tx = S / 2 - fx * scale, ty = S * (1 - SHOOT_FACE_TOP) - fy * scale
+  let scale = FACE_H / fh
+  // the face in the middle, as far as the photo reaches: the crop never runs off its edges
+  let tx = min(0, max(S - W * scale, S / 2 - fx * scale)), ty = min(0, max(S - H * scale, FACE_CY - fy * scale))
   out = img.transformed(by: CGAffineTransform(scaleX: scale, y: scale).concatenating(CGAffineTransform(translationX: tx, y: ty)))
 } else {
   guard let found = maskReq.results?.first else { print("no person found"); exit(1) }
@@ -53,13 +55,19 @@ if !cutout {
     .applyingFilter("CIHighlightShadowAdjust", parameters: ["inputShadowAmount": 0.35, "inputHighlightAmount": 1.0])
     .applyingFilter("CIColorControls", parameters: ["inputSaturation": 0.95, "inputContrast": 0.97, "inputBrightness": 0.0])
     .applyingFilter("CITemperatureAndTint", parameters: ["inputNeutral": CIVector(x: 6500, y: 0), "inputTargetNeutral": CIVector(x: 6100, y: 0)])
+  // the photo ends at the chest and at its sides; zoomed out, those edges would show as straight cuts on the wall,
+  // so the body fades into the wall toward the photo's sides and foot (the caption pill sits over the foot on the page)
+  let fade = min(W, H) * 0.06
+  let soft = CIImage(color: .white).cropped(to: img.extent.insetBy(dx: fade, dy: fade).offsetBy(dx: 0, dy: -fade * 0.2))
+    .composited(over: CIImage(color: .black).cropped(to: img.extent)).applyingGaussianBlur(sigma: Double(fade) * 0.45)
+    .cropped(to: img.extent)
+  let keepTop = CIImage(color: .white).cropped(to: CGRect(x: 0, y: H * 0.55, width: W, height: H * 0.45))   // the head never fades
+  let edge = keepTop.applyingFilter("CIMaximumCompositing", parameters: ["inputBackgroundImage": soft]).cropped(to: img.extent)
+  let faded = mask.applyingFilter("CIMultiplyCompositing", parameters: ["inputBackgroundImage": edge]).cropped(to: img.extent)
   let person = graded.applyingFilter("CIBlendWithMask", parameters: [
-    "inputBackgroundImage": CIImage(color: .clear).cropped(to: img.extent), "inputMaskImage": mask])
-  // the body must reach the foot: if it would not at the face size, the photo is enlarged
-  let FOOT: CGFloat = 4
-  var scale = FACE_H / fh
-  if FACE_CY - (fy - FOOT) * scale > 0 { scale = FACE_CY / (fy - FOOT) }
-  let tx = S / 2 - fx * scale, ty = min(-FOOT * scale, FACE_CY - fy * scale)
+    "inputBackgroundImage": CIImage(color: .clear).cropped(to: img.extent), "inputMaskImage": faded])
+  let scale = FACE_H / fh
+  let tx = S / 2 - fx * scale, ty = FACE_CY - fy * scale
   let place = CGAffineTransform(scaleX: scale, y: scale).concatenating(CGAffineTransform(translationX: tx, y: ty))
   let placed = person.transformed(by: place)
   // the cream wall of the shoot (sampled from its photos): lighter at the upper left, warmer toward the foot
